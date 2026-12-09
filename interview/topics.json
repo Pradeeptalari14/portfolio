@@ -6931,7 +6931,7 @@
         "advanced": "Zero-Telemetry Browser Isolation, Local PWA Execution, Dual-Engine Compilation",
         "yield": "9.9 / 10",
         "purpose": {
-          "solve": "Enables instant, serverless execution, validation, and visual rendering of 354 engineering tools directly in the client browser with 0ms spin-up latency and zero cloud compute spend.",
+          "solve": "Enables instant, serverless execution, validation, and visual rendering of 360 engineering tools directly in the client browser with 0ms spin-up latency and zero cloud compute spend.",
           "why": "Traditional server-based sandboxes (e.g., CodeSandbox, Gitpod) cost tens of thousands in cloud compute, introduce security risks with multi-tenant code execution, and suffer from cold-start spinup delays.",
           "before": "Spinning up heavy EC2/Fargate instances for each developer preview session, paying idle server costs, waiting 60+ seconds for containers to initialize.",
           "limits": "In-browser execution is constrained by client device CPU/RAM, browser security sandbox restrictions (no raw socket access), and WebAssembly memory limits (4GB in 32-bit WASM).",
@@ -6947,8 +6947,8 @@
         "labs": {
           "command": "node scripts/build-studios-learn-data.js && npm run test -- tests/studio-catalogue-search.test.js",
           "syntax": "node [script] && npx vitest [test_file]",
-          "args": "build-studios-learn-data: Validates 354 studios data schema, verifies 0 missing fields, and runs vitest assertions.",
-          "output": "Built 354 studios in studios-learning.json. 100% test suites passed.",
+          "args": "build-studios-learn-data: Validates 360 studios data schema, verifies 0 missing fields, and runs vitest assertions.",
+          "output": "Built 360 studios in studios-learning.json. 100% test suites passed.",
           "fail": "Schema validation failure (missing connectedPlugin, prerequisite, or coreConcept).",
           "prod": "Enforce automated static schema validation in pre-commit git hooks to guarantee that every single studio has valid architecture links and reproducible terminal drills."
         },
@@ -6997,12 +6997,12 @@
         },
         "interview": [
           {
-            "q": "How would you design a browser-based developer platform capable of hosting 354 interactive development studios without burning server infrastructure budgets?",
+            "q": "How would you design a browser-based developer platform capable of hosting 360 interactive development studios without burning server infrastructure budgets?",
             "intent": "Evaluates systems architecture, serverless client design, scalability, and cloud FinOps acumen.",
             "hidden": "Looks for zero-backend architectures utilizing static site generators, Web Workers, and in-browser WASM compilers.",
             "red": "Proposing a centralized cluster of Docker/Kubernetes containers spinning up for every visitor session, resulting in massive cloud bills.",
             "strong": "Proposes pre-rendering static assets, generating code purely on the client side using JavaScript/WASM, and deploying via static CDN.",
-            "expert": "Designs a 100% serverless, edge-cached static application using Vite, Vanilla JS, and Web Workers. The 354 studios run deterministic AST compilers in client workers, caching data in service workers, resulting in zero backend compute cost, 0ms spinup time, and infinite horizontal scalability.",
+            "expert": "Designs a 100% serverless, edge-cached static application using Vite, Vanilla JS, and Web Workers. The 360 studios run deterministic AST compilers in client workers, caching data in service workers, resulting in zero backend compute cost, 0ms spinup time, and infinite horizontal scalability.",
             "leadership": "Presents the business unit economics: traditional cloud container sandboxes cost $15,000+/month for 50,000 monthly active users; in-browser client execution reduces hosting costs to $0 on Cloudflare/GitHub Pages while delivering sub-second response times.",
             "coachTips": "Always quantify cost and latency. Contrast server container spinup (45s cold start + $0.05/hr) with browser execution (0s + $0)."
           },
@@ -7033,7 +7033,7 @@
             "red": "Running heavy synchronous loops in the main JavaScript thread, locking user input and animations.",
             "strong": "Recommends offloading computation to a Web Worker using postMessage.",
             "expert": "Implements Web Worker delegation with Comlink/Transferable Objects (ArrayBuffer). For main-thread coordination, uses requestIdleCallback for low-priority UI updates and PerformanceObserver to monitor long tasks (>50ms), ensuring 60 FPS UI responsiveness.",
-            "leadership": "Sets SRE Core Web Vitals thresholds: Interaction to Next Paint (INP) < 200ms and Total Blocking Time (TBT) < 150ms enforced across all 354 developer studios.",
+            "leadership": "Sets SRE Core Web Vitals thresholds: Interaction to Next Paint (INP) < 200ms and Total Blocking Time (TBT) < 150ms enforced across all 360 developer studios.",
             "coachTips": "Reference modern web metrics like INP (Interaction to Next Paint) which Google uses to measure main-thread responsiveness."
           },
           {

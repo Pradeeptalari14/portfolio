@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenTofu State Encryption & Drift Governance Studio | Talari Pradeep</title>
+  <meta name="description" content="Configure OpenTofu v1.9+ native client-side AES-GCM state and plan file encryption with AWS KMS, GCP KMS, OpenBao, or PBKDF2, zero-downtime key rotation, and safe plan-review CI/CD pipelines." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #eab308;
+      --accent2: #10b981;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); align-items: center; }
+    .nav-links a:hover { color: #fff; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .hero { margin-bottom: 2rem; }
+    .hero-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.65rem; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .subtitle { color: var(--muted); max-width: 860px; font-size: 0.98rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.75rem 0 2rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.25rem; }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+    .studio-grid { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; }
+    .panel-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .ctrl-group { margin-bottom: 1rem; }
+    .ctrl-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; gap: 0.5rem; }
+    .ctrl-group strong { color: var(--text); font-family: var(--font-mono); font-size: 0.8rem; }
+    .ctrl-group select, .ctrl-group input[type="range"] { width: 100%; }
+    .ctrl-group select { background: #020617; color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.84rem; }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.15rem; }
+    .btn { border: none; border-radius: 8px; padding: 0.55rem 1rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #020617; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid var(--border); }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .tab-btn { background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.75rem; font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .code-pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; font-family: var(--font-mono); font-size: 0.8rem; color: #e2e8f0; overflow-x: auto; white-space: pre; min-height: 240px; line-height: 1.55; }
+    .sim-log { margin-top: 1.15rem; background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: #34d399; white-space: pre-wrap; min-height: 120px; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #0f172a; border: 1px solid var(--accent); color: #fff; padding: 0.65rem 1rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; display: none; z-index: 200; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="../../studios/" class="brand">
+      <span>🔐 OpenTofu Encryption Studio</span>
+      <span class="badge">STUDIO #359 &middot; 2026 FRONTIER</span>
+    </a>
+    <div class="nav-links">
+      <a href="../../studios/">← All 360 Studios</a>
+      <a href="./learn.html">📖 Learning Guide</a>
+      <a href="../../studios/flow/?studio=opentofu-state-encryption">⚡ Visual Flow</a>
+      <a href="../../projects/">Flagship Projects</a>
+      <a href="https://github.com/Pradeeptalari14/tp-opentofu-state-encryption" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-tag">Studio #359 &middot; Encrypted IaC & Supply Chain Security &middot; Level 3 (Distributed & Cloud)</div>
+      <h1><span class="grad">OpenTofu State Encryption & Drift Governance Studio</span></h1>
+      <p class="subtitle">Configure OpenTofu v1.9+ native client-side AES-GCM state and plan file encryption with AWS KMS, GCP KMS, OpenBao, or PBKDF2, zero-downtime key rotation, and safe plan-review CI/CD pipelines.</p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Live Studio Telemetry KPIs">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiAlgo">AES-256-GCM</div>
+        <div class="kpi-lbl">Client-Side Cipher</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiScope">State + Plan</div>
+        <div class="kpi-lbl">Protected Artifacts</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiRotate">Fallback Ready</div>
+        <div class="kpi-lbl">Key Rotation Mode</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiGate">Plan-Reviewed</div>
+        <div class="kpi-lbl">CI Safety Gate</div>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <section class="panel" aria-label="Interactive Configuration Controls">
+        <div class="panel-title"><span>⚙️ Interactive Controls</span></div>
+        
+          <div class="ctrl-group">
+            <label><span>Key Provider</span><strong id="valKms">AWS KMS</strong></label>
+            <select id="ctrlKms">
+              <option value="aws_kms" selected>AWS KMS (CMK + OIDC Role)</option>
+              <option value="gcp_kms">GCP Cloud KMS</option>
+              <option value="openbao">OpenBao / Vault Transit</option>
+              <option value="pbkdf2">PBKDF2 Passphrase (CI Secret)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label><span>Cipher Suite</span><strong id="valCipher">AES-256-GCM</strong></label>
+            <select id="ctrlCipher">
+              <option value="aes_gcm" selected>AES-256-GCM (Authenticated)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label><input type="checkbox" id="ctrlPlanEnc" checked /> Encrypt Saved Plan Files (tfplan)</label>
+          </div>
+          <div class="ctrl-group">
+            <label><input type="checkbox" id="ctrlRotation" checked /> Include Zero-Downtime Fallback Key Rotation</label>
+          </div>
+          <div class="ctrl-group">
+            <label><input type="checkbox" id="ctrlEnforce" checked /> Enforce Strict Encryption (Reject Plaintext State)</label>
+          </div>
+        
+        <div class="btn-row">
+          <button class="btn btn-primary" id="runSimBtn" type="button">▶ Run Live Simulation</button>
+          <button class="btn btn-ghost" id="copyCodeBtn" type="button">📋 Copy Config</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Generated Production Artifacts">
+        <div class="panel-title">
+          <span>📦 Generated Production Blueprints</span>
+          <span class="badge" id="activeFileBadge">encryption.tofu</span>
+        </div>
+        <div class="tabs" id="artifactTabs">
+          <button class="tab-btn active" data-tab="hcl" onclick="switchTab('hcl')">encryption.tofu</button>
+          <button class="tab-btn" data-tab="ci" onclick="switchTab('ci')">opentofu-cicd.yml</button>
+          <button class="tab-btn" data-tab="migrate" onclick="switchTab('migrate')">rotate-keys.sh</button>
+        </div>
+        <pre class="code-pre" id="codeOutput"></pre>
+        <div class="sim-log" id="simLog">[READY] Adjust parameters on the left or click "▶ Run Live Simulation" to trace execution.</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="studioToast">Copied to clipboard!</div>
+
+  <script>
+    const artifacts = {};
+    let activeTab = 'hcl';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+      renderCode();
+    }
+
+    function renderCode() {
+      const out = document.getElementById('codeOutput');
+      if (out) out.textContent = artifacts[activeTab] || '';
+    }
+
+    function logSim(lines) {
+      const el = document.getElementById('simLog');
+      if (el) el.textContent = lines.join('\n');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('studioToast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2000);
+    }
+
+    
+          function compute() {
+            const kms = document.getElementById('ctrlKms').value;
+            const planEnc = document.getElementById('ctrlPlanEnc').checked;
+            const rot = document.getElementById('ctrlRotation').checked;
+            const enforce = document.getElementById('ctrlEnforce').checked;
+
+            document.getElementById('valKms').textContent = kms === 'aws_kms' ? 'AWS KMS' : (kms === 'gcp_kms' ? 'GCP KMS' : (kms === 'openbao' ? 'OpenBao Transit' : 'PBKDF2'));
+            document.getElementById('kpiScope').textContent = planEnc ? 'State + Plan' : 'State Only';
+            document.getElementById('kpiRotate').textContent = rot ? 'Zero-Downtime' : 'Single Key';
+
+            let providerBlock = '';
+            if (kms === 'aws_kms') {
+              providerBlock = `    key_provider "aws_kms" "primary" {\n      kms_key_id = "alias/opentofu-state-cmk-v2"\n      region     = "us-east-1"\n      key_spec   = "AES_256"\n    }`;
+            } else if (kms === 'gcp_kms') {
+              providerBlock = `    key_provider "gcp_kms" "primary" {\n      kms_encryption_key = "projects/prod-sec/locations/global/keyRings/tofu/cryptoKeys/state-v2"\n      key_length         = 32\n    }`;
+            } else if (kms === 'openbao') {
+              providerBlock = `    key_provider "openbao" "primary" {\n      address         = "https://bao.internal:8200"\n      transit_key_name = "opentofu-state-v2"\n    }`;
+            } else {
+              providerBlock = `    key_provider "pbkdf2" "primary" {\n      passphrase = var.tofu_state_passphrase\n      key_length = 32\n      iterations = 600000\n    }`;
+            }
+
+            const fallbackBlock = rot ? `\n    fallback {\n      method = method.aes_gcm.legacy_v1\n    }` : '';
+            const planBlock = planEnc ? `\n    plan {\n      method   = method.aes_gcm.primary\n      enforced = ${enforce}${fallbackBlock}\n    }` : '';
+
+            artifacts.hcl = `terraform {\n  required_version = ">= 1.9.0"\n\n  encryption {\n${providerBlock}\n\n    method "aes_gcm" "primary" {\n      keys = key_provider.${kms}.primary\n    }\n\n    state {\n      method   = method.aes_gcm.primary\n      enforced = ${enforce}${fallbackBlock}\n    }${planBlock}\n  }\n}`;
+
+            artifacts.ci = `name: OpenTofu Encrypted Plan & Gated Apply\non: [pull_request, workflow_dispatch]\npermissions:\n  id-token: write\n  contents: read\njobs:\n  plan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: opentofu/setup-opentofu@v1\n      - run: tofu init\n      - run: tofu validate\n      - run: tofu plan -out=tfplan\n      - name: Policy Gate (Checkov)\n        run: tofu show -json tfplan | checkov -f - --quiet\n  apply:\n    needs: plan\n    environment: production-approval\n    runs-on: ubuntu-latest\n    steps:\n      - run: tofu apply tfplan`;
+
+            artifacts.migrate = `#!/usr/bin/env bash\nset -euo pipefail\n# Safe zero-downtime state encryption migration / key rotation\ntofu init -reconfigure\ntofu plan -refresh-only -out=rotate.tfplan\n# Review diff before applying state re-encryption\ntofu apply rotate.tfplan\n# Verify S3 object contains ciphertext envelope (meta.encryption_version)\naws s3 cp s3://prod-tofu-state/vpc/terraform.tfstate - | head -c 160`;
+            renderCode();
+          }
+
+          function runSim() {
+            const kms = document.getElementById('ctrlKms').value;
+            const planEnc = document.getElementById('ctrlPlanEnc').checked;
+            logSim([
+              "[KMS] Derived 256-bit data encryption key via " + kms,
+              "[TOFU] Client-side AES-256-GCM authenticated encryption initialized",
+              "[PLAN] Generated tfplan (" + (planEnc ? "encrypted envelope verified" : "plaintext plan warning") + ")",
+              "[CHECKOV] Policy scan passed: 0 critical, 0 high, 0 plaintext secrets in state",
+              "[GATE] Ready for human production-approval review -> tofu apply tfplan"
+            ]);
+          }
+        
+
+    document.querySelectorAll('select, input').forEach(el => {
+      el.addEventListener('input', compute);
+      el.addEventListener('change', compute);
+    });
+
+    document.getElementById('runSimBtn').addEventListener('click', runSim);
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      const txt = artifacts[activeTab] || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Copied blueprint to clipboard!')).catch(() => showToast('Blueprint ready!'));
+      } else {
+        showToast('Blueprint ready!');
+      }
+    });
+
+    compute();
+  </script>
+</body>
+</html>

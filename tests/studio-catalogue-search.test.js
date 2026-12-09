@@ -8,8 +8,8 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
   const toolsJsonPath = path.resolve(__dirname, '../tools/tools.json');
   const toolsData = JSON.parse(fs.readFileSync(toolsJsonPath, 'utf8'));
 
-  it('tools.json should contain at least 354 studios', () => {
-    expect(toolsData.length).toBeGreaterThanOrEqual(354);
+  it('tools.json should contain at least 360 studios', () => {
+    expect(toolsData.length).toBeGreaterThanOrEqual(360);
   });
 
   it('tools/index.html static HTML should not show No Studios Found by default', () => {
@@ -24,13 +24,13 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
     expect(style.includes('display: none') || hasHidden).toBe(true);
   });
 
-  it('tools/index.html should have search placeholder mentioning 354 studios', () => {
+  it('tools/index.html should have search placeholder mentioning 360 studios', () => {
     const htmlText = fs.readFileSync(toolsHtmlPath, 'utf8');
     const dom = new JSDOM(htmlText);
     const searchInput = dom.window.document.getElementById('tools-search');
 
     expect(searchInput).not.toBeNull();
-    expect(searchInput.getAttribute('placeholder')).toMatch(/(354)/);
+    expect(searchInput.getAttribute('placeholder')).toMatch(/(360)/);
     expect(searchInput.getAttribute('placeholder')).not.toContain('309');
     expect(searchInput.getAttribute('placeholder')).not.toContain('291');
     expect(searchInput.getAttribute('placeholder')).not.toContain('267');
@@ -48,12 +48,12 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
       counts[filter] = parseInt(count, 10);
     });
 
-    expect(counts['all']).toBeGreaterThanOrEqual(354);
-    expect(counts['ai']).toBeGreaterThanOrEqual(242);
-    expect(counts['cloud']).toBe(29);
-    expect(counts['cicd']).toBe(17);
+    expect(counts['all']).toBeGreaterThanOrEqual(360);
+    expect(counts['ai']).toBeGreaterThanOrEqual(244);
+    expect(counts['cloud']).toBe(31);
+    expect(counts['cicd']).toBe(18);
     expect(counts['automation']).toBe(36);
-    expect(counts['observability']).toBe(30);
+    expect(counts['observability']).toBe(31);
   });
 
   it('should filter studios by keyword search and category', () => {
@@ -108,7 +108,7 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
     expect(filterCards('', 'ai')).toBeGreaterThanOrEqual(237);
 
     // 3. Cloud category
-    expect(filterCards('', 'cloud')).toBe(29);
+    expect(filterCards('', 'cloud')).toBe(31);
 
     // 4. Keyword search for "docker"
     const dockerMatches = filterCards('docker', 'all');

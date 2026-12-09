@@ -1,6 +1,6 @@
 # Developer Studios: GitHub Provisioning & Execution Guide
 
-This handbook provides SREs and Platform Engineers with the exact commands and pipeline flow to bootstrap GitHub repositories and execute compiled configurations for all **354 Developer Studios** in the portfolio.
+This handbook provides SREs and Platform Engineers with the exact commands and pipeline flow to bootstrap GitHub repositories and execute compiled configurations for all **360 Developer Studios** in the portfolio.
 
 ---
 
@@ -34,7 +34,7 @@ sequenceDiagram
     Engineer->>Script: Run Node/Bash Execution Script
     Script->>gh: Check auth status ('gh auth status')
     gh-->>Script: Authenticated as User
-    loop For each of the 354 Studios
+    loop For each of the 360 Studios
         Script->>gh: gh repo create Pradeeptalari14/tp-<folder> --public
         gh->>API: POST /user/repos (with descriptions & default branches)
         API-->>gh: Repository Created (HTTP 201)
@@ -68,7 +68,7 @@ graph TD
 
 ## 🌟 Flagship Production Systems & Architecture Center Provisioning
 
-In addition to the 354 developer studios, the 6 core architectural platforms and Architecture Center are provisioned as independent, production-grade repositories:
+In addition to the 360 developer studios, the 6 core architectural platforms and Architecture Center are provisioned as independent, production-grade repositories:
 
 | Flagship Platform | GitHub Repository | Clone & Verification Command | Architecture Showcase |
 | :--- | :--- | :--- | :--- |
@@ -84,7 +84,7 @@ In addition to the 354 developer studios, the 6 core architectural platforms and
 
 ## 2. Batch Repository Creation Automation Script
 
-You can copy and save the script below as `scratch/create-github-repos.js` on your machine, then execute it to automatically create all 354 public repositories under your profile:
+You can copy and save the script below as `scratch/create-github-repos.js` on your machine, then execute it to automatically create all 360 public repositories under your profile:
 
 ```javascript
 // File: scratch/create-github-repos.js
@@ -127,12 +127,12 @@ tools.forEach((tool, index) => {
   }
 });
 
-console.log("🎉 All 354 target repositories have been processed!");
+console.log("🎉 All 360 target repositories have been processed!");
 ```
 
 ---
 
-## 3. Exhaustive 354-Repository Execution Matrix
+## 3. Exhaustive 360-Repository Execution Matrix
 
 This table lists every studio, its Git repository name, the primary configuration file it compiles, where that file should be committed, and the exact command line strings to apply and verify the setup:
 
@@ -513,11 +513,11 @@ Whenever a configuration needs an update:
 2. **Commit:** Replace the outdated config file in your local cloned git repository (following the *Commit Destination* in the matrix above).
 3. **Verify:** Commit and push the file to your `main` branch. Run the *Validation Command* locally or let your CI pipeline verify the output.
 
-### D. SRE Best Practices: Managing 354 Repositories at Scale
+### D. SRE Best Practices: Managing 360 Repositories at Scale
 
-As your platform scales to 354 micro-repositories, manually configuring each repository becomes an operational bottleneck. Implement the following automation practices:
+As your platform scales to 360 micro-repositories, manually configuring each repository becomes an operational bottleneck. Implement the following automation practices:
 1. **GitHub Org-Level Secrets:**
-   - Instead of configuring secrets (e.g. `SONAR_TOKEN`, `DOCKER_PASSWORD`, `AWS_ACCESS_KEY_ID`) inside all 354 repositories individually, define them at the **GitHub Organization level**.
+   - Instead of configuring secrets (e.g. `SONAR_TOKEN`, `DOCKER_PASSWORD`, `AWS_ACCESS_KEY_ID`) inside all 360 repositories individually, define them at the **GitHub Organization level**.
    - Set the visibility of these secrets to `Selected repositories` and apply the pattern `tp-*` so all studio repositories inherit them automatically.
 2. **Standard Repository Template:**
    - Create a base template repository (e.g., `tp-template-base`) pre-configured with the standard `.gitignore`, `LICENSE`, and default security linter workflows.

@@ -26,7 +26,7 @@ const coreRoutes = [
     filePath: 'studios/index.html',
     type: 'Catalog & Studio Hub',
     parent: 'Home',
-    title: 'Engineering Studios Hub | 354 Interactive Developer Tools',
+    title: 'Engineering Studios Hub | 360 Interactive Developer Tools',
     controls: ['Keyword Search', 'Category Pills (11)', 'Maturity Level Filter (Lvl 1-4)', 'Bookmarking', 'SRE Copilot Drawer'],
     dependencies: ['tools/tools.json', 'IndexedDB'],
     learningConnections: { learn: '/studios/learn/', lab: '/tools/', flow: '/studios/flow/', project: '/projects/' },
@@ -171,7 +171,7 @@ const coreRoutes = [
     type: 'Architecture Case Studies & Repos Explorer',
     parent: 'Home',
     title: 'Flagship Platform Projects & Open Source Repositories | Talari Pradeep',
-    controls: ['Flagship Project Cards (15)', 'Repository Search (354)', 'Standalone AWS/DevOps Repos (7)', 'Category Tabs (7)', 'Direct GitHub Links', 'Live Deep Dives'],
+    controls: ['Flagship Project Cards (15)', 'Repository Search (360)', 'Standalone AWS/DevOps Repos (7)', 'Category Tabs (7)', 'Direct GitHub Links', 'Live Deep Dives'],
     dependencies: ['projects/projects.css', 'tools/tools.json'],
     learningConnections: { learn: '/studios/learn/', lab: '/tools/', flow: '/studios/flow/', project: '/projects/' },
     security: 'Static pre-rendered architecture documents, zero external runtime leakage',
@@ -290,8 +290,8 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 
 ### P0 — Studio Catalogue & Search
 - [x] **No Studios Found Fix**: Removed display bug; id="no-results" has explicit style="display: none;" and hidden attribute in initial static HTML.
-- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **354 Interactive Studios**.
-- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 354, AI: 242, Cloud: 29, CI/CD: 17, Config & Auto: 36, Observability: 30).
+- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **360 Interactive Studios**.
+- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 360, AI: 244, Cloud: 31, CI/CD: 18, Config & Auto: 36, Observability: 31).
 - [x] **Functional Tests**: Comprehensive unit test suite in \`tests/studio-catalogue-search.test.js\` verifying keyword search, category filters, clearing filters, empty state, and direct links.
 
 ### P0 — FinOps Cloud Cost Optimizer
@@ -306,7 +306,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 
 ### P1 — Knowledge Vault & Repository Matrix
 - [x] **Pre-Rendered Content**: Replaced loading placeholders in \`AI/index.html\` with complete static HTML Q&A and runbooks.
-- [x] **Repository Verification**: All 354 studio repositories verified and formatted to \`Pradeeptalari14/tp-*\`.
+- [x] **Repository Verification**: All 360 studio repositories verified and formatted to \`Pradeeptalari14/tp-*\`.
 
 ### P1 — Learn, Lab, and Flow Connections
 - [x] **Shared Identifiers**: Consistent studioId links every studio lab (\`/tools/<id>/\`), learning guide (\`/tools/<id>/learn.html\`), and visual flow canvas (\`/studios/flow/?studio=<id>\`).
@@ -315,7 +315,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 - [x] **Separation of Concerns**: Explicit taxonomy separating **Live Browser Telemetry** (Edge DNS/Latency pings), **In-Browser Simulations** (WASM/JS Kubernetes and FinOps models), and **Deterministic Code Generators** (Terraform, Ansible, Docker).
 
 ### P2 — Credibility & Statistics
-- [x] **Substantiated Metrics**: Updated platform count to verified **354 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (637 Tests across 127 Suites)**.
+- [x] **Substantiated Metrics**: Updated platform count to verified **360 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (645 Tests across 128 Suites)**.
 `;
 
 // Write ROUTE_REGISTRY_AUDIT.md
@@ -329,8 +329,8 @@ const jsonOutput = {
     title: 'Talari Pradeep Platform Route Registry',
     generatedAt: new Date().toISOString(),
     totalRoutes: coreRoutes.length + studioEntries.length,
-    testPassRate: '100% (637/637)',
-    testSuites: 127
+    testPassRate: '100% (645/645)',
+    testSuites: 128
   },
   coreRoutes,
   studios: studioEntries

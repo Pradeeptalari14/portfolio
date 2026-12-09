@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA Dynamo Disaggregated LLM Serving Studio — Production Learning Guide &amp; Real-Time Drills</title>
+  <meta name="description" content="Production learning guide, architecture treatment, anti-patterns, and CLI verification drill for NVIDIA Dynamo Disaggregated LLM Serving Studio." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #060911; --card: rgba(15, 23, 42, 0.78); --border: rgba(255,255,255,0.08); --text: #f8fafc; --muted: #94a3b8; --accent: #22c55e; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; padding-bottom: 4rem; }
+    a { color: inherit; text-decoration: none; }
+    .top-nav { position: sticky; top: 0; background: rgba(6,9,17,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .wrap { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+    h1, h2 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.75rem; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.3rem; margin-top: 2rem; color: var(--accent); }
+    p { color: #cbd5e1; margin-bottom: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem; margin: 1.25rem 0; }
+    .code { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #38bdf8; overflow-x: auto; white-space: pre-wrap; }
+    .btn { display: inline-block; background: var(--accent); color: #020617; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <strong>⚡ NVIDIA Dynamo Disaggregated LLM Serving Studio</strong>
+    <div style="display:flex; gap:1rem; font-size:0.85rem; color:#94a3b8;">
+      <a href="./">Launch Studio →</a>
+      <a href="../../studios/learn/">All Learning Guides</a>
+      <a href="../../studios/">Studios Hub</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <h1>NVIDIA Dynamo Disaggregated LLM Serving Studio — Production Guide</h1>
+    <p>Architect disaggregated Prefill vs Decode GPU pools, KV-cache aware smart routing, NIXL RDMA KV-block transfers, and SLA-driven dynamic worker scaling across H100/B200 clusters.</p>
+    <div class="card">
+      <h2>1. Core Mental Model &amp; Production Use Case</h2>
+      <p><strong>Domain:</strong> Disaggregated LLM Inference & GPU Serving &middot; <strong>Maturity:</strong> Level 4 (Kernel & Deep AI)</p>
+      <p>Disaggregated prefill/decode LLM serving, KV-aware routing, NIXL zero-copy RDMA KV transfer, and SLA-based elastic GPU scaling.</p>
+      <p>Eliminating prefill-decode interference on 70B–671B parameter models by separating compute-bound Prefill workers from memory-bandwidth-bound Decode workers using NVIDIA Dynamo + NIXL RDMA.</p>
+    </div>
+    <div class="card">
+      <h2>2. Recommended Production Treatment</h2>
+      <p>Size Prefill/Decode GPU ratios to match prompt-to-output token ratios, enable KV-cache aware prefix routing, transfer KV blocks over InfiniBand/RoCEv2 NIXL, and autoscale pools independently on TTFT & TPOT SLOs.</p>
+    </div>
+    <div class="card">
+      <h2>3. Anti-Pattern to Avoid</h2>
+      <p>Colocating long-context 64K prefill bursts on decode replicas, causing severe TPOT jitter and 3× lower effective throughput per H100.</p>
+    </div>
+    <div class="card">
+      <h2>4. Real-Time Verification Drill</h2>
+      <div class="code">dynamo serve graphs.disagg:Frontend --prefill-workers 4 --decode-workers 8 --kv-router-overlap 0.85</div>
+      <p style="margin-top:0.75rem;"><strong>Target SRE Metric:</strong> TTFT &lt;180ms, TPOT &lt;14ms & 2.4× Tokens/Sec/GPU Uplift</p>
+    </div>
+    <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-top:1.5rem;">
+      <a href="./" class="btn">Launch Interactive Studio #356 →</a>
+      <a href="https://github.com/Pradeeptalari14/tp-nvidia-dynamo-serving" target="_blank" rel="noopener noreferrer" class="btn" style="background:rgba(255,255,255,0.08); color:#fff; border:1px solid var(--border);">GitHub Repository ↗</a>
+    </div>
+  </main>
+</body>
+</html>

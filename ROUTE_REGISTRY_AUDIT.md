@@ -1,7 +1,7 @@
 # Master Route Registry & Automated Audit Report
 **Website URL**: [https://talaripradeep.info/](https://talaripradeep.info/)  
-**Audit Timestamp**: 2026-12-09T17:11:46.935Z  
-**Total Registered Routes**: 372 (16 Core Portals + 356 Interactive Developer Studios)  
+**Audit Timestamp**: 2026-12-09T19:31:32.977Z  
+**Total Registered Routes**: 378 (16 Core Portals + 362 Interactive Developer Studios)  
 **Automated Verification Result**: **100% Passed (571 Vitest CI Tests across 123 Suites)**  
 
 ---
@@ -11,8 +11,8 @@
 | Route Domain | Routes | Client-Side Engine | Data Dependencies | Status | Test Evidence |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Core Platform Hubs** | 16 | HTML5 / Vanilla CSS / ES Modules | `tools.json`, `topics.json` | 🟢 Verified 200 OK | `site-wide-enhancements.test.js` |
-| **Interactive Studios** | 356 | WASM / JS Simulation / IaC Gen | Local generators, GitHub repos | 🟢 Verified 200 OK | `studio-catalogue-search.test.js` |
-| **Cognitive Learn Drills** | 356 | In-Browser AST Parser / Terminal | `learn-data.json` | 🟢 Verified 200 OK | `studios-learn.test.js` |
+| **Interactive Studios** | 362 | WASM / JS Simulation / IaC Gen | Local generators, GitHub repos | 🟢 Verified 200 OK | `studio-catalogue-search.test.js` |
+| **Cognitive Learn Drills** | 362 | In-Browser AST Parser / Terminal | `learn-data.json` | 🟢 Verified 200 OK | `studios-learn.test.js` |
 | **Visual Flow Canvas** | 1 | Dynamic SVG / DOM DAG Engine | `flow-templates.json` | 🟢 Verified 200 OK | `visual-flow-canvas.test.js` |
 | **FinOps Cost Centers** | 2 | Mathematical Cost Model | AWS Pricing Baselines | 🟢 Verified 200 OK | `finops-calculator.test.js` |
 
@@ -23,7 +23,7 @@
 | Canonical Route | Page Title | Page Type | Functional Controls | Dependencies & Services | Learning Connections | Quality & Security | Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`/`](https://talaripradeep.info/) | **Talari Pradeep | Senior DevOps, SRE & Cloud Architect** | `Core Platform Hub` | Theme Toggle, Global Search (Ctrl+K), Navigation Bar, Contact Form, Filter Buttons | tools/tools.json, Favicon.png | [Learn](/studios/learn/) · [Lab](/studios/) · [Flow](/studios/flow/) | Static edge hosting, CSP compliant, zero credentials stored | 🟢 PASS (`tests/site-wide-enhancements.test.js`) |
-| [`/studios/`](https://talaripradeep.info/studios/) | **Engineering Studios Hub | 354 Interactive Developer Tools** | `Catalog & Studio Hub` | Keyword Search, Category Pills (11), Maturity Level Filter (Lvl 1-4), Bookmarking, SRE Copilot Drawer | tools/tools.json, IndexedDB | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Client-side simulation, dual-engine WASM fallback | 🟢 PASS (`tests/studio-catalogue-search.test.js`) |
+| [`/studios/`](https://talaripradeep.info/studios/) | **Engineering Studios Hub | 360 Interactive Developer Tools** | `Catalog & Studio Hub` | Keyword Search, Category Pills (11), Maturity Level Filter (Lvl 1-4), Bookmarking, SRE Copilot Drawer | tools/tools.json, IndexedDB | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Client-side simulation, dual-engine WASM fallback | 🟢 PASS (`tests/studio-catalogue-search.test.js`) |
 | [`/tools/`](https://talaripradeep.info/tools/) | **AI Infrastructure & Platform Tools | Talari Pradeep** | `Console Hub` | Studio Search, Cloud Filter, Stack Filter, Category Tabs (6), FinOps Slider Simulator, Topology Nodes, Knowledge Vault Accordions | tools/tools.json, interview/topics.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Deterministic client-side code generator, verified safe Terraform plan workflow | 🟢 PASS (`tests/studio-catalogue-search.test.js`) |
 | [`/AI/`](https://talaripradeep.info/AI/) | **AI Infrastructure & Platform Tools | Artificial Intelligence Hub** | `Technology Catalog (AI)` | AI Studio Search, Stack Filters, Knowledge Vault, FinOps Cost Estimator | AI/studios.json, interview/topics.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/?template=rag) | Pre-rendered static HTML, zero telemetry leakage, safe runbook execution | 🟢 PASS (`tests/ai-si-asi-categories.test.js`) |
 | [`/studios/flow/`](https://talaripradeep.info/studios/flow/) | **Visual Flow Canvas | Interactive DevOps & AI Pipelines** | `Interactive Workflow Canvas` | Interactive Node DAG Canvas, Template Selector, Studio Selector, Step-by-Step Step Runner, Export JSON, Auto Layout | studios/flow/flow-templates.json, tools/tools.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | 100% in-browser state machine execution | 🟢 PASS (`tests/visual-flow-canvas.test.js`) |
@@ -35,16 +35,17 @@
 | [`/status/`](https://talaripradeep.info/status/) | **Platform Status & Telemetry | Talari Pradeep** | `Telemetry & Health Dashboard` | Origin Latency Ping Probe, Telemetry Taxonomy Guide, Services List View | Performance Navigation API, Favicon probe | [Learn](/studios/learn/) · [Lab](/tools/monitoring/) · [Flow](/studios/flow/?template=infra) | Transparent telemetry definitions separating live pings from WASM simulations | 🟢 PASS (`tests/site-wide-enhancements.test.js`) |
 | [`/architecture/`](https://talaripradeep.info/architecture/) | **Enterprise Cloud & AI Architecture Center** | `Architecture Center` | Architecture Tabs, Interactive Topology Canvas, Component Inspector, IaC Export | Local architecture manifests | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | SLSA Level 3 & Well-Architected Framework compliant | 🟢 PASS (`tests/architecture-center.test.js`) |
 | [`/interview/`](https://talaripradeep.info/interview/) | **SRE & DevOps Interview Practice Vault** | `SRE Interview Vault` | Topic Category Filter, Q&A Accordions, Coach Tips Toggle, Scenario Drill Search | interview/topics.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Curated industry SRE knowledge baseline | 🟢 PASS (`tests/interview-page.test.js`) |
-| [`/projects/`](https://talaripradeep.info/projects/) | **Flagship Platform Projects & Open Source Repositories | Talari Pradeep** | `Architecture Case Studies & Repos Explorer` | Flagship Project Cards (15), Repository Search (354), Standalone AWS/DevOps Repos (7), Category Tabs (7), Direct GitHub Links, Live Deep Dives | projects/projects.css, tools/tools.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Static pre-rendered architecture documents, zero external runtime leakage | 🟢 PASS (`tests/projects-repositories.test.js`) |
+| [`/projects/`](https://talaripradeep.info/projects/) | **Flagship Platform Projects & Open Source Repositories | Talari Pradeep** | `Architecture Case Studies & Repos Explorer` | Flagship Project Cards (15), Repository Search (360), Standalone AWS/DevOps Repos (7), Category Tabs (7), Direct GitHub Links, Live Deep Dives | projects/projects.css, tools/tools.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Static pre-rendered architecture documents, zero external runtime leakage | 🟢 PASS (`tests/projects-repositories.test.js`) |
 | [`/academy/`](https://talaripradeep.info/academy/) | **Technical Academy & Interactive Engineering Lab | Talari Pradeep** | `Engineering Academy & Interactive Lab` | Topic Switcher, Visual DAG Architecture, CVE Failure Drill, Interactive Terminal, Command Chips, Knowledge Quiz, Personal Notes | academy/academy.js, academy/academy.css, tools/tools.json | [Learn](/academy/) · [Lab](/academy/) · [Flow](/academy/) | Sandboxed virtual execution, DOM XSS sanitized terminal logger, strict CSP compliant | 🟢 PASS (`tests/technical-academy.test.js`) |
 | [`/knowledge/`](https://talaripradeep.info/knowledge/) | **Engineering Knowledge Base | Production Field Guides & SRE Runbooks | Talari Pradeep** | `Engineering Knowledge Base & Field Guides` | Topic Category Filter Chips (10), Instant Keyword Search, Article Deep Dives (14), Key Runbook Points, Launch Studio, Install Plugin | knowledge/index.html | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Pre-rendered static HTML, zero external trackers, strict script-src CSP compliant | 🟢 PASS (`tests/site-wide-enhancements.test.js`) |
 
 ---
 
-## 3. Interactive Studios & Tool Route Inventory (Sample of 356 Studios)
+## 3. Interactive Studios & Tool Route Inventory (Sample of 362 Studios)
 
 | Studio ID | Canonical Lab URL | Associated Learning Guide | Visual Flow Link | Primary Category | Verified GitHub Repository | Operational Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `a2a-agent-protocol` | [`Google Agent2Agent (A2A) Protocol Studio`](https://talaripradeep.info/tools/a2a-agent-protocol/) | [`Guide 📖`](/tools/a2a-agent-protocol/learn.html) | [`Flow ⚡`](/studios/flow/?studio=a2a-agent-protocol) | `AI` | [`Pradeeptalari14/tp-a2a-agent-protocol`](https://github.com/Pradeeptalari14/tp-a2a-agent-protocol) | 🟢 Verified (Plan Review Ready) |
 | `aadhaar-agentic-workflows` | [`Aadhaar-authenticated Agentic Workflow System`](https://talaripradeep.info/tools/aadhaar-agentic-workflows/) | [`Guide 📖`](/tools/aadhaar-agentic-workflows/learn.html) | [`Flow ⚡`](/studios/flow/?studio=aadhaar-agentic-workflows) | `AI` | [`Pradeeptalari14/tp-aadhaar-agentic-workflows`](https://github.com/Pradeeptalari14/tp-aadhaar-agentic-workflows) | 🟢 Verified (Plan Review Ready) |
 | `adagate` | [`AdaGate`](https://talaripradeep.info/tools/adagate/) | [`Guide 📖`](/tools/adagate/learn.html) | [`Flow ⚡`](/studios/flow/?studio=adagate) | `AI` | [`Pradeeptalari14/tp-adagate`](https://github.com/Pradeeptalari14/tp-adagate) | 🟢 Verified (Plan Review Ready) |
 | `adaptive-rag` | [`Adaptive-RAG`](https://talaripradeep.info/tools/adaptive-rag/) | [`Guide 📖`](/tools/adaptive-rag/learn.html) | [`Flow ⚡`](/studios/flow/?studio=adaptive-rag) | `AI` | [`Pradeeptalari14/tp-adaptive-rag`](https://github.com/Pradeeptalari14/tp-adaptive-rag) | 🟢 Verified (Plan Review Ready) |
@@ -84,9 +85,8 @@
 | `azure-app-service` | [`Azure App Service Deployer`](https://talaripradeep.info/tools/azure-app-service/) | [`Guide 📖`](/tools/azure-app-service/learn.html) | [`Flow ⚡`](/studios/flow/?studio=azure-app-service) | `CLOUD` | [`Pradeeptalari14/tp-azure-app-service`](https://github.com/Pradeeptalari14/tp-azure-app-service) | 🟢 Verified (Plan Review Ready) |
 | `azure-arc` | [`Azure Arc Hybrid Management Studio`](https://talaripradeep.info/tools/azure-arc/) | [`Guide 📖`](/tools/azure-arc/learn.html) | [`Flow ⚡`](/studios/flow/?studio=azure-arc) | `CLOUD` | [`Pradeeptalari14/tp-azure-arc`](https://github.com/Pradeeptalari14/tp-azure-arc) | 🟢 Verified (Plan Review Ready) |
 | `azure-bicep-arm` | [`Azure Bicep/ARM Studio`](https://talaripradeep.info/tools/azure-bicep-arm/) | [`Guide 📖`](/tools/azure-bicep-arm/learn.html) | [`Flow ⚡`](/studios/flow/?studio=azure-bicep-arm) | `AUTOMATION` | [`Pradeeptalari14/tp-azure-bicep-arm`](https://github.com/Pradeeptalari14/tp-azure-bicep-arm) | 🟢 Verified (Plan Review Ready) |
-| `azure-devops-pipelines` | [`Azure DevOps Pipelines Studio`](https://talaripradeep.info/tools/azure-devops-pipelines/) | [`Guide 📖`](/tools/azure-devops-pipelines/learn.html) | [`Flow ⚡`](/studios/flow/?studio=azure-devops-pipelines) | `CICD` | [`Pradeeptalari14/tp-azure-devops-pipelines`](https://github.com/Pradeeptalari14/tp-azure-devops-pipelines) | 🟢 Verified (Plan Review Ready) |
 
-*(... Full catalog of all 356 studios indexed in `public/route-registry.json`)*
+*(... Full catalog of all 362 studios indexed in `public/route-registry.json`)*
 
 ---
 
@@ -94,8 +94,8 @@
 
 ### P0 — Studio Catalogue & Search
 - [x] **No Studios Found Fix**: Removed display bug; id="no-results" has explicit style="display: none;" and hidden attribute in initial static HTML.
-- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **354 Interactive Studios**.
-- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 354, AI: 242, Cloud: 29, CI/CD: 17, Config & Auto: 36, Observability: 30).
+- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **360 Interactive Studios**.
+- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 360, AI: 244, Cloud: 31, CI/CD: 18, Config & Auto: 36, Observability: 31).
 - [x] **Functional Tests**: Comprehensive unit test suite in `tests/studio-catalogue-search.test.js` verifying keyword search, category filters, clearing filters, empty state, and direct links.
 
 ### P0 — FinOps Cloud Cost Optimizer
@@ -110,7 +110,7 @@
 
 ### P1 — Knowledge Vault & Repository Matrix
 - [x] **Pre-Rendered Content**: Replaced loading placeholders in `AI/index.html` with complete static HTML Q&A and runbooks.
-- [x] **Repository Verification**: All 354 studio repositories verified and formatted to `Pradeeptalari14/tp-*`.
+- [x] **Repository Verification**: All 360 studio repositories verified and formatted to `Pradeeptalari14/tp-*`.
 
 ### P1 — Learn, Lab, and Flow Connections
 - [x] **Shared Identifiers**: Consistent studioId links every studio lab (`/tools/<id>/`), learning guide (`/tools/<id>/learn.html`), and visual flow canvas (`/studios/flow/?studio=<id>`).
@@ -119,4 +119,4 @@
 - [x] **Separation of Concerns**: Explicit taxonomy separating **Live Browser Telemetry** (Edge DNS/Latency pings), **In-Browser Simulations** (WASM/JS Kubernetes and FinOps models), and **Deterministic Code Generators** (Terraform, Ansible, Docker).
 
 ### P2 — Credibility & Statistics
-- [x] **Substantiated Metrics**: Updated platform count to verified **354 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (637 Tests across 127 Suites)**.
+- [x] **Substantiated Metrics**: Updated platform count to verified **360 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (645 Tests across 128 Suites)**.

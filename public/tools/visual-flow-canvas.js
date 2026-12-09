@@ -387,11 +387,11 @@
                 <a href="/plugins/" class="vf-mode-btn" title="42 Claude Plugins (25 Engineer Roles)">🧩 Plugins</a>
               </nav>
 
-              <!-- Studio Selector Dropdown (354 Studios) -->
+              <!-- Studio Selector Dropdown (360 Studios) -->
               <div class="vf-studio-selector-wrapper">
                 <label for="vfStudioSelect" class="vf-studio-label">Studio:</label>
                 <select id="vfStudioSelect" class="vf-studio-select">
-                  <option value="">Select Studio (354 available)...</option>
+                  <option value="">Select Studio (360 available)...</option>
                 </select>
               </div>
 
@@ -1071,7 +1071,7 @@
         });
       });
 
-      let html = `<option value="">Select Studio (354 available)...</option>`;
+      let html = `<option value="">Select Studio (360 available)...</option>`;
       Object.entries(groups).forEach(([catKey, items]) => {
         if (items.length === 0) return;
         const label = cats[catKey] || 'Other Engineering Studios';

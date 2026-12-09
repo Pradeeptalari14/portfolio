@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClickHouse & VictoriaMetrics High-Cardinality Observability Studio — Production Learning Guide &amp; Real-Time Drills</title>
+  <meta name="description" content="Production learning guide, architecture treatment, anti-patterns, and CLI verification drill for ClickHouse & VictoriaMetrics High-Cardinality Observability Studio." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #060911; --card: rgba(15, 23, 42, 0.78); --border: rgba(255,255,255,0.08); --text: #f8fafc; --muted: #94a3b8; --accent: #a855f7; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; padding-bottom: 4rem; }
+    a { color: inherit; text-decoration: none; }
+    .top-nav { position: sticky; top: 0; background: rgba(6,9,17,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .wrap { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+    h1, h2 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.75rem; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.3rem; margin-top: 2rem; color: var(--accent); }
+    p { color: #cbd5e1; margin-bottom: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem; margin: 1.25rem 0; }
+    .code { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #38bdf8; overflow-x: auto; white-space: pre-wrap; }
+    .btn { display: inline-block; background: var(--accent); color: #020617; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <strong>📊 ClickHouse & VictoriaMetrics High-Cardinality Observability Studio</strong>
+    <div style="display:flex; gap:1rem; font-size:0.85rem; color:#94a3b8;">
+      <a href="./">Launch Studio →</a>
+      <a href="../../studios/learn/">All Learning Guides</a>
+      <a href="../../studios/">Studios Hub</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <h1>ClickHouse & VictoriaMetrics High-Cardinality Observability Studio — Production Guide</h1>
+    <p>Design petabyte-scale OpenTelemetry logs & traces ingestion on ClickHouse MergeTree + VictoriaMetrics, benchmark ZSTD columnar compression, and model 80%+ TCO savings vs legacy SaaS APMs.</p>
+    <div class="card">
+      <h2>1. Core Mental Model &amp; Production Use Case</h2>
+      <p><strong>Domain:</strong> High-Cardinality MELT Observability &middot; <strong>Maturity:</strong> Level 3 (Distributed & Cloud)</p>
+      <p>Columnar ClickHouse MergeTree OTel storage, Bloom filter trace indexing, S3 TTL tiering, and VictoriaMetrics high-cardinality metrics.</p>
+      <p>Ingesting billions of high-cardinality Kubernetes traces, structured logs, and eBPF spans without exploding SaaS observability bills or cardinality limits.</p>
+    </div>
+    <div class="card">
+      <h2>2. Recommended Production Treatment</h2>
+      <p>Stream OTel Collector batches via ClickHouse exporter into MergeTree tables with ZSTD(3) codecs, Bloom filter trace_id indexes, TTL tiering to S3 cold storage, and VictoriaMetrics for high-cardinality Prometheus metrics.</p>
+    </div>
+    <div class="card">
+      <h2>3. Anti-Pattern to Avoid</h2>
+      <p>Shipping raw unindexed debug logs and high-cardinality pod_uid/trace_id labels directly into per-GB commercial APM platforms.</p>
+    </div>
+    <div class="card">
+      <h2>4. Real-Time Verification Drill</h2>
+      <div class="code">clickhouse-client --query "SELECT ServiceName, quantile(0.99)(Duration)/1e6 AS p99_ms FROM otel_traces WHERE Timestamp > now() - INTERVAL 15 MINUTE GROUP BY ServiceName"</div>
+      <p style="margin-top:0.75rem;"><strong>Target SRE Metric:</strong> 11× ZSTD Compression & 82% Lower Observability TCO</p>
+    </div>
+    <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-top:1.5rem;">
+      <a href="./" class="btn">Launch Interactive Studio #360 →</a>
+      <a href="https://github.com/Pradeeptalari14/tp-clickhouse-observability" target="_blank" rel="noopener noreferrer" class="btn" style="background:rgba(255,255,255,0.08); color:#fff; border:1px solid var(--border);">GitHub Repository ↗</a>
+    </div>
+  </main>
+</body>
+</html>

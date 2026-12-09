@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Agent2Agent (A2A) Protocol Studio | Talari Pradeep</title>
+  <meta name="description" content="Discover remote AI agents via /.well-known/agent.json AgentCards, simulate JSON-RPC 2.0 task lifecycles, stream SSE artifacts, and bridge A2A with Anthropic MCP tool servers." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); align-items: center; }
+    .nav-links a:hover { color: #fff; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .hero { margin-bottom: 2rem; }
+    .hero-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.65rem; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .subtitle { color: var(--muted); max-width: 860px; font-size: 0.98rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.75rem 0 2rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.25rem; }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+    .studio-grid { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; }
+    .panel-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .ctrl-group { margin-bottom: 1rem; }
+    .ctrl-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; gap: 0.5rem; }
+    .ctrl-group strong { color: var(--text); font-family: var(--font-mono); font-size: 0.8rem; }
+    .ctrl-group select, .ctrl-group input[type="range"] { width: 100%; }
+    .ctrl-group select { background: #020617; color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.84rem; }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.15rem; }
+    .btn { border: none; border-radius: 8px; padding: 0.55rem 1rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #020617; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid var(--border); }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .tab-btn { background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.75rem; font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .code-pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; font-family: var(--font-mono); font-size: 0.8rem; color: #e2e8f0; overflow-x: auto; white-space: pre; min-height: 240px; line-height: 1.55; }
+    .sim-log { margin-top: 1.15rem; background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: #34d399; white-space: pre-wrap; min-height: 120px; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #0f172a; border: 1px solid var(--accent); color: #fff; padding: 0.65rem 1rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; display: none; z-index: 200; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="../../studios/" class="brand">
+      <span>🤝 A2A Protocol Studio</span>
+      <span class="badge">STUDIO #355 &middot; 2026 FRONTIER</span>
+    </a>
+    <div class="nav-links">
+      <a href="../../studios/">← All 360 Studios</a>
+      <a href="./learn.html">📖 Learning Guide</a>
+      <a href="../../studios/flow/?studio=a2a-agent-protocol">⚡ Visual Flow</a>
+      <a href="../../projects/">Flagship Projects</a>
+      <a href="https://github.com/Pradeeptalari14/tp-a2a-agent-protocol" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-tag">Studio #355 &middot; Multi-Agent Interoperability & Protocols &middot; Level 4 (Kernel & Deep AI)</div>
+      <h1><span class="grad">Google Agent2Agent (A2A) Protocol Studio</span></h1>
+      <p class="subtitle">Discover remote AI agents via /.well-known/agent.json AgentCards, simulate JSON-RPC 2.0 task lifecycles, stream SSE artifacts, and bridge A2A with Anthropic MCP tool servers.</p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Live Studio Telemetry KPIs">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiHandshake">42 ms</div>
+        <div class="kpi-lbl">AgentCard Discovery</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiE2E">410 ms</div>
+        <div class="kpi-lbl">Federated Task P95</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiIntegrations">6 vs 15</div>
+        <div class="kpi-lbl">Adapters vs N×N Glue</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiSecurity">Zero-Trust</div>
+        <div class="kpi-lbl">Auth Enforcement</div>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <section class="panel" aria-label="Interactive Configuration Controls">
+        <div class="panel-title"><span>⚙️ Interactive Controls</span></div>
+        
+          <div class="ctrl-group">
+            <label><span>Agent Capability Mode</span><strong id="valMode">SSE Streaming + Push</strong></label>
+            <select id="ctrlMode">
+              <option value="streaming" selected>SSE Streaming + Push Webhooks</option>
+              <option value="sync">Synchronous JSON-RPC tasks/send</option>
+              <option value="hitl">Human-in-the-Loop (input-required)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label><span>Authentication Scheme</span><strong id="valAuth">OAuth2 + mTLS</strong></label>
+            <select id="ctrlAuth">
+              <option value="oauth2_mtls" selected>OAuth2 Client Credentials + mTLS</option>
+              <option value="oidc_jwt">OIDC Bearer JWT (Short-Lived)</option>
+              <option value="api_key">Scoped API Key (Internal VPC)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label><span>Federated Remote Agents (N)</span><strong id="valAgents">6</strong></label>
+            <input type="range" id="ctrlAgents" min="2" max="24" value="6" />
+          </div>
+          <div class="ctrl-group">
+            <label><span>Avg Sub-Task Latency (ms)</span><strong id="valLat">180 ms</strong></label>
+            <input type="range" id="ctrlLat" min="40" max="1200" step="20" value="180" />
+          </div>
+          <div class="ctrl-group">
+            <label><input type="checkbox" id="ctrlMcpBridge" checked /> Enable A2A &harr; MCP Tool Bridge</label>
+          </div>
+        
+        <div class="btn-row">
+          <button class="btn btn-primary" id="runSimBtn" type="button">▶ Run Live Simulation</button>
+          <button class="btn btn-ghost" id="copyCodeBtn" type="button">📋 Copy Config</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Generated Production Artifacts">
+        <div class="panel-title">
+          <span>📦 Generated Production Blueprints</span>
+          <span class="badge" id="activeFileBadge">agent_card.json</span>
+        </div>
+        <div class="tabs" id="artifactTabs">
+          <button class="tab-btn active" data-tab="card" onclick="switchTab('card')">agent.json (AgentCard)</button>
+          <button class="tab-btn" data-tab="rpc" onclick="switchTab('rpc')">tasks/sendSubscribe (JSON-RPC)</button>
+          <button class="tab-btn" data-tab="bridge" onclick="switchTab('bridge')">a2a_mcp_bridge.py</button>
+        </div>
+        <pre class="code-pre" id="codeOutput"></pre>
+        <div class="sim-log" id="simLog">[READY] Adjust parameters on the left or click "▶ Run Live Simulation" to trace execution.</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="studioToast">Copied to clipboard!</div>
+
+  <script>
+    const artifacts = {};
+    let activeTab = 'card';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+      renderCode();
+    }
+
+    function renderCode() {
+      const out = document.getElementById('codeOutput');
+      if (out) out.textContent = artifacts[activeTab] || '';
+    }
+
+    function logSim(lines) {
+      const el = document.getElementById('simLog');
+      if (el) el.textContent = lines.join('\n');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('studioToast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2000);
+    }
+
+    
+          function compute() {
+            const mode = document.getElementById('ctrlMode').value;
+            const auth = document.getElementById('ctrlAuth').value;
+            const agents = parseInt(document.getElementById('ctrlAgents').value, 10);
+            const lat = parseInt(document.getElementById('ctrlLat').value, 10);
+            const mcp = document.getElementById('ctrlMcpBridge').checked;
+
+            document.getElementById('valMode').textContent = mode === 'streaming' ? 'SSE Streaming + Push' : (mode === 'hitl' ? 'HITL (input-required)' : 'Sync JSON-RPC');
+            document.getElementById('valAuth').textContent = auth === 'oauth2_mtls' ? 'OAuth2 + mTLS' : (auth === 'oidc_jwt' ? 'OIDC JWT' : 'VPC API Key');
+            document.getElementById('valAgents').textContent = agents;
+            document.getElementById('valLat').textContent = lat + ' ms';
+
+            const handshake = auth === 'oauth2_mtls' ? 38 : (auth === 'oidc_jwt' ? 24 : 14);
+            const fanoutOverhead = Math.round(Math.log2(agents) * 35);
+            const e2e = handshake + lat + fanoutOverhead + (mcp ? 45 : 0);
+            const nxn = Math.round((agents * (agents - 1)) / 2);
+
+            document.getElementById('kpiHandshake').textContent = handshake + ' ms';
+            document.getElementById('kpiE2E').textContent = e2e + ' ms';
+            document.getElementById('kpiIntegrations').textContent = agents + ' vs ' + nxn;
+            document.getElementById('kpiSecurity').textContent = auth === 'oauth2_mtls' ? 'mTLS + OAuth2' : (auth === 'oidc_jwt' ? 'OIDC JWT' : 'VPC Scoped');
+
+            const authScheme = auth === 'oauth2_mtls' ? '["OAuth2", "mTLS"]' : (auth === 'oidc_jwt' ? '["OpenIDConnect"]' : '["ApiKey"]');
+            artifacts.card = JSON.stringify({
+              name: "Enterprise SRE & FinOps Coordinator Agent",
+              description: "A2A-compliant coordinator delegating diagnostics across " + agents + " remote specialist agents",
+              url: "https://a2a-gateway.talaripradeep.info/v1",
+              version: "1.0.0",
+              capabilities: {
+                streaming: mode === 'streaming',
+                pushNotifications: mode === 'streaming',
+                stateTransitionHistory: true,
+                mcpToolFederation: mcp
+              },
+              authentication: { schemes: JSON.parse(authScheme) },
+              defaultInputModes: ["text", "application/json"],
+              defaultOutputModes: ["text", "application/json"],
+              skills: [
+                { id: "k8s-rca", name: "Kubernetes Root-Cause Triage", tags: ["sre", "k8s", "ebpf"] },
+                { id: "gpu-finops", name: "GPU Spot Arbitrage Planner", tags: ["finops", "vllm", "karpenter"] }
+              ]
+            }, null, 2);
+
+            artifacts.rpc = JSON.stringify({
+              jsonrpc: "2.0",
+              id: "req-a2a-" + agents + "01",
+              method: mode === 'streaming' ? "tasks/sendSubscribe" : "tasks/send",
+              params: {
+                id: "task-98f2-a2a",
+                sessionId: "sess-prod-01",
+                message: {
+                  role: "user",
+                  parts: [{ type: "text", text: "Correlate OOMKills in eks-prod with vLLM KV-cache pressure and propose remediation." }]
+                },
+                metadata: { authMode: auth, mcpBridgeEnabled: mcp, expectedState: mode === 'hitl' ? "input-required" : "completed" }
+              }
+            }, null, 2);
+
+            artifacts.bridge = `from fastapi import FastAPI, Header, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI(title="A2A <-> MCP Enterprise Bridge")\n\nclass A2ATaskRequest(BaseModel):\n    id: str\n    skill_id: str\n    payload: dict\n\n@app.post("/v1/tasks/send")\nasync def handle_a2a_task(req: A2ATaskRequest, authorization: str = Header(...)):\n    verify_token(authorization, mode="${auth}")\n    state = "working"\n    if ${mcp ? 'True' : 'False'}:\n        tool_result = await invoke_internal_mcp_server(req.skill_id, req.payload)\n    else:\n        tool_result = await run_local_agent(req.payload)\n    return {\n        "id": req.id,\n        "status": {"state": "${mode === 'hitl' ? 'input-required' : 'completed'}"},\n        "artifacts": [{"name": "rca-report.json", "parts": [{"type": "data", "data": tool_result}]}]\n    }`;
+            renderCode();
+          }
+
+          function runSim() {
+            const mode = document.getElementById('ctrlMode').value;
+            const agents = document.getElementById('ctrlAgents').value;
+            const lines = [
+              "[A2A] GET /.well-known/agent.json -> 200 OK (AgentCard verified, " + agents + " peer agents registered)",
+              "[AUTH] Verified token scope a2a:tasks.write + SPIFFE mTLS peer identity",
+              "[RPC] -> POST /v1 (" + (mode === 'streaming' ? 'tasks/sendSubscribe SSE' : 'tasks/send') + ") id=task-98f2-a2a",
+              "[STATE] submitted -> working (delegated to 2 remote specialist agents)",
+              document.getElementById('ctrlMcpBridge').checked ? "[MCP] Internal MCP Gateway invoked read-only prometheus_query & k8s_events" : "[LOCAL] Executed direct agent planner without MCP bridge",
+              mode === 'hitl' ? "[STATE] working -> input-required (awaiting SRE approval before Helm rollback)" : "[STATE] working -> completed (artifact rca-report.json emitted with SHA-256 digest)"
+            ];
+            logSim(lines);
+          }
+        
+
+    document.querySelectorAll('select, input').forEach(el => {
+      el.addEventListener('input', compute);
+      el.addEventListener('change', compute);
+    });
+
+    document.getElementById('runSimBtn').addEventListener('click', runSim);
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      const txt = artifacts[activeTab] || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Copied blueprint to clipboard!')).catch(() => showToast('Blueprint ready!'));
+      } else {
+        showToast('Blueprint ready!');
+      }
+    });
+
+    compute();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 A personal portfolio website and interactive DevOps, MLOps, & AI Infrastructure console hub for **Talari Pradeep** — AI Infrastructure & Platform Engineer.
 
-Features **354 interactive developer studios**, **15 verified flagship production platforms**, **16 enterprise architecture topologies**, **7 standalone AWS/DevOps repositories**, and **42 Claude Code & Cowork engineering plugins** served dynamically from a client-side JSON database.
+Features **360 interactive developer studios**, **15 verified flagship production platforms**, **16 enterprise architecture topologies**, **7 standalone AWS/DevOps repositories**, and **42 Claude Code & Cowork engineering plugins** served dynamically from a client-side JSON database.
 
 ---
 
@@ -11,7 +11,7 @@ Features **354 interactive developer studios**, **15 verified flagship productio
 
 The platform is designed around zero runtime server overhead:
 * **Core Logic:** HTML5, Vanilla JavaScript, and Vanilla CSS design tokens.
-* **Central Card Database:** [`tools/tools.json`](tools/tools.json) holds the schema configurations for all 354 interactive studio cards, compiled at DOM load.
+* **Central Card Database:** [`tools/tools.json`](tools/tools.json) holds the schema configurations for all 360 interactive studio cards, compiled at DOM load.
 * **Shared UI Core:** [`src/js/core-tool.js`](src/js/core-tool.js) handles sandboxed logging, visual tabs, and clipboard write handlers.
 
 Detailed information can be found in the [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`STUDIOS_AND_REPOSITORIES.md`](STUDIOS_AND_REPOSITORIES.md) documents.
@@ -99,8 +99,8 @@ npm test
 For complete step-by-step guidance on running, upgrading, and maintaining the platform, refer to these operational references:
 * **[`DEPLOYMENT.md`](DEPLOYMENT.md):** Guides detailing GitHub Pages, Docker runs, Kubernetes, Helm rollouts, and AWS pipelines.
 * **[`DEVSECOPS_PORTFOLIO_GUIDE.md`](DEVSECOPS_PORTFOLIO_GUIDE.md):** DevSecOps Supply Chain Architecture, Sigstore Cosign SLSA Provenance, and in-kernel Tetragon runtime enforcement.
-* **[`GITHUB_PROVISIONING_GUIDE.md`](GITHUB_PROVISIONING_GUIDE.md):** Provisioning & execution matrix for all 354 Developer Studios repositories.
-* **[`STUDIOS_AND_REPOSITORIES.md`](STUDIOS_AND_REPOSITORIES.md):** Master inventory of 354 studios, 15 flagship platforms, and 7 standalone AWS/DevOps repositories.
+* **[`GITHUB_PROVISIONING_GUIDE.md`](GITHUB_PROVISIONING_GUIDE.md):** Provisioning & execution matrix for all 360 Developer Studios repositories.
+* **[`STUDIOS_AND_REPOSITORIES.md`](STUDIOS_AND_REPOSITORIES.md):** Master inventory of 360 studios, 15 flagship platforms, and 7 standalone AWS/DevOps repositories.
 * **[`RUNBOOK.md`](RUNBOOK.md):** SLA/SLO metrics checklists, fallback recovery steps, alert runbooks, and rollback procedures.
 * **[`TROUBLESHOOTING.md`](TROUBLESHOOTING.md):** Diagnostics logs check for local browsers, CORS errors, Docker ports, and Kubernetes Pod crashes.
 * **[`SECURITY.md`](SECURITY.md):** Vuln disclosure policies, client-side XSS standards, and secrets management.

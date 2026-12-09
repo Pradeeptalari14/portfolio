@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClickHouse & VictoriaMetrics High-Cardinality Observability Studio | Talari Pradeep</title>
+  <meta name="description" content="Design petabyte-scale OpenTelemetry logs & traces ingestion on ClickHouse MergeTree + VictoriaMetrics, benchmark ZSTD columnar compression, and model 80%+ TCO savings vs legacy SaaS APMs." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #a855f7;
+      --accent2: #38bdf8;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); align-items: center; }
+    .nav-links a:hover { color: #fff; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .hero { margin-bottom: 2rem; }
+    .hero-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.65rem; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .subtitle { color: var(--muted); max-width: 860px; font-size: 0.98rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.75rem 0 2rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.25rem; }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+    .studio-grid { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; }
+    .panel-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .ctrl-group { margin-bottom: 1rem; }
+    .ctrl-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; gap: 0.5rem; }
+    .ctrl-group strong { color: var(--text); font-family: var(--font-mono); font-size: 0.8rem; }
+    .ctrl-group select, .ctrl-group input[type="range"] { width: 100%; }
+    .ctrl-group select { background: #020617; color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.84rem; }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.15rem; }
+    .btn { border: none; border-radius: 8px; padding: 0.55rem 1rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #020617; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid var(--border); }
+    .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .tab-btn { background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.75rem; font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .code-pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; font-family: var(--font-mono); font-size: 0.8rem; color: #e2e8f0; overflow-x: auto; white-space: pre; min-height: 240px; line-height: 1.55; }
+    .sim-log { margin-top: 1.15rem; background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: #34d399; white-space: pre-wrap; min-height: 120px; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #0f172a; border: 1px solid var(--accent); color: #fff; padding: 0.65rem 1rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; display: none; z-index: 200; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="../../studios/" class="brand">
+      <span>📊 ClickHouse OTel Studio</span>
+      <span class="badge">STUDIO #360 &middot; 2026 FRONTIER</span>
+    </a>
+    <div class="nav-links">
+      <a href="../../studios/">← All 360 Studios</a>
+      <a href="./learn.html">📖 Learning Guide</a>
+      <a href="../../studios/flow/?studio=clickhouse-observability">⚡ Visual Flow</a>
+      <a href="../../projects/">Flagship Projects</a>
+      <a href="https://github.com/Pradeeptalari14/tp-clickhouse-observability" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-tag">Studio #360 &middot; High-Cardinality MELT Observability &middot; Level 3 (Distributed & Cloud)</div>
+      <h1><span class="grad">ClickHouse & VictoriaMetrics High-Cardinality Observability Studio</span></h1>
+      <p class="subtitle">Design petabyte-scale OpenTelemetry logs & traces ingestion on ClickHouse MergeTree + VictoriaMetrics, benchmark ZSTD columnar compression, and model 80%+ TCO savings vs legacy SaaS APMs.</p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Live Studio Telemetry KPIs">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiComp">5.1 TB</div>
+        <div class="kpi-lbl">Hot NVMe Storage Needed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiSaas">$68,400/mo</div>
+        <div class="kpi-lbl">Legacy SaaS APM Est.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiCh">$9,850/mo</div>
+        <div class="kpi-lbl">ClickHouse + VM TCO</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiSave">85.6%</div>
+        <div class="kpi-lbl">Monthly TCO Savings</div>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <section class="panel" aria-label="Interactive Configuration Controls">
+        <div class="panel-title"><span>⚙️ Interactive Controls</span></div>
+        
+          <div class="ctrl-group">
+            <label><span>Daily Telemetry Ingest (TB/day)</span><strong id="valTb">4 TB/day</strong></label>
+            <input type="range" id="ctrlTb" min="1" max="50" value="4" />
+          </div>
+          <div class="ctrl-group">
+            <label><span>Hot NVMe Retention (Days)</span><strong id="valHot">14 Days</strong></label>
+            <input type="range" id="ctrlHot" min="3" max="90" value="14" />
+          </div>
+          <div class="ctrl-group">
+            <label><span>S3 Cold Archive Retention (Days)</span><strong id="valCold">180 Days</strong></label>
+            <input type="range" id="ctrlCold" min="30" max="365" step="15" value="180" />
+          </div>
+          <div class="ctrl-group">
+            <label><span>Compression Codec</span><strong id="valCodec">ZSTD(3)</strong></label>
+            <select id="ctrlCodec">
+              <option value="ZSTD(3)" selected>ZSTD(3) — ~11× Compression</option>
+              <option value="ZSTD(6)">ZSTD(6) — ~13.5× Compression</option>
+              <option value="LZ4">LZ4 — ~6.5× (Ultra-Fast Ingest)</option>
+            </select>
+          </div>
+        
+        <div class="btn-row">
+          <button class="btn btn-primary" id="runSimBtn" type="button">▶ Run Live Simulation</button>
+          <button class="btn btn-ghost" id="copyCodeBtn" type="button">📋 Copy Config</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Generated Production Artifacts">
+        <div class="panel-title">
+          <span>📦 Generated Production Blueprints</span>
+          <span class="badge" id="activeFileBadge">otel_traces.sql</span>
+        </div>
+        <div class="tabs" id="artifactTabs">
+          <button class="tab-btn active" data-tab="sql" onclick="switchTab('sql')">otel_traces_mergetree.sql</button>
+          <button class="tab-btn" data-tab="otel" onclick="switchTab('otel')">otel-collector-ch.yaml</button>
+          <button class="tab-btn" data-tab="vm" onclick="switchTab('vm')">victoriametrics-values.yaml</button>
+        </div>
+        <pre class="code-pre" id="codeOutput"></pre>
+        <div class="sim-log" id="simLog">[READY] Adjust parameters on the left or click "▶ Run Live Simulation" to trace execution.</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="studioToast">Copied to clipboard!</div>
+
+  <script>
+    const artifacts = {};
+    let activeTab = 'sql';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+      renderCode();
+    }
+
+    function renderCode() {
+      const out = document.getElementById('codeOutput');
+      if (out) out.textContent = artifacts[activeTab] || '';
+    }
+
+    function logSim(lines) {
+      const el = document.getElementById('simLog');
+      if (el) el.textContent = lines.join('\n');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('studioToast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2000);
+    }
+
+    
+          function compute() {
+            const tb = parseInt(document.getElementById('ctrlTb').value, 10);
+            const hot = parseInt(document.getElementById('ctrlHot').value, 10);
+            const cold = parseInt(document.getElementById('ctrlCold').value, 10);
+            const codec = document.getElementById('ctrlCodec').value;
+
+            document.getElementById('valTb').textContent = tb + ' TB/day';
+            document.getElementById('valHot').textContent = hot + ' Days';
+            document.getElementById('valCold').textContent = cold + ' Days';
+            document.getElementById('valCodec').textContent = codec;
+
+            const ratio = codec === 'ZSTD(3)' ? 11.0 : (codec === 'ZSTD(6)' ? 13.5 : 6.5);
+            const hotTb = ((tb * hot) / ratio).toFixed(1);
+            const coldTb = ((tb * cold) / ratio).toFixed(1);
+            const saasMo = Math.round(tb * 30 * 570);
+            const chMo = Math.round(parseFloat(hotTb) * 420 + parseFloat(coldTb) * 23 + tb * 1850);
+            const savePct = Math.max(0, ((1 - chMo / saasMo) * 100)).toFixed(1);
+
+            document.getElementById('kpiComp').textContent = hotTb + ' TB';
+            document.getElementById('kpiSaas').textContent = '$' + saasMo.toLocaleString() + '/mo';
+            document.getElementById('kpiCh').textContent = '$' + chMo.toLocaleString() + '/mo';
+            document.getElementById('kpiSave').textContent = savePct + '%';
+
+            artifacts.sql = `CREATE TABLE otel_traces (\n  Timestamp DateTime64(9) CODEC(Delta, ${codec}),\n  TraceId String CODEC(${codec}),\n  SpanId String CODEC(${codec}),\n  ServiceName LowCardinality(String) CODEC(${codec}),\n  SpanName LowCardinality(String) CODEC(${codec}),\n  Duration Int64 CODEC(T64, ${codec}),\n  StatusCode LowCardinality(String),\n  SpanAttributes Map(LowCardinality(String), String) CODEC(${codec}),\n  INDEX idx_trace_id TraceId TYPE bloom_filter(0.001) GRANULARITY 1\n) ENGINE = MergeTree()\nPARTITION BY toDate(Timestamp)\nORDER BY (ServiceName, SpanName, toUnixTimestamp(Timestamp), TraceId)\nTTL toDateTime(Timestamp) + INTERVAL ${hot} DAY TO VOLUME 's3_cold',\n    toDateTime(Timestamp) + INTERVAL ${cold} DAY DELETE\nSETTINGS storage_policy = 'nvme_to_s3_tiered';`;
+
+            artifacts.otel = `receivers:\n  otlp:\n    protocols: { grpc: { endpoint: 0.0.0.0:4317 } }\nprocessors:\n  batch: { send_batch_size: 16384, timeout: 2s }\nexporters:\n  clickhouse:\n    endpoint: tcp://clickhouse.obs.svc:9000\n    database: otel\n    ttl: ${cold * 24}h\n    compress: ${codec.startsWith('ZSTD') ? 'zstd' : 'lz4'}\n  prometheusremotewrite:\n    endpoint: http://vminsert.obs.svc:8480/insert/0/prometheus/api/v1/write`;
+
+            artifacts.vm = `vmstorage:\n  replicaCount: 3\n  retentionPeriod: ${hot}d\n  persistentVolume: { size: "${Math.max(100, Math.round(parseFloat(hotTb)*120))}Gi" }\nvmselect:\n  replicaCount: 2\n  extraArgs: { search.maxUniqueTimeseries: "5000000" }`;
+            renderCode();
+          }
+
+          function runSim() {
+            const tb = document.getElementById('ctrlTb').value;
+            const codec = document.getElementById('ctrlCodec').value;
+            logSim([
+              "[OTEL] Batching " + tb + " TB/day spans + logs with " + codec + " columnar compression",
+              "[CLICKHOUSE] Bloom filter hit on TraceId -> P99 trace lookup completed in 38ms across " + document.getElementById('kpiComp').textContent + " hot NVMe",
+              "[VICTORIA] High-cardinality PromQL query evaluated 2.4M active series in 64ms",
+              "[FINOPS] Projected savings: " + document.getElementById('kpiSave').textContent + " (" + document.getElementById('kpiCh').textContent + " vs " + document.getElementById('kpiSaas').textContent + " legacy APM)"
+            ]);
+          }
+        
+
+    document.querySelectorAll('select, input').forEach(el => {
+      el.addEventListener('input', compute);
+      el.addEventListener('change', compute);
+    });
+
+    document.getElementById('runSimBtn').addEventListener('click', runSim);
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      const txt = artifacts[activeTab] || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Copied blueprint to clipboard!')).catch(() => showToast('Blueprint ready!'));
+      } else {
+        showToast('Blueprint ready!');
+      }
+    });
+
+    compute();
+  </script>
+</body>
+</html>

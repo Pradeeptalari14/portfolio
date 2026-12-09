@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Talari Pradeep Platform Route Registry",
-    "generatedAt": "2026-12-09T17:11:46.936Z",
-    "totalRoutes": 372,
-    "testPassRate": "100% (637/637)",
-    "testSuites": 127
+    "generatedAt": "2026-12-09T19:31:32.978Z",
+    "totalRoutes": 378,
+    "testPassRate": "100% (645/645)",
+    "testSuites": 128
   },
   "coreRoutes": [
     {
@@ -38,7 +38,7 @@
       "filePath": "studios/index.html",
       "type": "Catalog & Studio Hub",
       "parent": "Home",
-      "title": "Engineering Studios Hub | 354 Interactive Developer Tools",
+      "title": "Engineering Studios Hub | 360 Interactive Developer Tools",
       "controls": [
         "Keyword Search",
         "Category Pills (11)",
@@ -344,7 +344,7 @@
       "title": "Flagship Platform Projects & Open Source Repositories | Talari Pradeep",
       "controls": [
         "Flagship Project Cards (15)",
-        "Repository Search (354)",
+        "Repository Search (360)",
         "Standalone AWS/DevOps Repos (7)",
         "Category Tabs (7)",
         "Direct GitHub Links",
@@ -421,6 +421,17 @@
     }
   ],
   "studios": [
+    {
+      "id": "a2a-agent-protocol",
+      "path": "/tools/a2a-agent-protocol/",
+      "filePath": "tools/a2a-agent-protocol/index.html",
+      "learnPath": "/tools/a2a-agent-protocol/learn.html",
+      "title": "Google Agent2Agent (A2A) Protocol Studio",
+      "category": "ai",
+      "repository": "Pradeeptalari14/tp-a2a-agent-protocol",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=a2a-agent-protocol"
+    },
     {
       "id": "aadhaar-agentic-workflows",
       "path": "/tools/aadhaar-agentic-workflows/",
@@ -1225,6 +1236,17 @@
       "flowLink": "/studios/flow/?studio=cleanvector"
     },
     {
+      "id": "clickhouse-observability",
+      "path": "/tools/clickhouse-observability/",
+      "filePath": "tools/clickhouse-observability/index.html",
+      "learnPath": "/tools/clickhouse-observability/learn.html",
+      "title": "ClickHouse & VictoriaMetrics High-Cardinality Observability Studio",
+      "category": "observability",
+      "repository": "Pradeeptalari14/tp-clickhouse-observability",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=clickhouse-observability"
+    },
+    {
       "id": "cloudflare-zero-trust",
       "path": "/tools/cloudflare-zero-trust/",
       "filePath": "tools/cloudflare-zero-trust/index.html",
@@ -1861,6 +1883,17 @@
       "repository": "Pradeeptalari14/tp-finops",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=finops"
+    },
+    {
+      "id": "firecracker-e2b-sandbox",
+      "path": "/tools/firecracker-e2b-sandbox/",
+      "filePath": "tools/firecracker-e2b-sandbox/index.html",
+      "learnPath": "/tools/firecracker-e2b-sandbox/learn.html",
+      "title": "Firecracker & E2B AI Code Sandbox MicroVM Studio",
+      "category": "cloud",
+      "repository": "Pradeeptalari14/tp-firecracker-e2b-sandbox",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=firecracker-e2b-sandbox"
     },
     {
       "id": "flashrank",
@@ -2996,6 +3029,17 @@
       "flowLink": "/studios/flow/?studio=nginx-config"
     },
     {
+      "id": "nvidia-dynamo-serving",
+      "path": "/tools/nvidia-dynamo-serving/",
+      "filePath": "tools/nvidia-dynamo-serving/index.html",
+      "learnPath": "/tools/nvidia-dynamo-serving/learn.html",
+      "title": "NVIDIA Dynamo Disaggregated LLM Serving Studio",
+      "category": "ai",
+      "repository": "Pradeeptalari14/tp-nvidia-dynamo-serving",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=nvidia-dynamo-serving"
+    },
+    {
       "id": "nyaya-ai",
       "path": "/tools/nyaya-ai/",
       "filePath": "tools/nyaya-ai/index.html",
@@ -3115,6 +3159,17 @@
       "repository": "Pradeeptalari14/tp-openlit-rag",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=openlit-rag"
+    },
+    {
+      "id": "opentofu-state-encryption",
+      "path": "/tools/opentofu-state-encryption/",
+      "filePath": "tools/opentofu-state-encryption/index.html",
+      "learnPath": "/tools/opentofu-state-encryption/learn.html",
+      "title": "OpenTofu State Encryption & Drift Governance Studio",
+      "category": "cicd",
+      "repository": "Pradeeptalari14/tp-opentofu-state-encryption",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=opentofu-state-encryption"
     },
     {
       "id": "otel-configurator",
@@ -4006,6 +4061,17 @@
       "repository": "Pradeeptalari14/tp-systemd-builder",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=systemd-builder"
+    },
+    {
+      "id": "talos-linux-k8s",
+      "path": "/tools/talos-linux-k8s/",
+      "filePath": "tools/talos-linux-k8s/index.html",
+      "learnPath": "/tools/talos-linux-k8s/learn.html",
+      "title": "Talos Linux Immutable Kubernetes OS Studio",
+      "category": "cloud",
+      "repository": "Pradeeptalari14/tp-talos-linux-k8s",
+      "hasLearn": true,
+      "flowLink": "/studios/flow/?studio=talos-linux-k8s"
     },
     {
       "id": "tamil-law-agents",

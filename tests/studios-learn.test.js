@@ -10,8 +10,8 @@ describe('Studios Learning Hub Dataset (studios-learning.json)', () => {
   const rawData = fs.readFileSync(jsonPath, 'utf8');
   const studios = JSON.parse(rawData);
 
-  it('should contain all 354 or more developer studios', () => {
-    expect(studios.length).toBeGreaterThanOrEqual(354);
+  it('should contain all 360 or more developer studios', () => {
+    expect(studios.length).toBeGreaterThanOrEqual(360);
   });
 
   it('should match category distributions across platform studios', () => {
@@ -20,11 +20,11 @@ describe('Studios Learning Hub Dataset (studios-learning.json)', () => {
       return acc;
     }, {});
 
-    expect(counts['ai']).toBeGreaterThanOrEqual(242);
+    expect(counts['ai']).toBeGreaterThanOrEqual(244);
     expect(counts['automation']).toBe(36);
-    expect(counts['observability']).toBe(30);
-    expect(counts['cloud']).toBe(29);
-    expect(counts['cicd']).toBe(15);
+    expect(counts['observability']).toBe(31);
+    expect(counts['cloud']).toBe(31);
+    expect(counts['cicd']).toBe(16);
     expect(counts['devops']).toBe(2);
   });
 
@@ -133,7 +133,7 @@ describe('Studios Learning Hub DOM & Interactive Mechanics (studios/learn/index.
 
     const grid = document.getElementById('studiosGrid');
     const cards = grid.querySelectorAll('.studio-learn-card');
-    expect(cards.length).toBe(15);
+    expect(cards.length).toBe(16);
   });
 
   it('should switch incident archetypes in the Incident & Treatment Simulator', () => {

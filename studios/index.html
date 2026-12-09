@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Studios Hub | 354 Interactive Developer Tools | Talari Pradeep</title>
-  <meta name="description" content="Explore and launch 354 interactive engineering studios across Cloud, DevOps, SRE, Kubernetes, AI/LLMOps, Security, Observability, and Linux systems built by Talari Pradeep." />
+  <title>Engineering Studios Hub | 360 Interactive Developer Tools | Talari Pradeep</title>
+  <meta name="description" content="Explore and launch 360 interactive engineering studios across Cloud, DevOps, SRE, Kubernetes, AI/LLMOps, Security, Observability, and Linux systems built by Talari Pradeep." />
   <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1022,6 +1022,133 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
+
+    /* Deep Hub Upgrades: Quick Chips, Sort, Quick-Inspect Drawer, Stack Composer */
+    .hub-toolbar-extra {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .quick-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quick-chip:hover { color: #fff; border-color: rgba(56, 189, 248, 0.4); }
+    .quick-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+    .quick-chip--frontier.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.22));
+      border-color: #a855f7;
+    }
+    .hub-sort-select {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .frontier-badge {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.22));
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .card-inspect-btn, .card-stack-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.28rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .card-inspect-btn:hover { color: #fff; border-color: var(--accent-cyan); }
+    .card-stack-btn:hover { color: #fff; border-color: var(--accent-purple); }
+    .card-stack-btn.pinned {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: #a855f7;
+      color: #e9d5ff;
+    }
+    .inspect-drawer {
+      position: fixed;
+      top: 0;
+      right: -540px;
+      width: min(520px, 94vw);
+      height: 100vh;
+      background: #0b1120;
+      border-left: 1px solid var(--border);
+      z-index: 260;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.65);
+    }
+    .inspect-drawer.active { right: 0; }
+    .inspect-body { padding: 1.35rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+    .inspect-section { background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1.05rem; }
+    .inspect-label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-cyan); margin-bottom: 0.35rem; font-weight: 700; }
+    .inspect-text { font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; }
+    .inspect-code { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-family: var(--font-mono); font-size: 0.76rem; color: #38bdf8; overflow-x: auto; white-space: pre-wrap; margin-top: 0.4rem; }
+    .stack-tray {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.5rem;
+      max-width: calc(100vw - 230px);
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 14px;
+      padding: 0.75rem 1.1rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      z-index: 180;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .stack-tray.active { display: flex; }
+    .stack-chips { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .stack-chip-item {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #f3e8ff; border-radius: 999px; padding: 0.22rem 0.6rem;
+      font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .stack-chip-item button { background: none; border: none; color: #c084fc; cursor: pointer; font-weight: 700; }
+    .stack-modal-card { max-width: 860px; width: 94vw; max-height: 88vh; overflow-y: auto; }
+    .stack-compare-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 0.85rem 0 1.15rem; }
+    .stack-compare-table th, .stack-compare-table td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.65rem; text-align: left; }
+    .stack-compare-table th { color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; }
+    .hub-toast {
+      position: fixed; bottom: 5.25rem; right: 1.5rem; background: #0f172a;
+      border: 1px solid var(--accent-cyan); color: #fff; padding: 0.6rem 1rem;
+      border-radius: 8px; font-family: var(--font-mono); font-size: 0.78rem;
+      display: none; z-index: 300; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
   </style>
 </head>
 <body>
@@ -1033,7 +1160,7 @@
       <a href="/" class="hub-back-arrow" title="Back to Portfolio">←</a>
       <a href="/" class="hub-brand">
         <span>TALARI PRADEEP</span>
-        <span class="hub-brand-badge">354 STUDIOS</span>
+        <span class="hub-brand-badge">360 STUDIOS</span>
       </a>
 
       <div class="hub-nav-divider" aria-hidden="true"></div>
@@ -1115,7 +1242,7 @@
   <header class="hub-hero">
     <div class="hero-chip">
       <span>⚡</span>
-      <span>354 Self-Contained Engineering Studios • Dual-Engine Execution</span>
+      <span>360 Self-Contained Engineering Studios • Dual-Engine Execution</span>
     </div>
     <h1 class="hub-title">Interactive Engineering Studios Hub</h1>
     <p class="hub-desc">
@@ -1206,7 +1333,7 @@
       <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
       </svg>
-      <input type="text" id="studioSearch" class="search-input" placeholder="Search 354 engineering studios (e.g. vLLM, RAG, Terraform, eBPF, Docker)..." autocomplete="off" />
+      <input type="text" id="studioSearch" class="search-input" placeholder="Search 360 engineering studios (A2A, Dynamo, Firecracker, Talos, OpenTofu, vLLM)..." autocomplete="off" />
       <span class="search-kbd">/</span>
     </div>
 
@@ -1221,7 +1348,7 @@
 
     <!-- Category Pills -->
     <div class="category-pills" id="categoryPills">
-      <button class="cat-btn active" data-cat="all">All (354)</button>
+      <button class="cat-btn active" data-cat="all">All (360)</button>
       <button class="cat-btn" data-cat="ai">Artificial Intelligence (AI)</button>
       <button class="cat-btn" data-cat="si">Synthetic Intelligence (SI)</button>
       <button class="cat-btn" data-cat="asi">Superintelligence (ASI)</button>
@@ -1237,7 +1364,18 @@
 
   <!-- Statistics & Quick Links Bar -->
   <div class="stats-bar">
-    <span id="showingCount">Showing 354 of 354 studios</span>
+    <span id="showingCount">Showing 360 of 360 studios</span>
+    <div class="hub-toolbar-extra">
+      <button class="quick-chip quick-chip--frontier" id="frontierFilterBtn" type="button">✨ 2026 Frontier (6)</button>
+      <button class="quick-chip" id="favoritesFilterBtn" type="button">★ Bookmarked (<span id="favCountBadge">0</span>)</button>
+      <select id="studioSortSelect" class="hub-sort-select" aria-label="Sort studios">
+        <option value="featured">Sort: Featured / Newest</option>
+        <option value="az">Sort: A &rarr; Z</option>
+        <option value="za">Sort: Z &rarr; A</option>
+        <option value="lvl_desc">Sort: Maturity (Lvl 4 &rarr; 1)</option>
+        <option value="lvl_asc">Sort: Maturity (Lvl 1 &rarr; 4)</option>
+      </select>
+    </div>
     <div class="stats-actions">
       <span>Persistent Storage: <strong id="storageEngineLabel" style="color:#e2e8f0;">IndexedDB</strong></span>
       <span>•</span>
@@ -1343,7 +1481,7 @@
   <!-- Footer -->
   <footer class="hub-footer">
     <div>TALARI PRADEEP · CLOUD INFRASTRUCTURE &amp; SRE PLATFORM</div>
-    <div style="margin-top: 0.5rem; color: #475569;">Preserving 354 developer studios built for production excellence. Dual-Engine Client Fallback.</div>
+    <div style="margin-top: 0.5rem; color: #475569;">Preserving 360 developer studios built for production excellence. Dual-Engine Client Fallback.</div>
   </footer>
 
   <!-- Floating Action Button for AI Copilot -->
@@ -1364,7 +1502,7 @@
     </div>
 
     <div class="drawer-engine-bar">
-      <span>RAG Knowledge: <strong>354 Studios</strong></span>
+      <span>RAG Knowledge: <strong>360 Studios</strong></span>
       <div class="engine-toggle">
         <span class="engine-opt active" id="engineBrowser">⚡ In-Browser</span>
         <span class="engine-opt" id="engineCompanion">🐳 Companion API</span>
@@ -1374,7 +1512,7 @@
     <div class="drawer-body" id="copilotChatBody">
       <div class="chat-bubble ai">
         <strong>👋 Hello, SRE Engineer!</strong><br />
-        I am your studio copilot. Ask me how to architect any of our 354 technologies, troubleshoot outages, or generate production runbooks.
+        I am your studio copilot. Ask me how to architect any of our 360 technologies, troubleshoot outages, or generate production runbooks.
         <div class="suggested-prompts">
           <button class="prompt-chip" data-prompt="How do I optimize vLLM latency with PagedAttention?">⚡ How do I optimize vLLM latency with PagedAttention?</button>
           <button class="prompt-chip" data-prompt="Recommend studios for zero-trust Kubernetes security">🛡️ Recommend studios for zero-trust Kubernetes security</button>
@@ -1411,19 +1549,110 @@
     </div>
   </div>
 
+  <!-- Deep Studio Quick-Inspect Drawer -->
+  <aside class="inspect-drawer" id="inspectDrawer" aria-label="Studio Quick Inspector">
+    <div class="drawer-header">
+      <div class="drawer-title" id="inspectDrawerTitle">🔍 Studio Inspector</div>
+      <button class="drawer-close" id="closeInspectBtn" aria-label="Close Studio Inspector">✕</button>
+    </div>
+    <div class="inspect-body" id="inspectDrawerBody">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Multi-Studio Stack Composer Floating Tray -->
+  <div class="stack-tray" id="stackComposerTray" aria-label="Multi-Studio Stack Composer">
+    <div class="stack-chips" id="stackTrayChips"></div>
+    <div style="display:flex; gap:0.5rem; align-items:center;">
+      <button class="quick-chip" id="clearStackBtn" type="button">Clear</button>
+      <button class="card-launch-btn" id="openStackExportBtn" type="button" style="border:none; cursor:pointer;">⚡ Compare &amp; Export Stack</button>
+    </div>
+  </div>
+
+  <!-- Stack Comparison & Bootstrap Export Modal -->
+  <div class="modal-overlay" id="stackExportModal">
+    <div class="modal-card stack-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">⚡ Multi-Studio Stack Composer &amp; Exporter</h3>
+        <button class="drawer-close" id="closeStackModalBtn">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+        Side-by-side comparison and generated <code>bootstrap-stack.sh</code> script to clone all pinned repositories and scaffold a unified local stack.
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="stack-compare-table" id="stackCompareTable">
+          <thead>
+            <tr><th>Studio</th><th>Category</th><th>Level</th><th>GitHub Repository</th><th>Verification Drill</th></tr>
+          </thead>
+          <tbody id="stackCompareBody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span class="inspect-label" style="margin:0;">Generated bootstrap-stack.sh</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="quick-chip" id="copyStackScriptBtn" type="button">📋 Copy Script</button>
+          <button class="quick-chip active" id="downloadStackScriptBtn" type="button">⬇️ Download .sh</button>
+        </div>
+      </div>
+      <pre class="inspect-code" id="stackExportScript" style="max-height:220px;"></pre>
+    </div>
+  </div>
+
+  <div class="hub-toast" id="hubToast">Copied!</div>
+
   <!-- Platform Logic Script -->
   <script>
     (function() {
       let allStudios = [];
+      let learnMap = new Map();
       let activeCat = 'all';
       let activeLevel = 'all';
+      let activeSort = 'featured';
+      let onlyFrontier = false;
+      let onlyFavorites = false;
       let bookmarkedIds = new Set();
+      let stackIds = new Set();
       let activeWorkspace = localStorage.getItem('tp_active_workspace') || 'Default Workspace';
+
+      const FRONTIER_SLUGS = new Set([
+        'a2a-agent-protocol',
+        'nvidia-dynamo-serving',
+        'firecracker-e2b-sandbox',
+        'talos-linux-k8s',
+        'opentofu-state-encryption',
+        'clickhouse-observability'
+      ]);
 
       const searchInput = document.getElementById('studioSearch');
       const pills = document.getElementById('categoryPills');
       const levelFilters = document.getElementById('levelFilters');
+      const frontierFilterBtn = document.getElementById('frontierFilterBtn');
+      const favoritesFilterBtn = document.getElementById('favoritesFilterBtn');
+      const favCountBadge = document.getElementById('favCountBadge');
+      const studioSortSelect = document.getElementById('studioSortSelect');
+      const inspectDrawer = document.getElementById('inspectDrawer');
+      const inspectDrawerTitle = document.getElementById('inspectDrawerTitle');
+      const inspectDrawerBody = document.getElementById('inspectDrawerBody');
+      const closeInspectBtn = document.getElementById('closeInspectBtn');
+      const stackComposerTray = document.getElementById('stackComposerTray');
+      const stackTrayChips = document.getElementById('stackTrayChips');
+      const clearStackBtn = document.getElementById('clearStackBtn');
+      const openStackExportBtn = document.getElementById('openStackExportBtn');
+      const stackExportModal = document.getElementById('stackExportModal');
+      const closeStackModalBtn = document.getElementById('closeStackModalBtn');
+      const stackCompareBody = document.getElementById('stackCompareBody');
+      const stackExportScript = document.getElementById('stackExportScript');
+      const copyStackScriptBtn = document.getElementById('copyStackScriptBtn');
+      const downloadStackScriptBtn = document.getElementById('downloadStackScriptBtn');
+      const hubToast = document.getElementById('hubToast');
       const grid = document.getElementById('studioGrid');
+
+      function showHubToast(msg) {
+        if (!hubToast) return;
+        hubToast.textContent = msg;
+        hubToast.style.display = 'block';
+        setTimeout(() => { hubToast.style.display = 'none'; }, 2200);
+      }
       const countEl = document.getElementById('showingCount');
       const backendStatusPill = document.getElementById('backendStatusPill');
       const backendStatusText = document.getElementById('backendStatusText');
@@ -1526,7 +1755,33 @@
         `).join('');
       }
 
-      // 3. Load 354 Studios
+      // 3. Load 360 Studios & Learning Metadata
+      async function loadLearningMetadata() {
+        try {
+          let res = await fetch('./learn/studios-learning.json');
+          if (!res.ok) res = await fetch('/studios/learn/studios-learning.json');
+          if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items)) {
+              items.forEach(it => {
+                if (it.id) learnMap.set(it.id, it);
+              });
+            }
+          }
+        } catch (e) { /* optional enrichment */ }
+      }
+
+      function updateCategoryCounts() {
+        if (!pills || !allStudios.length) return;
+        pills.querySelectorAll('.cat-btn').forEach(btn => {
+          const cat = btn.getAttribute('data-cat');
+          const baseLabel = btn.getAttribute('data-label') || btn.textContent.replace(/\s*\(\d+\)$/, '').trim();
+          btn.setAttribute('data-label', baseLabel);
+          const count = cat === 'all' ? allStudios.length : allStudios.filter(s => matchesCategory(s, cat)).length;
+          btn.textContent = `${baseLabel} (${count})`;
+        });
+      }
+
       async function loadStudios() {
         try {
           renderSkeletons();
@@ -1536,7 +1791,9 @@
           }
           if (!res.ok) throw new Error('Status ' + res.status);
           allStudios = await res.json();
+          updateCategoryCounts();
           render();
+          loadLearningMetadata();
         } catch (e) {
           console.error('Failed to load studios:', e);
           grid.innerHTML = `
@@ -1648,9 +1905,17 @@
         return 3;
       }
 
+      function getStudioSlug(s) {
+        return s.id || (s.link ? s.link.replace(/\/$/, '').split('/').pop() : 'studio');
+      }
+
       function filterStudios() {
         const q = searchInput.value.toLowerCase().trim();
-        return allStudios.filter(s => {
+        const list = allStudios.filter(s => {
+          const slug = getStudioSlug(s);
+          if (onlyFrontier && !(s.frontier2026 || FRONTIER_SLUGS.has(slug))) return false;
+          if (onlyFavorites && !bookmarkedIds.has(slug)) return false;
+
           let matchesCat = activeCat === 'all';
           if (!matchesCat) {
             if (activeCat === 'si') {
@@ -1670,14 +1935,34 @@
           return (s.title && s.title.toLowerCase().includes(q)) ||
                  (s.desc && s.desc.toLowerCase().includes(q)) ||
                  (s.tag && s.tag.toLowerCase().includes(q)) ||
+                 (s.repository && s.repository.toLowerCase().includes(q)) ||
                  (s.category && s.category.toLowerCase().includes(q));
         });
+
+        if (activeSort === 'featured') {
+          return list.slice().reverse();
+        } else if (activeSort === 'az') {
+          return list.slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        } else if (activeSort === 'za') {
+          return list.slice().sort((a, b) => (b.title || '').localeCompare(a.title || ''));
+        } else if (activeSort === 'lvl_desc') {
+          return list.slice().sort((a, b) => getStudioLevel(b) - getStudioLevel(a));
+        } else if (activeSort === 'lvl_asc') {
+          return list.slice().sort((a, b) => getStudioLevel(a) - getStudioLevel(b));
+        }
+        return list;
       }
 
       window.resetStudioFilters = function() {
         activeCat = 'all';
         activeLevel = 'all';
+        onlyFrontier = false;
+        onlyFavorites = false;
+        activeSort = 'featured';
         searchInput.value = '';
+        if (frontierFilterBtn) frontierFilterBtn.classList.remove('active');
+        if (favoritesFilterBtn) favoritesFilterBtn.classList.remove('active');
+        if (studioSortSelect) studioSortSelect.value = 'featured';
         pills.querySelectorAll('.cat-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-cat') === 'all');
         });
@@ -1687,7 +1972,129 @@
         render();
       };
 
+      function openInspectDrawer(studioId) {
+        const s = allStudios.find(item => getStudioSlug(item) === studioId);
+        if (!s || !inspectDrawer) return;
+        const meta = learnMap.get(studioId) || {};
+        const repoFull = s.repository || ('Pradeeptalari14/tp-' + studioId);
+        const cloneCmd = `git clone https://github.com/${repoFull}.git`;
+        const drill = meta.realTimeDrill || `git clone https://github.com/${repoFull}.git && cd ${repoFull.split('/').pop()}`;
+        const lvl = getStudioLevel(s);
+        let link = s.link || '';
+        if (!link.startsWith('http') && !link.startsWith('/') && !link.startsWith('../tools/')) link = '../tools/' + link;
+
+        inspectDrawerTitle.textContent = `${s.icon || '🛠️'} ${s.title}`;
+        inspectDrawerBody.innerHTML = `
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <span class="card-lvl-badge">Lvl ${lvl}</span>
+            <span class="card-badge">${(s.category || 'tool').toUpperCase()}</span>
+            ${(s.frontier2026 || FRONTIER_SLUGS.has(studioId)) ? '<span class="frontier-badge">✨ 2026 FRONTIER</span>' : ''}
+          </div>
+          <div class="inspect-section">
+            <div class="inspect-label">Core Concept &amp; Production Use Case</div>
+            <p class="inspect-text">${meta.coreConcept || s.desc || ''}</p>
+            ${meta.useCase ? `<p class="inspect-text" style="margin-top:0.5rem; color:#94a3b8;">${meta.useCase}</p>` : ''}
+          </div>
+          ${meta.bestTreatment ? `<div class="inspect-section"><div class="inspect-label">Recommended Production Treatment</div><p class="inspect-text">${meta.bestTreatment}</p></div>` : ''}
+          ${meta.antiPattern ? `<div class="inspect-section" style="border-color:rgba(244,63,94,0.3);"><div class="inspect-label" style="color:#fb7185;">Anti-Pattern to Avoid</div><p class="inspect-text">${meta.antiPattern}</p></div>` : ''}
+          <div class="inspect-section">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="inspect-label" style="margin:0;">Real-Time CLI Drill</div>
+              <button class="quick-chip" data-copy-text="${drill.replace(/"/g, '&quot;')}" type="button">📋 Copy Drill</button>
+            </div>
+            <pre class="inspect-code">${drill}</pre>
+          </div>
+          <div class="inspect-section">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="inspect-label" style="margin:0;">Companion GitHub Repository</div>
+              <button class="quick-chip" data-copy-text="${cloneCmd}" type="button">📋 Copy Clone</button>
+            </div>
+            <pre class="inspect-code">${cloneCmd}</pre>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.25rem;">
+            <a href="${link}" class="card-launch-btn">Launch Studio →</a>
+            <a href="../tools/${studioId}/learn.html" class="card-learn-btn">Guide 📖</a>
+            <a href="/studios/flow/?studio=${encodeURIComponent(studioId)}" class="card-learn-btn" style="color:#38bdf8; border-color:rgba(56,189,248,0.35);">Flow ⚡</a>
+            <a href="https://github.com/${repoFull}" target="_blank" rel="noopener noreferrer" class="card-learn-btn">GitHub ↗</a>
+          </div>
+        `;
+        inspectDrawer.classList.add('active');
+        drawerOverlay.classList.add('active');
+      }
+
+      function closeInspectDrawer() {
+        if (inspectDrawer) inspectDrawer.classList.remove('active');
+        if (!copilotDrawer.classList.contains('active')) drawerOverlay.classList.remove('active');
+      }
+
+      function updateStackTray() {
+        if (!stackComposerTray || !stackTrayChips) return;
+        const pinned = allStudios.filter(s => stackIds.has(getStudioSlug(s)));
+        if (pinned.length === 0) {
+          stackComposerTray.classList.remove('active');
+          return;
+        }
+        stackComposerTray.classList.add('active');
+        stackTrayChips.innerHTML = `<span style="font-family:var(--font-mono); font-size:0.74rem; color:#e9d5ff; font-weight:700;">Stack (${pinned.length}/6):</span>` + pinned.map(s => {
+          const sid = getStudioSlug(s);
+          return `<span class="stack-chip-item">${s.icon || '🛠️'} ${s.title.slice(0, 26)} <button type="button" data-unpin="${sid}" aria-label="Remove ${s.title}">×</button></span>`;
+        }).join('');
+      }
+
+      function toggleStackPin(studioId) {
+        if (stackIds.has(studioId)) {
+          stackIds.delete(studioId);
+        } else {
+          if (stackIds.size >= 6) {
+            showHubToast('Max 6 studios in Stack Composer. Remove one first.');
+            return;
+          }
+          stackIds.add(studioId);
+        }
+        updateStackTray();
+        render();
+      }
+
+      function buildStackScript(pinned) {
+        const lines = [
+          '#!/usr/bin/env bash',
+          '# Generated by Talari Pradeep 360 Studios Stack Composer',
+          'set -euo pipefail',
+          'mkdir -p my-engineering-stack && cd my-engineering-stack',
+          ''
+        ];
+        pinned.forEach(s => {
+          const slug = getStudioSlug(s);
+          const repo = s.repository || ('Pradeeptalari14/tp-' + slug);
+          lines.push(`echo "Cloning ${s.title}..."`);
+          lines.push(`git clone https://github.com/${repo}.git`);
+        });
+        lines.push('', 'echo "All ' + pinned.length + ' studio repositories cloned cleanly into ./my-engineering-stack"');
+        return lines.join('\n');
+      }
+
+      function openStackExportModal() {
+        const pinned = allStudios.filter(s => stackIds.has(getStudioSlug(s)));
+        if (!pinned.length || !stackExportModal) return;
+        stackCompareBody.innerHTML = pinned.map(s => {
+          const sid = getStudioSlug(s);
+          const meta = learnMap.get(sid) || {};
+          const repo = s.repository || ('Pradeeptalari14/tp-' + sid);
+          const drill = (meta.realTimeDrill || 'See studio guide').slice(0, 72);
+          return `<tr>
+            <td><strong>${s.icon || '🛠️'} ${s.title}</strong></td>
+            <td><code>${s.category || 'tool'}</code></td>
+            <td>Lvl ${getStudioLevel(s)}</td>
+            <td><a href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">${repo}</a></td>
+            <td><code style="font-size:0.72rem;">${drill}</code></td>
+          </tr>`;
+        }).join('');
+        stackExportScript.textContent = buildStackScript(pinned);
+        stackExportModal.classList.add('active');
+      }
+
       function render() {
+        if (favCountBadge) favCountBadge.textContent = String(bookmarkedIds.size);
         const filtered = filterStudios();
         countEl.textContent = `Showing ${filtered.length} of ${allStudios.length} studios`;
 
@@ -1712,10 +2119,12 @@
           if (!link.startsWith('http') && !link.startsWith('/') && !link.startsWith('../tools/')) {
             link = '../tools/' + link;
           }
-          const studioId = s.id || (s.link ? s.link.replace(/\/$/, '').split('/').pop() : 'studio');
+          const studioId = getStudioSlug(s);
           const learnLink = `../tools/${studioId}/learn.html`;
           const lvl = getStudioLevel(s);
           const isBookmarked = bookmarkedIds.has(studioId);
+          const isPinned = stackIds.has(studioId);
+          const isFrontier = Boolean(s.frontier2026 || FRONTIER_SLUGS.has(studioId));
 
           let flowTemplate = 'rag';
           const catLower = (s.category || '').toLowerCase();
@@ -1732,6 +2141,7 @@
                 <div class="card-top">
                   <span class="card-icon">${s.icon || '🛠️'}</span>
                   <div class="card-badges">
+                    ${isFrontier ? '<span class="frontier-badge">NEW 2026</span>' : ''}
                     <span class="card-lvl-badge">Lvl ${lvl}</span>
                     <span class="card-badge">${s.category || 'tool'}</span>
                     <button class="bookmark-star ${isBookmarked ? 'bookmarked' : ''}" data-bm="${studioId}" title="Bookmark Studio">
@@ -1743,7 +2153,10 @@
                 <p class="card-desc">${s.desc || ''}</p>
               </div>
               <div class="card-footer">
-                <span class="card-tag" title="${s.tag || ''}">${s.tag || 'Interactive'}</span>
+                <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                  <button class="card-inspect-btn" data-inspect="${studioId}" type="button" title="Quick Inspect Architecture &amp; CLI Drill">🔍 Inspect</button>
+                  <button class="card-stack-btn ${isPinned ? 'pinned' : ''}" data-stack="${studioId}" type="button" title="Add to Multi-Studio Stack Composer">${isPinned ? '✓ In Stack' : '+ Stack'}</button>
+                </div>
                 <div class="card-action-btns">
                   <a href="${learnLink}" class="card-learn-btn" title="Open Complete Learning Guide">Guide 📖</a>
                   <a href="${flowLink}" class="card-flow-btn" title="Open Visual Flow Canvas" style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.76rem; font-family: var(--font-mono); font-weight: 600;">Flow ⚡</a>
@@ -1761,8 +2174,34 @@
         if (e.key === '/' && document.activeElement !== searchInput && document.activeElement !== copilotInput) {
           e.preventDefault();
           searchInput.focus();
+        } else if (e.key === 'Escape') {
+          closeInspectDrawer();
+          closeCopilot();
+          if (stackExportModal) stackExportModal.classList.remove('active');
+          if (workspaceModal) workspaceModal.classList.remove('active');
         }
       });
+
+      if (frontierFilterBtn) {
+        frontierFilterBtn.addEventListener('click', () => {
+          onlyFrontier = !onlyFrontier;
+          frontierFilterBtn.classList.toggle('active', onlyFrontier);
+          render();
+        });
+      }
+      if (favoritesFilterBtn) {
+        favoritesFilterBtn.addEventListener('click', () => {
+          onlyFavorites = !onlyFavorites;
+          favoritesFilterBtn.classList.toggle('active', onlyFavorites);
+          render();
+        });
+      }
+      if (studioSortSelect) {
+        studioSortSelect.addEventListener('change', (e) => {
+          activeSort = e.target.value;
+          render();
+        });
+      }
 
       pills.addEventListener('click', (e) => {
         const btn = e.target.closest('.cat-btn');
@@ -1770,6 +2209,12 @@
         pills.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeCat = btn.getAttribute('data-cat');
+        if (activeCat === 'all') {
+          onlyFrontier = false;
+          onlyFavorites = false;
+          if (frontierFilterBtn) frontierFilterBtn.classList.remove('active');
+          if (favoritesFilterBtn) favoritesFilterBtn.classList.remove('active');
+        }
         render();
       });
 
@@ -1785,10 +2230,71 @@
       grid.addEventListener('click', (e) => {
         const star = e.target.closest('.bookmark-star');
         if (star) {
-          const sid = star.getAttribute('data-bm');
-          toggleBookmark(sid);
+          toggleBookmark(star.getAttribute('data-bm'));
+          return;
+        }
+        const insp = e.target.closest('.card-inspect-btn');
+        if (insp) {
+          openInspectDrawer(insp.getAttribute('data-inspect'));
+          return;
+        }
+        const st = e.target.closest('.card-stack-btn');
+        if (st) {
+          toggleStackPin(st.getAttribute('data-stack'));
+          return;
         }
       });
+
+      if (closeInspectBtn) closeInspectBtn.addEventListener('click', closeInspectDrawer);
+      if (inspectDrawerBody) {
+        inspectDrawerBody.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-text]');
+          if (!copyBtn) return;
+          const txt = copyBtn.getAttribute('data-copy-text');
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          showHubToast('Copied to clipboard!');
+        });
+      }
+      if (stackTrayChips) {
+        stackTrayChips.addEventListener('click', (e) => {
+          const unpin = e.target.closest('[data-unpin]');
+          if (unpin) toggleStackPin(unpin.getAttribute('data-unpin'));
+        });
+      }
+      if (clearStackBtn) {
+        clearStackBtn.addEventListener('click', () => {
+          stackIds.clear();
+          updateStackTray();
+          render();
+        });
+      }
+      if (openStackExportBtn) openStackExportBtn.addEventListener('click', openStackExportModal);
+      if (closeStackModalBtn) closeStackModalBtn.addEventListener('click', () => stackExportModal.classList.remove('active'));
+      if (stackExportModal) {
+        stackExportModal.addEventListener('click', (e) => {
+          if (e.target === stackExportModal) stackExportModal.classList.remove('active');
+        });
+      }
+      if (copyStackScriptBtn) {
+        copyStackScriptBtn.addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(stackExportScript.textContent || '').catch(() => {});
+          showHubToast('Copied bootstrap-stack.sh!');
+        });
+      }
+      if (downloadStackScriptBtn) {
+        downloadStackScriptBtn.addEventListener('click', () => {
+          const blob = new Blob([stackExportScript.textContent || ''], { type: 'text/x-shellscript' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bootstrap-stack.sh';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showHubToast('Downloaded bootstrap-stack.sh!');
+        });
+      }
 
       // 4. Copilot Drawer Logic
       function openCopilot() {
@@ -1805,7 +2311,10 @@
       copilotHeaderBtn.addEventListener('click', openCopilot);
       floatingCopilotBtn.addEventListener('click', openCopilot);
       drawerCloseBtn.addEventListener('click', closeCopilot);
-      drawerOverlay.addEventListener('click', closeCopilot);
+      drawerOverlay.addEventListener('click', () => {
+        closeCopilot();
+        closeInspectDrawer();
+      });
 
       engineBrowser.addEventListener('click', () => {
         aiEngineMode = 'browser';
@@ -1860,7 +2369,7 @@
             respHtml += `<br /><span style="font-size: 0.78rem; color: #64748b;">Engine: ${aiEngineMode === 'companion' ? 'FastAPI / Ollama Gateway' : 'In-Browser Heuristic RAG'}</span>`;
             addChatMessage('ai', respHtml);
           } else {
-            addChatMessage('ai', `I analyzed the 354 engineering studios for <em>"${prompt}"</em>. For deep troubleshooting, you can launch the <a href="/incident/" style="color:#38bdf8;">Incident Triage Simulator</a> or browse by category.`);
+            addChatMessage('ai', `I analyzed the 360 engineering studios for <em>"${prompt}"</em>. For deep troubleshooting, you can launch the <a href="/incident/" style="color:#38bdf8;">Incident Triage Simulator</a> or browse by category.`);
           }
         }, 300);
       }

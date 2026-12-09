@@ -1,6 +1,6 @@
-# 🏛️ Master Catalog: 354 Developer Studios & Repositories
+# 🏛️ Master Catalog: 360 Developer Studios & Repositories
 
-> Comprehensive master inventory of all 354 live interactive developer studios, 15 verified flagship systems, 7 standalone AWS/DevOps repositories, and next-generation AI, ASI/SI, SRE, and Cloud architectures for **Talari Pradeep**.
+> Comprehensive master inventory of all 360 live interactive developer studios, 15 verified flagship systems, 7 standalone AWS/DevOps repositories, and next-generation AI, ASI/SI, SRE, and Cloud architectures for **Talari Pradeep**.
 
 ---
 
@@ -8,13 +8,13 @@
 
 | Metric | Count | Details |
 | :--- | :---: | :--- |
-| **Total Studio GitHub Repositories** | `354` | Public studio repositories under `@Pradeeptalari14` |
-| **Total Interactive Studios** | `354` | Fully functional simulators hosted on [talaripradeep.info](https://talaripradeep.info) |
-| **AI, LLMOps & ASI/SI Studios** | `242` | Multi-agent swarms, RAG, speculative decoding, guardrails, VLM, ASI alignment, mechanistic interpretability, neuro-symbolic, closed-loop revenue, Pigouvian tax |
+| **Total Studio GitHub Repositories** | `360` | Public studio repositories under `@Pradeeptalari14` |
+| **Total Interactive Studios** | `360` | Fully functional simulators hosted on [talaripradeep.info](https://talaripradeep.info) |
+| **AI, LLMOps & ASI/SI Studios** | `244` | Multi-agent swarms, A2A protocol, NVIDIA Dynamo, RAG, speculative decoding, guardrails, VLM, ASI alignment, mechanistic interpretability, neuro-symbolic, closed-loop revenue, Pigouvian tax |
 | **Automation & SRE Studios** | `36` | Incident triage, self-healing runbooks, chaos testing, event-driven ops, cert-manager PKI, containerd |
-| **Observability & Tracing Studios** | `30` | OpenTelemetry, eBPF, Prometheus, distributed tracing, Fluent Bit, profiling |
-| **Cloud & Kubernetes Studios** | `29` | Multi-cloud IaC, EKS/AKS platforms, Karpenter, Crossplane, Envoy Gateway, Longhorn |
-| **CI/CD & DevSecOps Studios** | `15` | GitOps, ArgoCD, Kustomize, Cosign SLSA, CycloneDX SBOM, Semgrep, Boundary |
+| **Observability & Tracing Studios** | `31` | OpenTelemetry, ClickHouse + VictoriaMetrics, eBPF, Prometheus, distributed tracing, Fluent Bit, profiling |
+| **Cloud & Kubernetes Studios** | `31` | Multi-cloud IaC, EKS/AKS platforms, Firecracker/E2B microVMs, Talos Linux K8s OS, Karpenter, Crossplane, Envoy Gateway, Longhorn |
+| **CI/CD & DevSecOps Studios** | `16` | GitOps, ArgoCD, OpenTofu State Encryption, Kustomize, Cosign SLSA, CycloneDX SBOM, Semgrep, Boundary |
 | **Backend Ecosystems & Repos** | `2` | Enterprise Backend Lifecycle & Unified Repository Learning Workspace |
 | **Standalone AWS & DevOps Repos** | `7` | Terraform AWS modules, EKS deployment, Jenkins shared library, AWS FinOps & SRE monitoring |
 
@@ -22,7 +22,7 @@
 
 ## 🌟 Flagship Production Systems & Architecture Repositories (15 Flagships + Architecture Center)
 
-In addition to the 354 specialized developer studios, the engineering portfolio features **15 verified flagship production systems** and the **Cloud Architecture Center**, each built with full 9+ DevSecOps governance, core architectural principles, high-availability topologies, and production runbooks:
+In addition to the 360 specialized developer studios, the engineering portfolio features **15 verified flagship production systems** and the **Cloud Architecture Center**, each built with full 9+ DevSecOps governance, core architectural principles, high-availability topologies, and production runbooks:
 
 | # | System / Architecture | Domain & Category | Description | Live Architecture Case Study | GitHub Repository |
 | :-: | :--- | :--- | :--- | :---: | :---: |
@@ -45,9 +45,9 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 
 ---
 
-## 📚 Master Directory of All 354 Studios & Repositories
+## 📚 Master Directory of All 360 Studios & Repositories
 
-### 🧠 AI, LLMOps & Agentic Systems Studios (242 Studios)
+### 🧠 AI, LLMOps & Agentic Systems Studios (244 Studios)
 
 | # | Studio Name | Description | Live Studio | GitHub Repository |
 | :-: | :--- | :--- | :---: | :---: |
@@ -293,6 +293,8 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 | 352 | **Mechanistic Interpretability Studio** | Anthropic-style Sparse Autoencoder (SAE) feature dictionary extraction and activation steering engine to uncover monosemantic circuits and steer LLM safety behavior. | [Launch](https://talaripradeep.info/tools/mechanistic-interpretability/) | [`tp-mechanistic-interpretability`](https://github.com/Pradeeptalari14/tp-mechanistic-interpretability) |
 | 353 | **Neuro-Symbolic Reasoner Studio** | Hybrid neuro-symbolic reasoner bridging probabilistic LLM embeddings with deterministic First-Order Logic (FOL) and Z3 SMT constraint provers to eliminate hallucinations. | [Launch](https://talaripradeep.info/tools/neuro-symbolic-reasoner/) | [`tp-neuro-symbolic-reasoner`](https://github.com/Pradeeptalari14/tp-neuro-symbolic-reasoner) |
 | 354 | **Synthetic Cognitive Architecture Studio** | Non-biological intelligence synthesis platform integrating Global Workspace Theory (GWT) blackboard dynamics, System 1/2 dual-process reasoning, and Karl Friston active inference loops. | [Launch](https://talaripradeep.info/tools/synthetic-cognitive-architecture/) | [`tp-synthetic-cognitive-architecture`](https://github.com/Pradeeptalari14/tp-synthetic-cognitive-architecture) |
+| 355 | **Google Agent2Agent (A2A) Protocol Studio** | Discover remote AI agents via /.well-known/agent.json AgentCards, simulate JSON-RPC 2.0 task lifecycles, stream SSE artifacts, and bridge A2A with Anthropic MCP tool servers. | [Launch](https://talaripradeep.info/tools/a2a-agent-protocol/) | [`tp-a2a-agent-protocol`](https://github.com/Pradeeptalari14/tp-a2a-agent-protocol) |
+| 356 | **NVIDIA Dynamo Disaggregated LLM Serving Studio** | Architect disaggregated Prefill vs Decode GPU pools, KV-cache aware smart routing, NIXL RDMA KV-block transfers, and SLA-driven dynamic worker scaling across H100/B200 clusters. | [Launch](https://talaripradeep.info/tools/nvidia-dynamo-serving/) | [`tp-nvidia-dynamo-serving`](https://github.com/Pradeeptalari14/tp-nvidia-dynamo-serving) |
 
 ### ⚙️ Automation & Autonomous SRE Studios (36 Studios)
 
@@ -335,7 +337,7 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 | 343 | **cert-manager PKI & TLS Studio** | Automate in-cluster TLS certificate provisioning, ACME challenge resolution, and Vault CA issuance. Built with 9+ DevSecOps principles for zero-trust Kubernetes. | [Launch](https://talaripradeep.info/tools/cert-manager/) | [`tp-cert-manager`](https://github.com/Pradeeptalari14/tp-cert-manager) |
 | 344 | **containerd & CRI Runtime Studio** | Architect low-level container execution engines. Configure containerd CRI v2, runc and gVisor isolation, eStargz lazy image pulling, and systemd cgroup v2 boundaries with 9+ DevSecOps principles. | [Launch](https://talaripradeep.info/tools/containerd/) | [`tp-containerd`](https://github.com/Pradeeptalari14/tp-containerd) |
 
-### ☁️ Cloud Architecture & Kubernetes Studios (29 Studios)
+### ☁️ Cloud Architecture & Kubernetes Studios (31 Studios)
 
 | # | Studio Name | Description | Live Studio | GitHub Repository |
 | :-: | :--- | :--- | :---: | :---: |
@@ -368,8 +370,10 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 | 339 | **HashiCorp Boundary Zero-Trust Access Studio** | Deploy identity-based zero-trust remote access for EKS clusters and Aurora databases without SSH keys, open bastion ports, or legacy static VPN credentials. | [Launch](https://talaripradeep.info/tools/hashicorp-boundary-zerotrust/) | [`tp-boundary-zerotrust`](https://github.com/Pradeeptalari14/tp-boundary-zerotrust) |
 | 342 | **Envoy Gateway & Gateway API Studio** | Architect cloud-native ingress using Envoy Gateway. Generate declarative GatewayClass, HTTPRoute, Canary Split, and SecurityPolicy manifests with 9+ DevSecOps principles. | [Launch](https://talaripradeep.info/tools/envoy-gateway/) | [`tp-envoy-gateway`](https://github.com/Pradeeptalari14/tp-envoy-gateway) |
 | 345 | **Longhorn Cloud-Native Block Storage Studio** | Architect cloud-native distributed block storage on Kubernetes. Configure Longhorn CSI StorageClasses, synchronous cross-node replica failover, S3 backup targets, and 9+ DevSecOps storage policies. | [Launch](https://talaripradeep.info/tools/longhorn/) | [`tp-longhorn`](https://github.com/Pradeeptalari14/tp-longhorn) |
+| 357 | **Firecracker & E2B AI Code Sandbox MicroVM Studio** | Isolate untrusted LLM-generated Python/Bash code inside hardware-virtualized KVM Firecracker microVMs with <125ms snapshot restore, jailer seccomp isolation, and zero-egress virtio-net firewalls. | [Launch](https://talaripradeep.info/tools/firecracker-e2b-sandbox/) | [`tp-firecracker-e2b-sandbox`](https://github.com/Pradeeptalari14/tp-firecracker-e2b-sandbox) |
+| 358 | **Talos Linux Immutable Kubernetes OS Studio** | Generate zero-SSH, API-only immutable Kubernetes cluster configurations with talosctl gRPC mTLS, declarative machineconfig patches, KubeSpan WireGuard mesh, and atomic A/B OS upgrades. | [Launch](https://talaripradeep.info/tools/talos-linux-k8s/) | [`tp-talos-linux-k8s`](https://github.com/Pradeeptalari14/tp-talos-linux-k8s) |
 
-### 📊 Full-Stack MELT Observability & Tracing Studios (30 Studios)
+### 📊 Full-Stack MELT Observability & Tracing Studios (31 Studios)
 
 | # | Studio Name | Description | Live Studio | GitHub Repository |
 | :-: | :--- | :--- | :---: | :---: |
@@ -403,8 +407,9 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 | 303 | **Continuous eBPF Kernel Profiler & FlameGraph Studio** | Zero-overhead continuous CPU and memory profiling via Linux kernel eBPF ring buffers. Resolves DWARF frames and tracks off-CPU scheduler contention without application restart. | [Launch](https://talaripradeep.info/tools/ebpf-continuous-profiler/) | [`tp-ebpf-continuous-profiler`](https://github.com/Pradeeptalari14/tp-ebpf-continuous-profiler) |
 | 312 | **Cilium Tetragon eBPF Kernel Runtime Security Studio** | Enforce zero-overhead kernel-level security observability and automated SIGKILL runtime prevention for Kubernetes clusters using Cilium Tetragon eBPF TracingPolicies. | [Launch](https://talaripradeep.info/tools/ebpf-tetragon-security/) | [`tp-ebpf-tetragon`](https://github.com/Pradeeptalari14/tp-ebpf-tetragon) |
 | 346 | **Fluent Bit Log Processor & Forwarder Studio** | Architect high-performance, low-memory container logging for Kubernetes. Scaffold fluent-bit.conf pipelines, Kubernetes metadata filters, PII redactions, and multi-cloud log exporters. | [Launch](https://talaripradeep.info/tools/fluent-bit/) | [`tp-fluentbit`](https://github.com/Pradeeptalari14/tp-fluentbit) |
+| 360 | **ClickHouse & VictoriaMetrics High-Cardinality Observability Studio** | Design petabyte-scale OpenTelemetry logs & traces ingestion on ClickHouse MergeTree + VictoriaMetrics, benchmark ZSTD columnar compression, and model 80%+ TCO savings vs legacy SaaS APMs. | [Launch](https://talaripradeep.info/tools/clickhouse-observability/) | [`tp-clickhouse-observability`](https://github.com/Pradeeptalari14/tp-clickhouse-observability) |
 
-### 🚀 CI/CD & DevSecOps Platform Studios (15 Studios)
+### 🚀 CI/CD & DevSecOps Platform Studios (16 Studios)
 
 | # | Studio Name | Description | Live Studio | GitHub Repository |
 | :-: | :--- | :--- | :---: | :---: |
@@ -423,6 +428,7 @@ In addition to the 354 specialized developer studios, the engineering portfolio 
 | 335 | **Sigstore Cosign SLSA Provenance Studio** | Automate SLSA Level 3 build provenance, in-toto cryptographic attestations, and keyless container image signing using GitHub Actions OIDC and Rekor transparency log. | [Launch](https://talaripradeep.info/tools/sigstore-cosign-slsa/) | [`tp-sigstore-cosign-slsa`](https://github.com/Pradeeptalari14/tp-sigstore-cosign-slsa) |
 | 336 | **SBOM & CycloneDX Vulnerability Governance Studio** | Generate CycloneDX and SPDX Software Bill of Materials (SBOM) using Syft, enforce Grype vulnerability gates with EPSS scoring, and verify licensing compliance. | [Launch](https://talaripradeep.info/tools/sbom-cyclonedx-governance/) | [`tp-sbom-cyclonedx-governance`](https://github.com/Pradeeptalari14/tp-sbom-cyclonedx-governance) |
 | 347 | **Kustomize Declarative Overlays Studio** | Manage template-free declarative Kubernetes manifests. Generate base topologies, environment overlays, strategic merge patches, and content-hash generators with 9+ DevSecOps principles. | [Launch](https://talaripradeep.info/tools/kustomize/) | [`tp-kustomize`](https://github.com/Pradeeptalari14/tp-kustomize) |
+| 359 | **OpenTofu State Encryption & Drift Governance Studio** | Configure OpenTofu v1.9+ native client-side AES-GCM state and plan file encryption with AWS KMS, GCP KMS, OpenBao, or PBKDF2, zero-downtime key rotation, and safe plan-review CI/CD pipelines. | [Launch](https://talaripradeep.info/tools/opentofu-state-encryption/) | [`tp-opentofu-state-encryption`](https://github.com/Pradeeptalari14/tp-opentofu-state-encryption) |
 
 ### 🏛️ Enterprise Backend Ecosystems & Repository Learning (2 Studios)
 

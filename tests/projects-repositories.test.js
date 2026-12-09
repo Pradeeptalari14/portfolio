@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { JSDOM } from 'jsdom';
 
-describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
+describe('Projects Showcase & 360 Open Source Repositories Explorer', () => {
   let dom;
   let document;
   let window;
@@ -43,13 +43,13 @@ describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
     expect(titles).toContain('Pigouvian Automation Tax & AI Layoff Trap Engine');
   });
 
-  it('should have the 354 Open Source Repositories Explorer section and standalone repos showcase', () => {
+  it('should have the 360 Open Source Repositories Explorer section and standalone repos showcase', () => {
     const reposSection = document.getElementById('reposDirectory');
     expect(reposSection).toBeTruthy();
 
     const searchInput = document.getElementById('repoSearchInput');
     expect(searchInput).toBeTruthy();
-    expect(searchInput.getAttribute('placeholder')).toContain('Search 354 repositories');
+    expect(searchInput.getAttribute('placeholder')).toContain('Search 360 repositories');
 
     const filterTabs = document.getElementById('repoFilterTabs');
     expect(filterTabs).toBeTruthy();
@@ -58,7 +58,7 @@ describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
 
     const countDisplay = document.getElementById('repoCountDisplay');
     expect(countDisplay).toBeTruthy();
-    expect(countDisplay.textContent).toContain('354');
+    expect(countDisplay.textContent).toContain('360');
 
     const gridContainer = document.getElementById('repoGridContainer');
     expect(gridContainer).toBeTruthy();
@@ -72,7 +72,7 @@ describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
     const toolsPath = path.resolve(__dirname, '../tools/tools.json');
     const tools = JSON.parse(fs.readFileSync(toolsPath, 'utf8'));
 
-    expect(tools.length).toBeGreaterThanOrEqual(354);
+    expect(tools.length).toBeGreaterThanOrEqual(360);
     tools.forEach(t => {
       expect(t.title).toBeTruthy();
       expect(t.repository).toBeTruthy();
@@ -83,18 +83,18 @@ describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
 
   it('should verify STUDIOS_AND_REPOSITORIES.md and GITHUB_PROVISIONING_GUIDE.md catalog all repositories', () => {
     const catDoc = fs.readFileSync(path.resolve(__dirname, '../STUDIOS_AND_REPOSITORIES.md'), 'utf8');
-    expect(catDoc).toMatch(/354\s+Developer Studios & Repositories/);
-    expect(catDoc).toMatch(/`354`/);
+    expect(catDoc).toMatch(/360\s+Developer Studios & Repositories/);
+    expect(catDoc).toMatch(/`360`/);
 
     const provGuide = fs.readFileSync(path.resolve(__dirname, '../GITHUB_PROVISIONING_GUIDE.md'), 'utf8');
-    expect(provGuide).toContain('all **354 Developer Studios**');
-    expect(provGuide).toContain('Exhaustive 354-Repository Execution Matrix');
+    expect(provGuide).toContain('all **360 Developer Studios**');
+    expect(provGuide).toContain('Exhaustive 360-Repository Execution Matrix');
   });
 
-  it('should verify sections/projects.html points to all 354 repositories', () => {
+  it('should verify sections/projects.html points to all 360 repositories', () => {
     const secHtml = fs.readFileSync(path.resolve(__dirname, '../sections/projects.html'), 'utf8');
-    expect(secHtml).toContain('354 Repositories');
-    expect(secHtml).toContain('Explore 15 Flagship Platforms &amp; All 354 Open Source Repositories');
+    expect(secHtml).toContain('360 Repositories');
+    expect(secHtml).toContain('Explore 15 Flagship Platforms &amp; All 360 Open Source Repositories');
   });
 
   it('should verify all flagship architecture case study pages exist and contain valid structures', () => {
