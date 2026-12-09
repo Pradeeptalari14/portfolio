@@ -48,7 +48,7 @@
     }
     a { color: inherit; text-decoration: none; }
     
-    /* Navigation Bar — Streamlined Single Bar */
+    /* Navigation Bar — Streamlined Responsive Bar */
     .hub-nav {
       position: sticky;
       top: 0;
@@ -57,12 +57,14 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 0 1.25rem;
-      height: 56px;
+      padding: 0.45rem 1rem;
+      min-height: 56px;
+      height: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
       width: 100%;
       box-sizing: border-box;
     }
@@ -188,8 +190,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: 1;
-      min-width: 0;
+      flex: 0 0 auto;
     }
     .hub-workspace-switcher {
       display: inline-flex;
@@ -1063,7 +1064,7 @@
         <a href="/studios/learn/" class="ws-pill">
           <span>🎓</span> Learn Lab
         </a>
-        <a href="/plugins/" class="ws-pill" title="24 Engineer Claude Plugins">
+        <a href="/plugins/" class="ws-pill" title="42 Claude Plugins (25 Engineer Roles)">
           <span>🧩</span> Plugins
         </a>
       </div>

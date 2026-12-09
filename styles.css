@@ -435,6 +435,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   padding: 0.65rem;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
   min-width: 320px;
+  max-height: 75vh;
+  overflow-y: auto;
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.2rem;

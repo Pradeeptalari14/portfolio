@@ -384,7 +384,7 @@
                 <a href="/studios/" class="vf-mode-btn">🔍 Explore</a>
                 <a href="/studios/learn/" class="vf-mode-btn">📚 Learn</a>
                 <button class="vf-mode-btn active" id="vfModeBtn">⚡ Visual Flow</button>
-                <a href="/plugins/" class="vf-mode-btn" title="24 Engineer Claude Plugins">🧩 Plugins</a>
+                <a href="/plugins/" class="vf-mode-btn" title="42 Claude Plugins (25 Engineer Roles)">🧩 Plugins</a>
               </nav>
 
               <!-- Studio Selector Dropdown (354 Studios) -->
@@ -1025,24 +1025,24 @@
 
       if (typeof fetch !== 'function') return;
 
-      try {
-        let res = await fetch('../tools/tools.json');
-        if (!res || !res.ok) {
-          res = await fetch('/tools/tools.json');
-        }
-        if (!res || !res.ok) {
-          res = await fetch('../../tools/tools.json');
-        }
-        if (res && res.ok) {
-          this.studiosList = await res.json();
-          this._populateStudioSelect(this.studiosList);
-          if (this.currentStudioId && this.studioSelect) {
-            const rawSlug = this.currentStudioId.replace(/^\/?tools\//, '').replace(/\/$/, '');
-            this.studioSelect.value = rawSlug;
+      const candidates = ['/tools/tools.json', '../../tools/tools.json', '../tools/tools.json'];
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url);
+          if (!res || !res.ok) continue;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            this.studiosList = data;
+            this._populateStudioSelect(this.studiosList);
+            if (this.currentStudioId && this.studioSelect) {
+              const rawSlug = this.currentStudioId.replace(/^\/?tools\//, '').replace(/\/$/, '');
+              this.studioSelect.value = rawSlug;
+            }
+            return;
           }
+        } catch (e) {
+          // Try next candidate URL
         }
-      } catch (e) {
-        // Tolerated in offline / test environments
       }
     }
 
