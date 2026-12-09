@@ -1,6 +1,6 @@
 # Master Route Registry & Automated Audit Report
 **Website URL**: [https://talaripradeep.info/](https://talaripradeep.info/)  
-**Audit Timestamp**: 2026-10-24T19:07:45.564Z  
+**Audit Timestamp**: 2026-12-09T07:38:43.827Z  
 **Total Registered Routes**: 372 (16 Core Portals + 356 Interactive Developer Studios)  
 **Automated Verification Result**: **100% Passed (571 Vitest CI Tests across 123 Suites)**  
 
@@ -70,7 +70,7 @@
 | `api-gateway` | [`API Gateway Studio`](https://talaripradeep.info/tools/api-gateway/) | [`Guide 📖`](/tools/api-gateway/learn.html) | [`Flow ⚡`](/studios/flow/?studio=api-gateway) | `CLOUD` | [`Pradeeptalari14/tp-api-gateway`](https://github.com/Pradeeptalari14/tp-api-gateway) | 🟢 Verified (Plan Review Ready) |
 | `architecture-decision-record` | [`Architecture Decision Record (ADR)`](https://talaripradeep.info/tools/architecture-decision-record/) | [`Guide 📖`](/tools/architecture-decision-record/learn.html) | [`Flow ⚡`](/studios/flow/?studio=architecture-decision-record) | `AI` | [`Pradeeptalari14/tp-architecture-decision-record`](https://github.com/Pradeeptalari14/tp-architecture-decision-record) | 🟢 Verified (Plan Review Ready) |
 | `argocd` | [`ArgoCD GitOps App Studio`](https://talaripradeep.info/tools/argocd/) | [`Guide 📖`](/tools/argocd/learn.html) | [`Flow ⚡`](/studios/flow/?studio=argocd) | `CLOUD` | [`Pradeeptalari14/tp-argocd`](https://github.com/Pradeeptalari14/tp-argocd) | 🟢 Verified (Plan Review Ready) |
-| `asi-alignment-control` | [`Asi alignment control Studio`](https://talaripradeep.info/tools/asi-alignment-control/) | [`Guide 📖`](/tools/asi-alignment-control/learn.html) | [`Flow ⚡`](/studios/flow/?studio=asi-alignment-control) | `AUTOMATION` | [`Pradeeptalari14/tp-asi-alignment-control`](https://github.com/Pradeeptalari14/tp-asi-alignment-control) | 🟢 Verified (Plan Review Ready) |
+| `asi-alignment-control` | [`ASI Alignment & Containment Studio`](https://talaripradeep.info/tools/asi-alignment-control/) | [`Guide 📖`](/tools/asi-alignment-control/learn.html) | [`Flow ⚡`](/studios/flow/?studio=asi-alignment-control) | `AI` | [`Pradeeptalari14/tp-asi-alignment-control`](https://github.com/Pradeeptalari14/tp-asi-alignment-control) | 🟢 Verified (Plan Review Ready) |
 | `audiorag` | [`AudioRAG`](https://talaripradeep.info/tools/audiorag/) | [`Guide 📖`](/tools/audiorag/learn.html) | [`Flow ⚡`](/studios/flow/?studio=audiorag) | `AI` | [`Pradeeptalari14/tp-audiorag`](https://github.com/Pradeeptalari14/tp-audiorag) | 🟢 Verified (Plan Review Ready) |
 | `auditrag` | [`AuditRAG`](https://talaripradeep.info/tools/auditrag/) | [`Guide 📖`](/tools/auditrag/learn.html) | [`Flow ⚡`](/studios/flow/?studio=auditrag) | `AI` | [`Pradeeptalari14/tp-auditrag`](https://github.com/Pradeeptalari14/tp-auditrag) | 🟢 Verified (Plan Review Ready) |
 | `awesome-chunker` | [`Awesome-Chunker`](https://talaripradeep.info/tools/awesome-chunker/) | [`Guide 📖`](/tools/awesome-chunker/learn.html) | [`Flow ⚡`](/studios/flow/?studio=awesome-chunker) | `AI` | [`Pradeeptalari14/tp-awesome-chunker`](https://github.com/Pradeeptalari14/tp-awesome-chunker) | 🟢 Verified (Plan Review Ready) |

@@ -947,7 +947,7 @@
       <a href="./" class="active-nav">Architecture</a>
       <a href="../resume/">Resume</a>
     </div>
-    <a href="../studios/" class="hub-nav-cta">Launch 347 Studios →</a>
+    <a href="../studios/" class="hub-nav-cta">Launch 354 Studios →</a>
   </nav>
 
   <div class="container">
@@ -968,11 +968,11 @@
       <!-- Key Architectural Metrics HUD -->
       <div class="metrics-hud">
         <div class="hud-card">
-          <div class="hud-val">9</div>
+          <div class="hud-val">10</div>
           <div class="hud-label">Enterprise Topologies</div>
         </div>
         <div class="hud-card">
-          <div class="hud-val">348</div>
+          <div class="hud-val">354</div>
           <div class="hud-label">Integrated Studios</div>
         </div>
         <div class="hud-card">
@@ -999,9 +999,9 @@
       </div>
 
       <div class="category-pills" id="categoryPills">
-        <button class="cat-pill active" data-cat="all">All Topologies (9)</button>
+        <button class="cat-pill active" data-cat="all">All Topologies (10)</button>
         <button class="cat-pill" data-cat="cloud">Cloud &amp; K8s (2)</button>
-        <button class="cat-pill" data-cat="ai">AI &amp; LLMOps (4)</button>
+        <button class="cat-pill" data-cat="ai">AI &amp; LLMOps (5)</button>
         <button class="cat-pill" data-cat="observability">Kernel &amp; SRE (1)</button>
         <button class="cat-pill" data-cat="security">DevSecOps &amp; Security (1)</button>
         <button class="cat-pill" data-cat="hybrid">Hybrid Cloud (1)</button>
@@ -1888,6 +1888,57 @@
               chaosScenario: 'Ad creative fatigue causing conversion rate to plummet 80% overnight.',
               selfHealing: 'FinOps circuit breaker freezes ad spend at $200 threshold, safeguarding budget and prompting Claude 3.7 to generate new creative angles.',
               studioLink: '../tools/ai-autonomous-ads-voice-revenue/'
+            }
+          ]
+        },
+        'pigouvian-automation-tax': {
+          id: 'pigouvian-automation-tax',
+          category: 'ai',
+          icon: '⚖️',
+          title: 'Pigouvian Automation Tax & AI Layoff Trap Engine',
+          badgeText: 'MACROECONOMIC AI POLICY & PYDANTIC KERNEL',
+          desc: 'Deterministic macroeconomic speed governor simulator modeling the Corporate Prisoner\'s Dilemma, knowledge worker displacement externalities, and optimal Pigouvian automation tax recycling based on Falk & Tsoukalas (2026).',
+          metric: 'tau* = MPC*(w_h - c_AI)*(1 - 1/N) • 100% Recycled',
+          flowSteps: [
+            { label: 'Arbitrage Profiling', desc: 'Ingests human wage w_h, AI agent TCO c_AI, and sector MPC distribution.' },
+            { label: 'Nash Equilibrium Solver', desc: 'Models N-firm Prisoner\'s Dilemma defection and aggregate demand contraction.' },
+            { label: 'Pigouvian Speed Governor', desc: 'Calibrates optimal tax tau* to pace AI rollout to labor reabsorption capacity.' },
+            { label: 'Audit Ledger & Recycling', desc: 'Writes SHA-256 verified task-displacement ledger funding human transition endowments.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Micro-to-Macro Equilibrium Kernel',
+              role: 'PYDANTIC SIMULATION ENGINE',
+              name: 'Corporate Prisoner\'s Dilemma & MPC Solver',
+              sub: 'Falk & Tsoukalas (2026) Formal Model',
+              desc: 'Strictly typed Pydantic v2 simulation engine calculating margin arbitrage, N-firm Nash layoff dynamics, and economy-wide purchasing power feedback loops.',
+              motivation: 'Quantifies how individually rational AI layoffs aggregate into systemic revenue collapse when uncoordinated across firms.',
+              metric: 'Deterministic Convergence < 15ms',
+              iac: `def compute_optimal_tax(mpc: float, w_h: float, c_ai: float, firms: int) -> float:\\n    return mpc * max(0.0, w_h - c_ai) * (1.0 - 1.0 / firms)`,
+              iacLang: 'python • pigouvian_kernel.py',
+              ha: 'Stateless containerized Python workers with horizontal pod autoscaling',
+              sec: 'Distroless non-root container (UID 10001) signed via Sigstore Cosign SLSA-3',
+              burnPolicy: 'Simulation drift >1e-6 against reference analytical equilibrium fails CI gate.',
+              chaosScenario: 'Extreme AI cost deflation shock (c_AI drops 95% over 2 quarters).',
+              selfHealing: 'Speed governor dynamically re-indexes tau* to preserve aggregate demand stability.',
+              studioLink: '../tools/pigouvian-automation-tax/'
+            },
+            {
+              tier: 'Tier 2: Immutable Task-Displacement Audit Ledger',
+              role: 'POLICY GOVERNANCE & RECYCLING',
+              name: 'Transition Endowment Ledger & Telemetry',
+              sub: '100% Revenue Recycling Pipeline',
+              desc: 'Append-only cryptographic JSONL ledger tracking task-level automation displacement and recycling 100% of Pigouvian proceeds into workforce transition endowments.',
+              motivation: 'Guarantees verifiable, auditable recycling without bureaucratic leakage or unbacked fiscal deficits.',
+              metric: '100% Auditability • Zero Fiscal Leakage',
+              iac: `python -m src.cli --mpc 0.78 --human-wage 145000 --ai-cost 6500 --firms 50 --ledger`,
+              iacLang: 'bash • cli-sweep.sh',
+              ha: 'Multi-AZ replicated append-only ledger with CycloneDX SBOM compliance',
+              sec: 'SHA-256 hash-chained ledger entries with read-only root filesystem',
+              burnPolicy: 'Unverified ledger hash mismatch halts policy emission and pages SRE.',
+              chaosScenario: 'Concurrent multi-sector policy sweep under 10,000 Monte Carlo iterations.',
+              selfHealing: 'Vectorized batch evaluator checkpoints every 500 runs with deterministic resume.',
+              studioLink: '../tools/pigouvian-automation-tax/'
             }
           ]
         }

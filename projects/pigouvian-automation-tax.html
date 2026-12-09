@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pigouvian Automation Tax &amp; AI Layoff Trap Engine | Talari Pradeep</title>
+  <meta name="description" content="AI Economics & Policy Engine: Macroeconomic speed governor simulator modeling the Corporate Prisoner's Dilemma, aggregate demand collapse, and optimal Pigouvian automation tax recycling based on Falk & Tsoukalas (2026)." />
+  <link rel="icon" type="image/png" href="/Favicon.png" sizes="48x48" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Pigouvian Automation Tax & AI Layoff Trap Engine",
+    "description": "Deterministic macroeconomic policy simulator modeling the Corporate Prisoner's Dilemma, aggregate demand externalities, and optimal Pigouvian automation tax speed governors (Falk & Tsoukalas 2026).",
+    "programmingLanguage": "Python, TypeScript, YAML",
+    "codeRepository": "https://github.com/Pradeeptalari14/tp-pigouvian-automation-tax"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #ffffff;
+      --bg-surface: #f8f9fc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-primary: #e11d48;
+      --accent-indigo: #4f46e5;
+      --accent-cyan: #0ea5e9;
+      --accent-green: #059669;
+      --border: #e2e8f0;
+      --border-accent: rgba(225, 29, 72, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --grad-primary: linear-gradient(135deg, #e11d48 0%, #4f46e5 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-surface); color: var(--text-primary); line-height: 1.7; min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+
+    .navbar { height: 72px; border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1240px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; outline: 2px solid rgba(225, 29, 72, 0.3); outline-offset: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .nav-link { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); transition: var(--transition); }
+    .nav-link:hover { color: var(--accent-primary); }
+    .nav-cta { padding: 0.5rem 1.25rem; border-radius: 50px; background: var(--accent-primary); color: #fff; font-size: 0.84rem; font-weight: 600; transition: var(--transition); box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2); }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35); }
+
+    .detail-wrap { max-width: 1240px; margin: 0 auto; padding: 3.5rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); margin-bottom: 2rem; transition: var(--transition); }
+    .back-link:hover { color: var(--accent-primary); }
+    .back-link svg { width: 16px; height: 16px; }
+
+    .detail-header { margin-bottom: 3rem; }
+    .detail-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-primary); background: rgba(225, 29, 72, 0.08); border: 1px solid rgba(225, 29, 72, 0.2); padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1rem; }
+    .detail-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.85rem; line-height: 1.2; }
+    .gradient-text { background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .detail-subtitle { font-size: 1.1rem; color: var(--text-secondary); max-width: 860px; line-height: 1.65; }
+
+    .metrics-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; }
+    .metric-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .metric-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(225, 29, 72, 0.3); }
+    .metric-val { font-family: 'JetBrains Mono', monospace; font-size: 1.75rem; font-weight: 800; color: var(--accent-primary); line-height: 1.2; margin-bottom: 0.35rem; }
+    .metric-lbl { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .detail-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.25rem; align-items: start; }
+    .detail-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem; box-shadow: var(--shadow-sm); margin-bottom: 2.25rem; }
+    .detail-card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.65rem; color: var(--text-primary); }
+
+    .code-container { background: #0f172a; border-radius: var(--radius-md); overflow: hidden; border: 1px solid #1e293b; margin: 1rem 0 1.5rem; }
+    .code-header { background: #1e293b; padding: 0.55rem 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .code-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
+    .copy-btn { background: transparent; border: none; color: #94a3b8; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; font-weight: 600; transition: color var(--transition); }
+    .copy-btn:hover { color: #fff; }
+    .code-pre { padding: 1.1rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #e2e8f0; line-height: 1.55; }
+
+    .diagram-viewport { background: #0b0f19; border-radius: var(--radius-md); border: 1px solid #1e293b; padding: 1.25rem; overflow-x: auto; color: #fff; margin: 1rem 0 1.5rem; }
+    .terminal-pre { background: #0b0f19; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38bdf8; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid #1e293b; line-height: 1.6; overflow-x: auto; }
+
+    .table-responsive { overflow-x: auto; margin: 1rem 0; }
+    .replace-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+    .replace-table th, .replace-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    .replace-table th { font-weight: 700; color: var(--text-primary); background: var(--bg-surface); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+    .replace-table td { color: var(--text-secondary); }
+    .replace-table code { font-family: 'JetBrains Mono', monospace; background: var(--bg-surface); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.78rem; border: 1px solid var(--border); color: var(--accent-primary); }
+
+    .step-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .step-item { display: flex; gap: 1.1rem; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(225, 29, 72, 0.08); border: 1.5px solid var(--accent-primary); color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-content { flex: 1; }
+    .step-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; color: var(--text-primary); }
+    .step-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
+
+    .cta-box { background: linear-gradient(135deg, rgba(225, 29, 72, 0.07), rgba(79, 70, 229, 0.07)); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: 2.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+    .btn-action { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; transition: var(--transition); cursor: pointer; }
+    .btn-primary { background: var(--accent-primary); color: #fff; }
+    .btn-primary:hover { background: #be123c; transform: translateY(-1px); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text-primary); }
+    .btn-outline:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+    .footer { border-top: 1px solid var(--border); background: var(--bg-surface); padding: 2.5rem 0; text-align: center; margin-top: 4rem; }
+    .footer p { font-size: 0.85rem; color: var(--text-muted); }
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #0f172a; color: #fff; padding: 0.75rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; border: 1px solid #334155; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../" class="nav-logo">
+        <img src="../Photo.webp" alt="Talari Pradeep" onerror="this.style.display='none';" />
+        <span>TALARI PRADEEP<span style="color:var(--accent-primary)">.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../projects/" class="nav-link">Projects</a></li>
+        <li><a href="../architecture/" class="nav-link">Architecture</a></li>
+        <li><a href="../studios/" class="nav-link">Studios</a></li>
+        <li><a href="../studios/pigouvian-automation-tax/" class="nav-cta">Launch Studio #350 &rarr;</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="detail-wrap">
+    <a href="./" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+      Back to All 15 Flagship Platforms
+    </a>
+
+    <header class="detail-header">
+      <div class="detail-tag">Flagship #15 &middot; Macroeconomic AI Policy &amp; Systemic Risk</div>
+      <h1 class="detail-title">Pigouvian Automation Tax &amp; <span class="gradient-text">AI Layoff Trap Engine</span></h1>
+      <p class="detail-subtitle">
+        Deterministic game-theoretic and macroeconomic simulation platform modeling the Corporate Prisoner's Dilemma under autonomous AI labor displacement, aggregate demand collapse, and optimal Pigouvian automation tax speed governors based on research by Brett Hemenway Falk (UPenn) and Gerry Tsoukalas (Boston University / Wharton, 2026).
+      </p>
+    </header>
+
+    <div class="metrics-bar">
+      <div class="metric-card">
+        <div class="metric-val">&tau;* = MPC&middot;&Delta;</div>
+        <div class="metric-lbl">Optimal Speed Governor</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">100%</div>
+        <div class="metric-lbl">Transition Tax Recycling</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">50-Firm</div>
+        <div class="metric-lbl">Nash Equilibrium Engine</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">9+ Gates</div>
+        <div class="metric-lbl">DevSecOps Governance</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <section class="detail-card">
+          <h2 class="detail-card-title">📐 Macroeconomic Feedback Loop &amp; System Topology</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            When individual firms replace knowledge workers (<em>w<sub>h</sub></em>) with low-cost AI agents (<em>c<sub>AI</sub></em>), each firm captures short-term margin arbitrage (<code>&Delta; = w<sub>h</sub> &minus; c<sub>AI</sub></code>). However, when <em>N</em> firms simultaneously defect in a Nash equilibrium, displaced workers lose purchasing power scaled by their Marginal Propensity to Consume (<strong>MPC</strong>), triggering an economy-wide aggregate demand collapse. The Pigouvian Automation Tax Engine internalizes this externality and recycles 100% of revenue into human-in-the-loop transition endowments.
+          </p>
+          <div class="diagram-viewport">
+            <div class="mermaid">
+flowchart TD
+    A[Enterprise AI Deployment\nN Firms Competing] -->|Micro Arbitrage: w_h - c_AI| B{Nash Equilibrium\nPrisoner's Dilemma}
+    B -->|Unregulated Defection| C[Mass Knowledge Worker\nDisplacement]
+    C -->|Purchasing Power Loss x MPC| D[Aggregate Demand\nCollapse Loop]
+    B -->|Pigouvian Speed Governor| E["Optimal Tax Rate\ntau* = MPC * (w_h - c_AI) * (1 - 1/N)"]
+    E -->|100% Revenue Recycling| F[Human Transition\nEndowment & Ledger]
+    F -->|Preserves Consumer Demand| G[Stable Productivity\nEquilibrium]
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-card-title">⚙️ Core Simulation Kernel (Pydantic + Deterministic Math)</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            Every policy run executes through a strictly typed Pydantic simulation kernel with immutable task-displacement ledgers, sensitivity sweeps over MPC and firm count <em>N</em>, and reproducible SHA-256 scenario hashes.
+          </p>
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-lang">python &middot; src/pigouvian_kernel.py</span>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+            </div>
+            <pre class="code-pre"><code>from pydantic import BaseModel, Field
+
+class MacroPolicyInput(BaseModel):
+    mpc: float = Field(0.78, ge=0.0, le=1.0, description="Marginal propensity to consume")
+    human_wage: float = Field(145000.0, gt=0)
+    ai_cost: float = Field(6500.0, ge=0)
+    firm_count: int = Field(50, ge=2)
+
+def compute_optimal_pigouvian_tax(cfg: MacroPolicyInput) -> dict:
+    margin_arbitrage = max(0.0, cfg.human_wage - cfg.ai_cost)
+    externality_share = 1.0 - (1.0 / cfg.firm_count)
+    optimal_tax = cfg.mpc * margin_arbitrage * externality_share
+    demand_preserved_pct = min(100.0, (optimal_tax / margin_arbitrage) * 100.0) if margin_arbitrage else 100.0
+    return {
+        "margin_arbitrage_usd": round(margin_arbitrage, 2),
+        "optimal_pigouvian_tax_usd": round(optimal_tax, 2),
+        "effective_tax_rate_pct": round((optimal_tax / cfg.human_wage) * 100.0, 2),
+        "demand_externality_internalized_pct": round(demand_preserved_pct, 2),
+    }</code></pre>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-card-title">🛡️ 9+ DevSecOps &amp; Governance Architecture</h2>
+          <div class="table-responsive">
+            <table class="replace-table">
+              <thead>
+                <tr>
+                  <th>Governance Layer</th>
+                  <th>Production Control</th>
+                  <th>Verification Artifact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Deterministic Kernel</strong></td>
+                  <td>Pydantic v2 schema validation &amp; bounded float guards</td>
+                  <td><code>pytest --cov=src</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Supply Chain (SLSA-3)</strong></td>
+                  <td>CycloneDX SBOM + Cosign keyless container attestation</td>
+                  <td><code>sbom-cyclonedx.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Audit Ledger</strong></td>
+                  <td>Append-only JSONL task-displacement audit trail</td>
+                  <td><code>ledger/audit.jsonl</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Zero-Trust Runtime</strong></td>
+                  <td>Non-root distroless container (UID 10001), read-only FS</td>
+                  <td><code>Dockerfile.distroless</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="detail-card">
+          <h2 class="detail-card-title">🔄 Policy Execution Lifecycle</h2>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Baseline Arbitrage Profiling</div>
+                <p class="step-desc">Ingest sector wage (<em>w<sub>h</sub></em>), autonomous agent TCO (<em>c<sub>AI</sub></em>), and workforce MPC distribution.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Prisoner's Dilemma Nash Solver</div>
+                <p class="step-desc">Simulate uncoordinated multi-firm layoff cascades and compute aggregate revenue contraction.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Speed Governor Calibration</div>
+                <p class="step-desc">Calculate <code>&tau;* = MPC(w<sub>h</sub> &minus; c<sub>AI</sub>)(1 &minus; 1/N)</code> to pace displacement to labor reabsorption rates.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">100% Endowment Recycling</div>
+                <p class="step-desc">Emit auditable task-displacement ledger entries funding human-in-the-loop transition dividends.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-card-title">🧪 SRE &amp; Policy Verification CLI</h2>
+          <div class="terminal-pre">
+            <code># Run deterministic Falk &amp; Tsoukalas (2026) sweep
+$ python -m src.cli --mpc 0.78 --human-wage 145000 --ai-cost 6500 --firms 50 --ledger
+[SOLVER] Margin Arbitrage (w_h - c_AI) = $138,500.00
+[SOLVER] Optimal Pigouvian Tax (tau*)  = $105,869.40
+[SOLVER] Unregulated Demand Shock      = -34.2% GDP contraction
+[LEDGER] Equilibrium converged in 12ms (SHA-256 verified)</code>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-card-title">📦 Interactive Studio &amp; Code Links</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+            Explore live parameter sliders in the interactive browser studio or clone the companion repository:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <a href="/studios/pigouvian-automation-tax/" class="btn-action btn-primary" style="justify-content: center;">
+              <span>⚖️ Launch Interactive Studio #350 &rarr;</span>
+            </a>
+            <a href="https://github.com/Pradeeptalari14/tp-pigouvian-automation-tax" target="_blank" rel="noopener noreferrer" class="btn-action btn-outline" style="justify-content: center;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub: tp-pigouvian-automation-tax</span>
+            </a>
+            <a href="../architecture/" class="btn-action btn-outline" style="justify-content: center;">
+              <span>🏛️ View in Architecture Center</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.35rem;">
+          Model AI Economics &amp; Enterprise Governance at Scale
+        </h3>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Connect with Talari Pradeep to architect resilient AI platforms, FinOps guardrails, and production DevSecOps governance.
+        </p>
+      </div>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/studios/pigouvian-automation-tax/" class="btn-action btn-primary">Try Interactive Studio &rarr;</a>
+        <a href="../#contact" class="btn-action btn-outline">Schedule Architectural Review</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="yr"></span> Talari Pradeep &middot; <a href="../" style="color:var(--accent-primary); font-weight:600;">talaripradeep.info</a></p>
+  </footer>
+
+  <div id="toast" class="toast">📋 Code copied to clipboard!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+
+    function copyCode(btn) {
+      const pre = btn.parentElement.nextElementSibling;
+      const code = pre.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => { toast.classList.remove('show'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

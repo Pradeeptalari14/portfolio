@@ -8,8 +8,8 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
   const toolsJsonPath = path.resolve(__dirname, '../tools/tools.json');
   const toolsData = JSON.parse(fs.readFileSync(toolsJsonPath, 'utf8'));
 
-  it('tools.json should contain at least 349 studios', () => {
-    expect(toolsData.length).toBeGreaterThanOrEqual(349);
+  it('tools.json should contain at least 354 studios', () => {
+    expect(toolsData.length).toBeGreaterThanOrEqual(354);
   });
 
   it('tools/index.html static HTML should not show No Studios Found by default', () => {
@@ -24,13 +24,13 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
     expect(style.includes('display: none') || hasHidden).toBe(true);
   });
 
-  it('tools/index.html should have search placeholder mentioning 348 or 349 studios', () => {
+  it('tools/index.html should have search placeholder mentioning 354 studios', () => {
     const htmlText = fs.readFileSync(toolsHtmlPath, 'utf8');
     const dom = new JSDOM(htmlText);
     const searchInput = dom.window.document.getElementById('tools-search');
 
     expect(searchInput).not.toBeNull();
-    expect(searchInput.getAttribute('placeholder')).toMatch(/(348|349|350)/);
+    expect(searchInput.getAttribute('placeholder')).toMatch(/(354)/);
     expect(searchInput.getAttribute('placeholder')).not.toContain('309');
     expect(searchInput.getAttribute('placeholder')).not.toContain('291');
     expect(searchInput.getAttribute('placeholder')).not.toContain('267');
@@ -48,8 +48,8 @@ describe('P0 — Studio Catalogue and Search Tests', () => {
       counts[filter] = parseInt(count, 10);
     });
 
-    expect(counts['all']).toBeGreaterThanOrEqual(349);
-    expect(counts['ai']).toBeGreaterThanOrEqual(237);
+    expect(counts['all']).toBeGreaterThanOrEqual(354);
+    expect(counts['ai']).toBeGreaterThanOrEqual(242);
     expect(counts['cloud']).toBe(29);
     expect(counts['cicd']).toBe(17);
     expect(counts['automation']).toBe(36);

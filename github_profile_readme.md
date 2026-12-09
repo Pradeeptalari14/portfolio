@@ -18,7 +18,7 @@
 <!-- Phase 4: Social Badges (for-the-badge style, brand compliant) -->
 <p align="center">
   <a href="https://talaripradeep.info" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio%20Hub-341_Studios-0891b2?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/Portfolio%20Hub-354_Studios-0891b2?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio" />
   </a>
   &nbsp;
   <a href="https://linkedin.com/in/pradeep-talari" target="_blank">
@@ -55,9 +55,9 @@ Senior **AI Infrastructure & Platform Engineer** with **6+ years of enterprise e
 
 ---
 
-## 🚀 Live Interactive Simulators & 341 Developer Studios
+## 🚀 Live Interactive Simulators & 354 Developer Studios
 
-The entire engineering ecosystem is backed by an open-source hub of **341 Interactive Developer Studios & 6 Flagship Engineering Platforms** built into the portfolio:
+The entire engineering ecosystem is backed by an open-source hub of **354 Interactive Developer Studios & 15 Flagship Engineering Platforms** built into the portfolio:
 
 | Interactive Tool / Center | What You Can Explore & Simulate | Launch Live |
 | :--- | :--- | :---: |
@@ -72,7 +72,7 @@ The entire engineering ecosystem is backed by an open-source hub of **341 Intera
 | 🔑 **Production Secrets & Rotation Studio** | HashiCorp Vault dynamic leases, AWS KMS envelope encryption & K8s ESO | [**Launch**](https://talaripradeep.info/tools/production-secrets/) |
 | 💥 **SRE Production Incident Simulator** | Real-world PagerDuty outage drills, OOM troubleshooting, and automated failover | [**Launch**](https://talaripradeep.info/incident/) |
 | 💰 **Cloud FinOps Rightsizing Center** | Live multi-cloud AWS cost calculator, idle resource reclamation & Karpenter ROI | [**Launch**](https://talaripradeep.info/finops/) |
-| 🛠️ **341 Developer Studios Hub** | Unified console of 341 code generators spanning AI, Cloud, DevSecOps & SRE | [**Launch**](https://talaripradeep.info/studios/) |
+| 🛠️ **354 Developer Studios Hub** | Unified console of 354 code generators spanning AI, Cloud, DevSecOps & SRE | [**Launch**](https://talaripradeep.info/studios/) |
 
 ---
 
@@ -250,5 +250,5 @@ I am always interested in discussing **AI Infrastructure, Large Language Model O
 </p>
 
 <p align="center">
-  <sub>Architected with Enterprise SRE Standards · 341 Interactive Developer Studios · 99.999% Reliability</sub>
+  <sub>Architected with Enterprise SRE Standards · 354 Interactive Developer Studios · 99.999% Reliability</sub>
 </p>

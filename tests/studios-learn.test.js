@@ -10,8 +10,8 @@ describe('Studios Learning Hub Dataset (studios-learning.json)', () => {
   const rawData = fs.readFileSync(jsonPath, 'utf8');
   const studios = JSON.parse(rawData);
 
-  it('should contain all 349 or more developer studios', () => {
-    expect(studios.length).toBeGreaterThanOrEqual(349);
+  it('should contain all 354 or more developer studios', () => {
+    expect(studios.length).toBeGreaterThanOrEqual(354);
   });
 
   it('should match category distributions across platform studios', () => {
@@ -20,7 +20,7 @@ describe('Studios Learning Hub Dataset (studios-learning.json)', () => {
       return acc;
     }, {});
 
-    expect(counts['ai']).toBeGreaterThanOrEqual(237);
+    expect(counts['ai']).toBeGreaterThanOrEqual(242);
     expect(counts['automation']).toBe(36);
     expect(counts['observability']).toBe(30);
     expect(counts['cloud']).toBe(29);

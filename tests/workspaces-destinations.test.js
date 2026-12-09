@@ -58,11 +58,11 @@ describe('Workspaces and Navigation Architecture', () => {
     expect(pillHrefs).toContain('projects/');
   });
 
-  it('should ensure status/index.html reflects canonical 347 studios and 528 test health', () => {
+  it('should ensure status/index.html reflects canonical 354 studios and test health', () => {
     const statusPath = path.join(rootDir, 'status/index.html');
     const html = fs.readFileSync(statusPath, 'utf8');
 
-    expect(html).toContain('347 Interactive Developer Studios');
+    expect(html).toContain('354 Interactive Developer Studios');
     expect(html).toContain('549/549');
     expect(html).toContain('100% Tests Passing');
   });

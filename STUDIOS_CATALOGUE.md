@@ -1,6 +1,6 @@
 # Master Interactive Studios & Learning Catalogue
 
-This master catalogue provides complete documentation, interactive web laboratories, and source repositories for all **348 interactive studios** across DevOps, SRE, Cloud, Platform Engineering, AI, RAG, and Agentic Systems.
+This master catalogue provides complete documentation, interactive web laboratories, and source repositories for all **354 interactive studios** across DevOps, SRE, Cloud, Platform Engineering, AI, RAG, ASI/Synthetic Intelligence, and Agentic Systems.
 
 ## Core Experience Workflow
 

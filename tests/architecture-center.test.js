@@ -80,6 +80,7 @@ describe('Production Architecture Center (architecture/index.html)', () => {
     expect(ids).toContain('devsecops-slsa');
     expect(ids).toContain('hybrid-vmware');
     expect(ids).toContain('ads-voice-revenue');
+    expect(ids).toContain('pigouvian-automation-tax');
   });
 
   it('should switch architecture to Distributed LLM Inference Cluster on button click', () => {

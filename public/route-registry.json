@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Talari Pradeep Platform Route Registry",
-    "generatedAt": "2026-10-24T19:07:45.582Z",
+    "generatedAt": "2026-12-09T07:38:43.828Z",
     "totalRoutes": 372,
     "testPassRate": "100% (549/549)",
     "testSuites": 119
@@ -700,8 +700,8 @@
       "path": "/tools/asi-alignment-control/",
       "filePath": "tools/asi-alignment-control/index.html",
       "learnPath": "/tools/asi-alignment-control/learn.html",
-      "title": "Asi alignment control Studio",
-      "category": "automation",
+      "title": "ASI Alignment & Containment Studio",
+      "category": "ai",
       "repository": "Pradeeptalari14/tp-asi-alignment-control",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=asi-alignment-control"
@@ -2801,8 +2801,8 @@
       "path": "/tools/mechanistic-interpretability/",
       "filePath": "tools/mechanistic-interpretability/index.html",
       "learnPath": "/tools/mechanistic-interpretability/learn.html",
-      "title": "Mechanistic interpretability Studio",
-      "category": "automation",
+      "title": "Mechanistic Interpretability Studio",
+      "category": "ai",
       "repository": "Pradeeptalari14/tp-mechanistic-interpretability",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=mechanistic-interpretability"
@@ -2977,8 +2977,8 @@
       "path": "/tools/neuro-symbolic-reasoner/",
       "filePath": "tools/neuro-symbolic-reasoner/index.html",
       "learnPath": "/tools/neuro-symbolic-reasoner/learn.html",
-      "title": "Neuro symbolic reasoner Studio",
-      "category": "automation",
+      "title": "Neuro-Symbolic Reasoner Studio",
+      "category": "ai",
       "repository": "Pradeeptalari14/tp-neuro-symbolic-reasoner",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=neuro-symbolic-reasoner"
@@ -3978,8 +3978,8 @@
       "path": "/tools/synthetic-cognitive-architecture/",
       "filePath": "tools/synthetic-cognitive-architecture/index.html",
       "learnPath": "/tools/synthetic-cognitive-architecture/learn.html",
-      "title": "Synthetic cognitive architecture Studio",
-      "category": "automation",
+      "title": "Synthetic Cognitive Architecture Studio",
+      "category": "ai",
       "repository": "Pradeeptalari14/tp-synthetic-cognitive-architecture",
       "hasLearn": true,
       "flowLink": "/studios/flow/?studio=synthetic-cognitive-architecture"
