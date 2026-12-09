@@ -6997,7 +6997,7 @@
         },
         "interview": [
           {
-            "q": "How would you design a browser-based developer platform capable of hosting 340+ interactive development studios without burning server infrastructure budgets?",
+            "q": "How would you design a browser-based developer platform capable of hosting 354 interactive development studios without burning server infrastructure budgets?",
             "intent": "Evaluates systems architecture, serverless client design, scalability, and cloud FinOps acumen.",
             "hidden": "Looks for zero-backend architectures utilizing static site generators, Web Workers, and in-browser WASM compilers.",
             "red": "Proposing a centralized cluster of Docker/Kubernetes containers spinning up for every visitor session, resulting in massive cloud bills.",

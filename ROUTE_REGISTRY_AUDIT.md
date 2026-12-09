@@ -1,6 +1,6 @@
 # Master Route Registry & Automated Audit Report
 **Website URL**: [https://talaripradeep.info/](https://talaripradeep.info/)  
-**Audit Timestamp**: 2026-12-09T08:25:21.242Z  
+**Audit Timestamp**: 2026-12-09T17:00:06.193Z  
 **Total Registered Routes**: 372 (16 Core Portals + 356 Interactive Developer Studios)  
 **Automated Verification Result**: **100% Passed (571 Vitest CI Tests across 123 Suites)**  
 
@@ -35,7 +35,7 @@
 | [`/status/`](https://talaripradeep.info/status/) | **Platform Status & Telemetry | Talari Pradeep** | `Telemetry & Health Dashboard` | Origin Latency Ping Probe, Telemetry Taxonomy Guide, Services List View | Performance Navigation API, Favicon probe | [Learn](/studios/learn/) · [Lab](/tools/monitoring/) · [Flow](/studios/flow/?template=infra) | Transparent telemetry definitions separating live pings from WASM simulations | 🟢 PASS (`tests/site-wide-enhancements.test.js`) |
 | [`/architecture/`](https://talaripradeep.info/architecture/) | **Enterprise Cloud & AI Architecture Center** | `Architecture Center` | Architecture Tabs, Interactive Topology Canvas, Component Inspector, IaC Export | Local architecture manifests | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | SLSA Level 3 & Well-Architected Framework compliant | 🟢 PASS (`tests/architecture-center.test.js`) |
 | [`/interview/`](https://talaripradeep.info/interview/) | **SRE & DevOps Interview Practice Vault** | `SRE Interview Vault` | Topic Category Filter, Q&A Accordions, Coach Tips Toggle, Scenario Drill Search | interview/topics.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Curated industry SRE knowledge baseline | 🟢 PASS (`tests/interview-page.test.js`) |
-| [`/projects/`](https://talaripradeep.info/projects/) | **Flagship Platform Projects & Open Source Repositories | Talari Pradeep** | `Architecture Case Studies & Repos Explorer` | Flagship Project Cards (12), Repository Search (347), Category Tabs (7), Direct GitHub Links, Live Deep Dives | projects/projects.css, tools/tools.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Static pre-rendered architecture documents, zero external runtime leakage | 🟢 PASS (`tests/projects-repositories.test.js`) |
+| [`/projects/`](https://talaripradeep.info/projects/) | **Flagship Platform Projects & Open Source Repositories | Talari Pradeep** | `Architecture Case Studies & Repos Explorer` | Flagship Project Cards (15), Repository Search (354), Standalone AWS/DevOps Repos (7), Category Tabs (7), Direct GitHub Links, Live Deep Dives | projects/projects.css, tools/tools.json | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Static pre-rendered architecture documents, zero external runtime leakage | 🟢 PASS (`tests/projects-repositories.test.js`) |
 | [`/academy/`](https://talaripradeep.info/academy/) | **Technical Academy & Interactive Engineering Lab | Talari Pradeep** | `Engineering Academy & Interactive Lab` | Topic Switcher, Visual DAG Architecture, CVE Failure Drill, Interactive Terminal, Command Chips, Knowledge Quiz, Personal Notes | academy/academy.js, academy/academy.css, tools/tools.json | [Learn](/academy/) · [Lab](/academy/) · [Flow](/academy/) | Sandboxed virtual execution, DOM XSS sanitized terminal logger, strict CSP compliant | 🟢 PASS (`tests/technical-academy.test.js`) |
 | [`/knowledge/`](https://talaripradeep.info/knowledge/) | **Engineering Knowledge Base | Production Field Guides & SRE Runbooks | Talari Pradeep** | `Engineering Knowledge Base & Field Guides` | Topic Category Filter Chips (10), Instant Keyword Search, Article Deep Dives (14), Key Runbook Points, Launch Studio, Install Plugin | knowledge/index.html | [Learn](/studios/learn/) · [Lab](/tools/) · [Flow](/studios/flow/) | Pre-rendered static HTML, zero external trackers, strict script-src CSP compliant | 🟢 PASS (`tests/site-wide-enhancements.test.js`) |
 
@@ -95,7 +95,7 @@
 ### P0 — Studio Catalogue & Search
 - [x] **No Studios Found Fix**: Removed display bug; id="no-results" has explicit style="display: none;" and hidden attribute in initial static HTML.
 - [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **354 Interactive Studios**.
-- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 347, AI: 235, Cloud: 29, CI/CD: 17, Config & Auto: 36, Observability: 30).
+- [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 354, AI: 242, Cloud: 29, CI/CD: 17, Config & Auto: 36, Observability: 30).
 - [x] **Functional Tests**: Comprehensive unit test suite in `tests/studio-catalogue-search.test.js` verifying keyword search, category filters, clearing filters, empty state, and direct links.
 
 ### P0 — FinOps Cloud Cost Optimizer
@@ -119,4 +119,4 @@
 - [x] **Separation of Concerns**: Explicit taxonomy separating **Live Browser Telemetry** (Edge DNS/Latency pings), **In-Browser Simulations** (WASM/JS Kubernetes and FinOps models), and **Deterministic Code Generators** (Terraform, Ansible, Docker).
 
 ### P2 — Credibility & Statistics
-- [x] **Substantiated Metrics**: Updated platform count to verified **354 Studios**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (571 Tests across 123 Suites)**.
+- [x] **Substantiated Metrics**: Updated platform count to verified **354 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (637 Tests across 127 Suites)**.

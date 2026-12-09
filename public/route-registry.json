@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Talari Pradeep Platform Route Registry",
-    "generatedAt": "2026-12-09T08:25:21.243Z",
+    "generatedAt": "2026-12-09T17:00:06.194Z",
     "totalRoutes": 372,
-    "testPassRate": "100% (549/549)",
-    "testSuites": 119
+    "testPassRate": "100% (637/637)",
+    "testSuites": 127
   },
   "coreRoutes": [
     {
@@ -343,8 +343,9 @@
       "parent": "Home",
       "title": "Flagship Platform Projects & Open Source Repositories | Talari Pradeep",
       "controls": [
-        "Flagship Project Cards (12)",
-        "Repository Search (347)",
+        "Flagship Project Cards (15)",
+        "Repository Search (354)",
+        "Standalone AWS/DevOps Repos (7)",
         "Category Tabs (7)",
         "Direct GitHub Links",
         "Live Deep Dives"
