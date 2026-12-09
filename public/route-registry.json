@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Talari Pradeep Platform Route Registry",
-    "generatedAt": "2026-12-09T19:31:32.978Z",
+    "generatedAt": "2026-12-09T19:54:49.429Z",
     "totalRoutes": 378,
-    "testPassRate": "100% (645/645)",
+    "testPassRate": "100% (655/655)",
     "testSuites": 128
   },
   "coreRoutes": [

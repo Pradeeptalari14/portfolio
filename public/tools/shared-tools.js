@@ -666,7 +666,7 @@ tmp/
     const state = {};
     const fields = document.querySelectorAll('input, select, textarea');
     fields.forEach(field => {
-      if (field.id && field.type !== 'button' && field.type !== 'submit') {
+      if (field.id && !field.id.startsWith('tp-rt-') && field.type !== 'button' && field.type !== 'submit') {
         if (field.type === 'checkbox') {
           state[field.id] = field.checked;
         } else {
@@ -708,29 +708,38 @@ tmp/
   let memData = Array(30).fill(60);
   let latencyData = Array(30).fill(50);
 
+  function getStudioSlug() {
+    const clean = (window.location.pathname || '').replace(/\/index\.html$/, '').replace(/\/+$/, '');
+    const parts = clean.split('/').filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : '';
+  }
+
   function getStudioCategory() {
-    const path = window.location.pathname.toLowerCase();
-    if (path.includes('/ai/') || path.includes('/llm')) {
-      return 'ai';
-    }
-    const titleText = document.title.toLowerCase();
-    if (titleText.includes('observability') || titleText.includes('monitoring') || titleText.includes('alert') || titleText.includes('loki') || titleText.includes('prometheus') || titleText.includes('grafana')) {
+    const path = (window.location.pathname || '').toLowerCase();
+    const folder = getStudioSlug().toLowerCase();
+    const titleText = (document.title || '').toLowerCase();
+    const combined = `${folder} ${titleText}`;
+
+    // Observability
+    if (/(observability|clickhouse|victoriametrics|monitoring|alert|loki|prometheus|grafana|opentelemetry|otel|jaeger|tempo|datadog|sentry|pagerduty|logging|tracing|profiler|ebpf-continuous|slo-burn)/.test(combined)) {
       return 'observability';
     }
-    if (titleText.includes('ci/cd') || titleText.includes('pipeline') || titleText.includes('jenkins') || titleText.includes('github actions') || titleText.includes('workflow')) {
+    // CI/CD & DevSecOps supply chain
+    if (/(ci\/cd|pipeline|jenkins|github-actions|github actions|gitlab|argocd|flux|opentofu|sigstore|cosign|sbom|semgrep|trivy|sonarqube|gitops|canary|workflow)/.test(combined)) {
       return 'cicd';
     }
-    if (titleText.includes('kubernetes') || titleText.includes('k8s') || titleText.includes('terraform') || titleText.includes('cloud') || titleText.includes('aws') || titleText.includes('gcp') || titleText.includes('azure') || titleText.includes('vpc') || titleText.includes('subnet')) {
+    // AI / ML / Agents / RAG / LLMs / ASI / SI
+    if (path.includes('/ai/') || /(llm|rag|agent|a2a|mcp|dynamo|vllm|slm|gpt|claude|gemini|deepseek|qwen|kimi|mistral|yi-|asi-|neuro-symbolic|interpretability|cognitive|mlflow|strands|ray-cluster|kuberay|vector|embedding|prompt|token|taxgpt|doxa|modelab|chunk|speculative|deepspeed|colpali|rocm|prefill|guardrail|owasp-llm|feature-store|pigouvian|inference|superintelligence|ai-)/.test(combined)) {
+      return 'ai';
+    }
+    // Cloud & Infrastructure
+    if (/(kubernetes|k8s|talos|firecracker|e2b|sandbox|terraform|cloud|aws|gcp|azure|vpc|subnet|crossplane|karpenter|cilium|istio|vault|boundary|eks|gke|aks|helm|tetragon|microvm)/.test(combined)) {
       return 'cloud';
     }
-    if (titleText.includes('docker') || titleText.includes('ansible') || titleText.includes('script') || titleText.includes('automation') || titleText.includes('auto')) {
+    // Automation & Scripting
+    if (/(docker|ansible|script|automation|auto-|n8n|bash|python|cron|remediat|drift)/.test(combined)) {
       return 'automation';
     }
-    const folder = path.split('/').filter(Boolean).pop() || '';
-    if (folder.includes('docker') || folder.includes('ansible') || folder.includes('script')) return 'automation';
-    if (folder.includes('k8s') || folder.includes('kubernetes') || folder.includes('terraform') || folder.includes('vpc') || folder.includes('subnet') || folder.includes('aws') || folder.includes('gcp') || folder.includes('azure') || folder.includes('crossplane') || folder.includes('karpenter')) return 'cloud';
-    if (folder.includes('loki') || folder.includes('prometheus') || folder.includes('alert') || folder.includes('grafana') || folder.includes('monitor')) return 'observability';
-    if (folder.includes('ci') || folder.includes('pipeline') || folder.includes('workflow') || folder.includes('action')) return 'cicd';
     return 'cloud';
   }
 
@@ -2036,16 +2045,17 @@ ${nodeKeys.map(k => {
 
     $('btn-fd-resolve').onclick = () => {
       overlay.remove();
-      alert("Incident acknowledged and auto-remediation policies applied successfully. Excellent work!");
-      setTimeout(triggerFireDrill, 120000);
+      if (window.TpRealtimeEngine && typeof window.TpRealtimeEngine.logEvent === 'function') {
+        window.TpRealtimeEngine.logEvent('alert', 'Incident acknowledged & auto-remediation policy applied (SLO restored).');
+      }
     };
   }
 
   function initIncidentFireDrills() {
-    if ($('fire-drill-alert')) return;
-    setTimeout(() => {
-      triggerFireDrill();
-    }, 10000);
+    // Expose fire-drill trigger on demand via Real-Time Studio Bar (no unsolicited popup / blocking alert)
+    if (typeof window !== 'undefined') {
+      window.triggerStudioFireDrill = triggerFireDrill;
+    }
   }
 
   function triggerGitOpsAnimation() {
@@ -2205,7 +2215,7 @@ ${nodeKeys.map(k => {
         btn.href = `/studios/flow/?studio=${encodeURIComponent(currentStudio)}`;
         btn.title = `Launch ${currentStudio} in Visual Flow Workspace`;
         btn.innerHTML = `<span>⚡</span><span>Visual Flow</span>`;
-        btn.style.cssText = 'position: fixed; bottom: 84px; right: 20px; z-index: 998; background: #0b1329; border: 1.5px solid #38bdf8; color: #38bdf8; padding: 0.4rem 0.85rem; border-radius: 9999px; font-family: monospace; font-size: 0.72rem; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.4); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: transform 0.2s ease, background 0.2s ease;';
+        btn.style.cssText = 'position: fixed; bottom: 18px; left: 20px; z-index: 998; background: #0b1329; border: 1.5px solid #38bdf8; color: #38bdf8; padding: 0.4rem 0.85rem; border-radius: 9999px; font-family: monospace; font-size: 0.72rem; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.4); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: transform 0.2s ease, background 0.2s ease;';
         btn.onmouseenter = () => { btn.style.transform = 'translateY(-2px)'; btn.style.background = '#1e293b'; };
         btn.onmouseleave = () => { btn.style.transform = 'translateY(0)'; btn.style.background = '#0b1329'; };
         document.body.appendChild(btn);
@@ -2715,6 +2725,775 @@ ${nodeKeys.map(k => {
     window.explainActiveTabCode.__wrapped = true;
   }
 
+  // =========================================================================
+  // UNIVERSAL REAL-TIME STUDIO TELEMETRY & OPERATIONS ENGINE (ALL 360 STUDIOS)
+  // =========================================================================
+  function getStudioCodeElement() {
+    const preferredIds = ['output-box', 'codeOutput', 'code-output', 'artifactCode', 'codeDisplay', 'generated-code', 'yaml-output'];
+    for (let i = 0; i < preferredIds.length; i++) {
+      const el = document.getElementById(preferredIds[i]);
+      if (el && (el.textContent || '').trim().length > 0) return el;
+    }
+    const codePreview = document.querySelector('pre.code-preview, .code-container pre, main pre');
+    if (codePreview) return codePreview;
+    return document.getElementById('output-box');
+  }
+
+  function getActiveStudioCode() {
+    const el = getStudioCodeElement();
+    return el ? (el.textContent || '').trim() : (lastCompiledCode || '');
+  }
+
+  function injectRealTimeStudioEngine() {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.getElementById('tp-realtime-studio-bar')) return;
+
+    const slug = getStudioSlug();
+    if (!slug || ['tools', 'studios', 'AI', 'Domain', 'projects', 'architecture', 'status', 'academy'].includes(slug)) {
+      return;
+    }
+
+    const cat = getStudioCategory();
+    const profiles = {
+      ai: {
+        badge: 'AI / LLM REAL-TIME',
+        accent: '#38bdf8',
+        m1: { lbl: 'Throughput', unit: ' tok/s', base: 1420, spread: 240, scaleLoad: true },
+        m2: { lbl: 'TTFT p99', unit: ' ms', base: 42, spread: 14, latency: true },
+        m3: { lbl: 'KV / GPU Util', unit: '%', base: 68, spread: 10, max: 99 },
+        m4: { lbl: 'SLO Pass', unit: '%', base: 99.94, spread: 0.05, slo: true },
+        ops: ['POST /v1/inference/stream', 'gRPC kv_cache.prefetch', 'RPC guardrail.eval', 'GET /v1/embeddings/hnsw', 'POST /a2a/tasks/send']
+      },
+      observability: {
+        badge: 'OBSERVABILITY LIVE',
+        accent: '#34d399',
+        m1: { lbl: 'Ingest Rate', unit: 'k eps', base: 248, spread: 42, scaleLoad: true },
+        m2: { lbl: 'Query p99', unit: ' ms', base: 34, spread: 12, latency: true },
+        m3: { lbl: 'Cardinality', unit: 'M ser', base: 4.8, spread: 0.6, dec: 1 },
+        m4: { lbl: 'Pipeline SLO', unit: '%', base: 99.97, spread: 0.02, slo: true },
+        ops: ['OTLP gRPC /v1/traces', 'PromQL remote_write', 'ClickHouse INSERT logs', 'Alertmanager eval_rule', 'eBPF ringbuf.flush']
+      },
+      cicd: {
+        badge: 'CI/CD & SECOPS LIVE',
+        accent: '#a78bfa',
+        m1: { lbl: 'Pipelines/hr', unit: ' runs', base: 184, spread: 28, scaleLoad: true },
+        m2: { lbl: 'Gate Latency', unit: ' ms', base: 56, spread: 18, latency: true },
+        m3: { lbl: 'Policy Pass', unit: '%', base: 98.4, spread: 1.2, dec: 1, max: 100 },
+        m4: { lbl: 'Deploy SLO', unit: '%', base: 99.91, spread: 0.07, slo: true },
+        ops: ['OpenTofu state.encrypt', 'Cosign attest.verify', 'ArgoCD app.reconcile', 'Trivy cve.scan', 'Semgrep ast.gate']
+      },
+      automation: {
+        badge: 'AUTOMATION FLEET',
+        accent: '#fbbf24',
+        m1: { lbl: 'Jobs / min', unit: '/m', base: 310, spread: 45, scaleLoad: true },
+        m2: { lbl: 'Drift Recon', unit: ' ms', base: 48, spread: 15, latency: true },
+        m3: { lbl: 'Fleet Sync', unit: '%', base: 99.2, spread: 0.6, dec: 1, max: 100 },
+        m4: { lbl: 'Runbook SLO', unit: '%', base: 99.95, spread: 0.04, slo: true },
+        ops: ['Ansible play.reconcile', 'Webhook trigger.dispatch', 'Cron sentinel.audit', 'Container health.probe', 'Drift diff.apply']
+      },
+      cloud: {
+        badge: 'CLOUD & K8S LIVE',
+        accent: '#60a5fa',
+        m1: { lbl: 'Req / sec', unit: ' rps', base: 860, spread: 160, scaleLoad: true },
+        m2: { lbl: 'Mesh p99', unit: ' ms', base: 29, spread: 11, latency: true },
+        m3: { lbl: 'Cluster CPU', unit: '%', base: 54, spread: 12, max: 99 },
+        m4: { lbl: 'Cluster SLO', unit: '%', base: 99.96, spread: 0.03, slo: true },
+        ops: ['KubeAPI /apis/apps/v1', 'Cilium eBPF l7.enforce', 'Karpenter node.scale', 'Vault token.renew', 'Envoy mTLS.route']
+      }
+    };
+
+    const profile = profiles[cat] || profiles.cloud;
+
+    if (!document.getElementById('tp-realtime-engine-styles')) {
+      const style = document.createElement('style');
+      style.id = 'tp-realtime-engine-styles';
+      style.textContent = `
+        #tp-realtime-studio-bar {
+          grid-column: 1 / -1;
+          width: 100%;
+          margin: 0 0 1.25rem 0;
+          background: linear-gradient(135deg, rgba(10, 15, 30, 0.96) 0%, rgba(15, 23, 42, 0.94) 100%);
+          border: 1px solid rgba(56, 189, 248, 0.25);
+          border-radius: 14px;
+          padding: 0.75rem 1rem;
+          color: #e2e8f0;
+          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+          box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+          box-sizing: border-box;
+          position: relative;
+          z-index: 20;
+        }
+        #tp-realtime-studio-bar.tp-rt-chaos {
+          border-color: rgba(239, 68, 68, 0.7);
+          box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+        }
+        .tp-rt-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.65rem;
+        }
+        .tp-rt-row + .tp-rt-row {
+          margin-top: 0.6rem;
+          padding-top: 0.6rem;
+          border-top: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .tp-rt-left, .tp-rt-right, .tp-rt-kpis {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .tp-rt-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.25rem 0.6rem;
+          border-radius: 9999px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          background: rgba(16, 185, 129, 0.14);
+          border: 1px solid rgba(16, 185, 129, 0.4);
+          color: #34d399;
+        }
+        .tp-rt-pill.paused {
+          background: rgba(148, 163, 184, 0.14);
+          border-color: rgba(148, 163, 184, 0.35);
+          color: #94a3b8;
+        }
+        .tp-rt-pill.chaos {
+          background: rgba(239, 68, 68, 0.18);
+          border-color: rgba(239, 68, 68, 0.55);
+          color: #f87171;
+        }
+        .tp-rt-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 9999px;
+          background: #10b981;
+          box-shadow: 0 0 8px #10b981;
+          animation: tpRtPulse 1.4s ease-in-out infinite;
+        }
+        .tp-rt-pill.paused .tp-rt-dot { background: #94a3b8; box-shadow: none; animation: none; }
+        .tp-rt-pill.chaos .tp-rt-dot { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        @keyframes tpRtPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(0.8); }
+        }
+        .tp-rt-cat {
+          font-size: 10px;
+          font-weight: 700;
+          padding: 0.2rem 0.55rem;
+          border-radius: 6px;
+          background: rgba(56, 189, 248, 0.12);
+          border: 1px solid rgba(56, 189, 248, 0.28);
+          color: #7dd3fc;
+          text-transform: uppercase;
+        }
+        .tp-rt-clock {
+          font-size: 11px;
+          color: #94a3b8;
+          font-variant-numeric: tabular-nums;
+        }
+        .tp-rt-kpi {
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.35rem;
+          background: rgba(2, 6, 23, 0.65);
+          border: 1px solid rgba(148, 163, 184, 0.18);
+          border-radius: 8px;
+          padding: 0.25rem 0.55rem;
+          font-size: 11px;
+          font-variant-numeric: tabular-nums;
+        }
+        .tp-rt-kpi-lbl {
+          color: #94a3b8;
+          font-size: 10px;
+        }
+        .tp-rt-kpi-val {
+          color: #f8fafc;
+          font-weight: 700;
+        }
+        .tp-rt-spark-wrap {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          background: rgba(2, 6, 23, 0.72);
+          border: 1px solid rgba(56, 189, 248, 0.22);
+          border-radius: 8px;
+          padding: 0.15rem 0.45rem;
+        }
+        .tp-rt-btn, .tp-rt-link, .tp-rt-select {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          padding: 0.28rem 0.6rem;
+          border-radius: 7px;
+          font-size: 11px;
+          font-weight: 600;
+          font-family: inherit;
+          cursor: pointer;
+          text-decoration: none !important;
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          background: rgba(30, 41, 59, 0.8);
+          color: #e2e8f0 !important;
+          transition: all 0.15s ease;
+          line-height: 1.25;
+        }
+        .tp-rt-btn:hover, .tp-rt-link:hover, .tp-rt-select:hover {
+          border-color: rgba(56, 189, 248, 0.6);
+          background: rgba(30, 41, 59, 1);
+          color: #ffffff !important;
+        }
+        .tp-rt-btn.active {
+          background: rgba(56, 189, 248, 0.18);
+          border-color: #38bdf8;
+          color: #7dd3fc !important;
+        }
+        .tp-rt-btn.danger {
+          border-color: rgba(239, 68, 68, 0.45);
+          color: #fca5a5 !important;
+        }
+        .tp-rt-btn.danger.active {
+          background: rgba(239, 68, 68, 0.22);
+          border-color: #ef4444;
+          color: #fecaca !important;
+        }
+        .tp-rt-link.guide {
+          border-color: rgba(52, 211, 153, 0.4);
+          background: rgba(16, 185, 129, 0.12);
+          color: #6ee7b7 !important;
+        }
+        .tp-rt-link.flow {
+          border-color: rgba(56, 189, 248, 0.45);
+          background: rgba(14, 165, 233, 0.14);
+          color: #7dd3fc !important;
+        }
+        .tp-rt-badge-cnt {
+          background: rgba(56, 189, 248, 0.25);
+          color: #e0f2fe;
+          border-radius: 9999px;
+          padding: 0 0.35rem;
+          font-size: 10px;
+          font-weight: 700;
+        }
+        #tp-realtime-stream-panel {
+          margin-top: 0.65rem;
+          padding-top: 0.65rem;
+          border-top: 1px solid rgba(56, 189, 248, 0.2);
+          display: none;
+        }
+        #tp-realtime-stream-panel.open {
+          display: block;
+        }
+        .tp-rt-stream-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          margin-bottom: 0.45rem;
+          font-size: 11px;
+        }
+        .tp-rt-filter-pill {
+          padding: 0.18rem 0.5rem;
+          border-radius: 6px;
+          font-size: 10px;
+          font-weight: 600;
+          background: rgba(15, 23, 42, 0.8);
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          color: #94a3b8;
+          cursor: pointer;
+          font-family: inherit;
+        }
+        .tp-rt-filter-pill.active {
+          background: rgba(56, 189, 248, 0.2);
+          border-color: #38bdf8;
+          color: #e0f2fe;
+        }
+        #tp-realtime-stream-logs {
+          background: #020617;
+          border: 1px solid rgba(148, 163, 184, 0.18);
+          border-radius: 8px;
+          padding: 0.55rem 0.7rem;
+          height: 155px;
+          overflow-y: auto;
+          font-size: 11px;
+          line-height: 1.5;
+          color: #cbd5e1;
+        }
+        .tp-rt-log-line { white-space: pre-wrap; word-break: break-word; }
+        .tp-rt-log-trace { color: #94a3b8; }
+        .tp-rt-log-config { color: #38bdf8; font-weight: 600; }
+        .tp-rt-log-alert { color: #f87171; font-weight: 700; }
+        .tp-rt-log-ok { color: #34d399; }
+        /* Ensure Universal Explanation Drawer slides & hides reliably even on non-Tailwind studios */
+        #explanation-drawer {
+          position: fixed !important;
+          top: 0 !important;
+          bottom: 0 !important;
+          right: 0 !important;
+          width: min(440px, 94vw) !important;
+          background: #0f172a !important;
+          color: #e2e8f0 !important;
+          border-left: 1px solid #334155 !important;
+          z-index: 1250 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          overflow-y: auto !important;
+          transition: transform 0.25s ease, visibility 0.25s ease !important;
+          box-shadow: -12px 0 36px rgba(2, 6, 23, 0.72) !important;
+        }
+        #explanation-drawer.translate-x-full {
+          transform: translateX(100%) !important;
+          pointer-events: none !important;
+          visibility: hidden !important;
+        }
+        #explanation-drawer.translate-x-0 {
+          transform: translateX(0) !important;
+          pointer-events: auto !important;
+          visibility: visible !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const bar = document.createElement('section');
+    bar.id = 'tp-realtime-studio-bar';
+    bar.setAttribute('aria-label', 'Real-Time Studio Telemetry & Operations Bar');
+    bar.innerHTML = `
+      <div class="tp-rt-row">
+        <div class="tp-rt-left">
+          <span id="tp-rt-status-badge" class="tp-rt-pill"><span class="tp-rt-dot"></span><span id="tp-rt-status-text">LIVE • 1Hz</span></span>
+          <span class="tp-rt-cat" style="color:${profile.accent};border-color:${profile.accent}44;">${profile.badge}</span>
+          <span id="tp-rt-clock" class="tp-rt-clock">--:--:--</span>
+        </div>
+        <div class="tp-rt-kpis">
+          <div class="tp-rt-kpi"><span class="tp-rt-kpi-lbl" id="tp-rt-m1-lbl">${profile.m1.lbl}:</span><span class="tp-rt-kpi-val" id="tp-rt-m1-val">--</span></div>
+          <div class="tp-rt-kpi"><span class="tp-rt-kpi-lbl" id="tp-rt-m2-lbl">${profile.m2.lbl}:</span><span class="tp-rt-kpi-val" id="tp-rt-m2-val">--</span></div>
+          <div class="tp-rt-kpi"><span class="tp-rt-kpi-lbl" id="tp-rt-m3-lbl">${profile.m3.lbl}:</span><span class="tp-rt-kpi-val" id="tp-rt-m3-val">--</span></div>
+          <div class="tp-rt-kpi"><span class="tp-rt-kpi-lbl" id="tp-rt-m4-lbl">${profile.m4.lbl}:</span><span class="tp-rt-kpi-val" id="tp-rt-m4-val" style="color:#34d399;">--</span></div>
+          <div class="tp-rt-spark-wrap" title="Live 24-tick Latency & Throughput Sparkline">
+            <svg id="tp-rt-sparkline" width="88" height="22" viewBox="0 0 88 22" aria-label="Live Telemetry Sparkline">
+              <polyline id="tp-rt-spark-tput" fill="none" stroke="${profile.accent}" stroke-width="1.6" points="0,14 88,14" />
+              <polyline id="tp-rt-spark-lat" fill="none" stroke="#f59e0b" stroke-width="1.5" points="0,12 88,12" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp-rt-row">
+        <div class="tp-rt-left">
+          <button type="button" id="tp-rt-toggle" class="tp-rt-btn">⏸ Pause</button>
+          <select id="tp-rt-load" class="tp-rt-select" aria-label="Simulated Traffic Load">
+            <option value="1">Load: 1× Normal</option>
+            <option value="2">Load: 2× Peak</option>
+            <option value="5">Load: 5× Burst</option>
+          </select>
+          <button type="button" id="tp-rt-chaos" class="tp-rt-btn danger">⚡ Inject Fault</button>
+          <button type="button" id="tp-rt-stream-btn" class="tp-rt-btn">📡 Live Traces <span id="tp-rt-event-count" class="tp-rt-badge-cnt">0</span></button>
+        </div>
+        <div class="tp-rt-right">
+          <button type="button" id="tp-rt-copy-btn" class="tp-rt-btn">📋 Copy Output</button>
+          <button type="button" id="tp-rt-export-btn" class="tp-rt-btn">📸 Snapshot</button>
+          <button type="button" id="tp-rt-explain-btn" class="tp-rt-btn">🔍 Explain</button>
+          <a id="tp-rt-learn-link" class="tp-rt-link guide" href="learn.html">📖 Study Guide</a>
+          <a id="tp-rt-flow-link" class="tp-rt-link flow" href="/studios/flow/?studio=${encodeURIComponent(slug)}">⚡ Visual Flow</a>
+          <a id="tp-rt-hub-link" class="tp-rt-link" href="/studios/">🎛️ 360 Hub</a>
+        </div>
+      </div>
+
+      <div id="tp-realtime-stream-panel">
+        <div class="tp-rt-stream-head">
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+            <strong style="color:#7dd3fc;">OTel Live Event Stream (${slug})</strong>
+            <button type="button" class="tp-rt-filter-pill active" data-rt-filter="all">All</button>
+            <button type="button" class="tp-rt-filter-pill" data-rt-filter="trace">Traces</button>
+            <button type="button" class="tp-rt-filter-pill" data-rt-filter="config">Config Diffs</button>
+            <button type="button" class="tp-rt-filter-pill" data-rt-filter="alert">Alerts</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span id="tp-rt-param-status" style="font-size:10px;color:#94a3b8;">Watching live parameters…</span>
+            <button type="button" id="tp-rt-clear-logs" class="tp-rt-filter-pill">Clear</button>
+          </div>
+        </div>
+        <div id="tp-realtime-stream-logs" role="log" aria-live="polite"></div>
+      </div>
+    `;
+
+    // Mount safely inside <main> at top so fixed navbars never overlap it
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.insertBefore(bar, mainEl.firstChild);
+    } else {
+      const navOrHeader = document.querySelector('nav.navbar, header');
+      if (navOrHeader && navOrHeader.parentNode) {
+        bar.style.maxWidth = '1280px';
+        bar.style.margin = '88px auto 1rem auto';
+        navOrHeader.insertAdjacentElement('afterend', bar);
+      } else {
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+    }
+
+    // Real-time engine state
+    const rtState = {
+      slug,
+      category: cat,
+      running: true,
+      load: 1,
+      chaos: false,
+      ticks: 0,
+      filter: 'all',
+      paramDeltaCount: 0,
+      events: [],
+      tputSeries: Array.from({ length: 24 }, (_, i) => 45 + Math.sin(i * 0.4) * 12),
+      latSeries: Array.from({ length: 24 }, (_, i) => 30 + Math.cos(i * 0.5) * 8),
+      metrics: { m1: 0, m2: 0, m3: 0, m4: 99.95 }
+    };
+
+    let chaosRecoveryTimer = null;
+    let rtInterval = null;
+
+    function fmtVal(spec, val) {
+      if (spec.slo) return val.toFixed(2) + spec.unit;
+      if (spec.dec) return val.toFixed(spec.dec) + spec.unit;
+      return Math.round(val).toLocaleString() + spec.unit;
+    }
+
+    function genTraceId() {
+      return Math.floor(Math.random() * 0xffffffff).toString(16).padStart(8, '0') +
+             Math.floor(Math.random() * 0xffffffff).toString(16).padStart(8, '0');
+    }
+
+    function renderLogs() {
+      const box = document.getElementById('tp-realtime-stream-logs');
+      const cnt = document.getElementById('tp-rt-event-count');
+      if (cnt) cnt.textContent = String(rtState.events.length);
+      if (!box) return;
+      const filtered = rtState.filter === 'all'
+        ? rtState.events
+        : rtState.events.filter(ev => ev.type === rtState.filter);
+      box.innerHTML = filtered.slice(-60).map(ev => {
+        const cls = ev.type === 'config' ? 'tp-rt-log-config'
+          : ev.type === 'alert' ? 'tp-rt-log-alert'
+          : ev.type === 'ok' ? 'tp-rt-log-ok'
+          : 'tp-rt-log-trace';
+        return `<div class="tp-rt-log-line ${cls}">[${ev.time}] ${ev.text}</div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function logEvent(type, text) {
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 8);
+      rtState.events.push({ time, type, text });
+      if (rtState.events.length > 150) rtState.events.shift();
+      renderLogs();
+    }
+
+    function renderSparkline() {
+      const tputEl = document.getElementById('tp-rt-spark-tput');
+      const latEl = document.getElementById('tp-rt-spark-lat');
+      if (!tputEl || !latEl) return;
+      const toPts = (arr) => arr.map((v, i) => {
+        const x = ((i / (arr.length - 1)) * 88).toFixed(1);
+        const clamped = Math.max(4, Math.min(96, v));
+        const y = (20 - (clamped / 100) * 18).toFixed(1);
+        return `${x},${y}`;
+      }).join(' ');
+      tputEl.setAttribute('points', toPts(rtState.tputSeries));
+      latEl.setAttribute('points', toPts(rtState.latSeries));
+      latEl.setAttribute('stroke', rtState.chaos ? '#ef4444' : '#f59e0b');
+    }
+
+    function tick() {
+      rtState.ticks += 1;
+      const now = new Date();
+      const clockEl = document.getElementById('tp-rt-clock');
+      if (clockEl) clockEl.textContent = now.toTimeString().slice(0, 8) + ' LIVE';
+
+      const loadFactor = rtState.load;
+      const chaosPenalty = rtState.chaos ? 1 : 0;
+      const paramBoost = Math.min(0.25, rtState.paramDeltaCount * 0.03);
+
+      const m1Raw = profile.m1.base * loadFactor * (1 + paramBoost) + (Math.random() - 0.45) * profile.m1.spread * loadFactor;
+      const m1Val = Math.max(1, rtState.chaos ? m1Raw * 0.52 : m1Raw);
+
+      const m2Raw = profile.m2.base * (1 + (loadFactor - 1) * 0.35) + (Math.random() - 0.5) * profile.m2.spread;
+      const m2Val = Math.max(2, rtState.chaos ? m2Raw * 4.2 + 95 : m2Raw);
+
+      const m3Raw = profile.m3.base * (1 + (loadFactor - 1) * 0.14) + (Math.random() - 0.5) * profile.m3.spread + chaosPenalty * 18;
+      const m3Val = profile.m3.max ? Math.min(profile.m3.max, Math.max(5, m3Raw)) : Math.max(0.5, m3Raw);
+
+      const m4Val = rtState.chaos
+        ? Math.max(91.2, 95.8 - Math.random() * 2.4)
+        : Math.min(99.99, Math.max(99.5, profile.m4.base + (Math.random() - 0.4) * profile.m4.spread));
+
+      rtState.metrics = { m1: m1Val, m2: m2Val, m3: m3Val, m4: m4Val };
+
+      const e1 = document.getElementById('tp-rt-m1-val');
+      const e2 = document.getElementById('tp-rt-m2-val');
+      const e3 = document.getElementById('tp-rt-m3-val');
+      const e4 = document.getElementById('tp-rt-m4-val');
+      if (e1) e1.textContent = fmtVal(profile.m1, m1Val);
+      if (e2) {
+        e2.textContent = fmtVal(profile.m2, m2Val);
+        e2.style.color = rtState.chaos ? '#f87171' : (m2Val > profile.m2.base * 1.8 ? '#fbbf24' : '#f8fafc');
+      }
+      if (e3) e3.textContent = fmtVal(profile.m3, m3Val);
+      if (e4) {
+        e4.textContent = fmtVal(profile.m4, m4Val);
+        e4.style.color = rtState.chaos ? '#f87171' : '#34d399';
+      }
+
+      const normTput = Math.min(95, Math.max(10, (m1Val / (profile.m1.base * 5)) * 100 + 20));
+      const normLat = Math.min(95, Math.max(8, (m2Val / (profile.m2.base * 4)) * 85));
+      rtState.tputSeries.shift();
+      rtState.tputSeries.push(normTput);
+      rtState.latSeries.shift();
+      rtState.latSeries.push(normLat);
+      renderSparkline();
+
+      const op = profile.ops[rtState.ticks % profile.ops.length];
+      if (rtState.chaos) {
+        logEvent('alert', `[ERR 503] trace_id=${genTraceId()} svc=${slug} op="${op}" latency=${Math.round(m2Val)}ms circuit_breaker=OPEN`);
+      } else {
+        logEvent('trace', `[OK 200] trace_id=${genTraceId()} svc=${slug} op="${op}" latency=${Math.round(m2Val)}ms load=${loadFactor}x`);
+      }
+    }
+
+    function updateStatusPill() {
+      const badge = document.getElementById('tp-rt-status-badge');
+      const text = document.getElementById('tp-rt-status-text');
+      const toggleBtn = document.getElementById('tp-rt-toggle');
+      const chaosBtn = document.getElementById('tp-rt-chaos');
+      if (!badge || !text) return;
+
+      badge.classList.remove('paused', 'chaos');
+      bar.classList.remove('tp-rt-chaos');
+      if (rtState.chaos) {
+        badge.classList.add('chaos');
+        bar.classList.add('tp-rt-chaos');
+        text.textContent = 'DEGRADED • FAULT';
+      } else if (!rtState.running) {
+        badge.classList.add('paused');
+        text.textContent = 'PAUSED';
+      } else {
+        text.textContent = `LIVE • ${rtState.load}×`;
+      }
+      if (toggleBtn) toggleBtn.textContent = rtState.running ? '⏸ Pause' : '▶ Resume';
+      if (chaosBtn) {
+        chaosBtn.classList.toggle('active', rtState.chaos);
+        chaosBtn.textContent = rtState.chaos ? '🛡️ Recover Now' : '⚡ Inject Fault';
+      }
+    }
+
+    function startLoop() {
+      if (rtInterval) clearInterval(rtInterval);
+      rtInterval = setInterval(() => {
+        if (rtState.running) tick();
+      }, 1000);
+    }
+
+    // Controls wiring
+    const toggleBtn = document.getElementById('tp-rt-toggle');
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        rtState.running = !rtState.running;
+        updateStatusPill();
+        logEvent('ok', rtState.running ? '[STREAM] Real-time 1Hz telemetry stream resumed.' : '[STREAM] Telemetry stream paused by operator.');
+      };
+    }
+
+    const loadSelect = document.getElementById('tp-rt-load');
+    if (loadSelect) {
+      loadSelect.onchange = () => {
+        rtState.load = parseInt(loadSelect.value, 10) || 1;
+        updateStatusPill();
+        logEvent('config', `[LOAD-SCALE] Simulated traffic shifted to ${rtState.load}× baseline for ${slug}.`);
+        tick();
+      };
+    }
+
+    const chaosBtn = document.getElementById('tp-rt-chaos');
+    if (chaosBtn) {
+      chaosBtn.onclick = () => {
+        rtState.chaos = !rtState.chaos;
+        if (chaosRecoveryTimer) {
+          clearTimeout(chaosRecoveryTimer);
+          chaosRecoveryTimer = null;
+        }
+        updateStatusPill();
+        if (rtState.chaos) {
+          logEvent('alert', `[CHAOS-INJECT] Simulated upstream latency spike + 503 degradation injected into ${slug}. Auto-failover armed (8s).`);
+          const panel = document.getElementById('tp-realtime-stream-panel');
+          if (panel) panel.classList.add('open');
+          chaosRecoveryTimer = setTimeout(() => {
+            if (rtState.chaos) {
+              rtState.chaos = false;
+              updateStatusPill();
+              logEvent('ok', `[AUTO-RECOVER] Circuit breaker shifted traffic to standby replica for ${slug}. SLO restored.`);
+              tick();
+            }
+          }, 8000);
+        } else {
+          logEvent('ok', `[RECOVERED] Operator cleared fault injection for ${slug}. All probes 200 OK.`);
+        }
+        tick();
+      };
+    }
+
+    const streamBtn = document.getElementById('tp-rt-stream-btn');
+    if (streamBtn) {
+      streamBtn.onclick = () => {
+        const panel = document.getElementById('tp-realtime-stream-panel');
+        if (!panel) return;
+        const isOpen = panel.classList.toggle('open');
+        streamBtn.classList.toggle('active', isOpen);
+      };
+    }
+
+    bar.querySelectorAll('.tp-rt-filter-pill[data-rt-filter]').forEach(btn => {
+      btn.onclick = () => {
+        bar.querySelectorAll('.tp-rt-filter-pill[data-rt-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rtState.filter = btn.getAttribute('data-rt-filter') || 'all';
+        renderLogs();
+      };
+    });
+
+    const clearBtn = document.getElementById('tp-rt-clear-logs');
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        rtState.events = [];
+        renderLogs();
+      };
+    }
+
+    // Universal Copy Active Output
+    const copyBtn = document.getElementById('tp-rt-copy-btn');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        const code = getActiveStudioCode();
+        if (!code) return;
+        const finish = () => {
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = '✓ Copied';
+          logEvent('ok', `[CLIPBOARD] Copied ${code.length} chars of active studio artifact.`);
+          setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(code).then(finish).catch(finish);
+        } else {
+          finish();
+        }
+      };
+    }
+
+    // Universal Live Snapshot Exporter
+    function exportSnapshot() {
+      const params = {};
+      document.querySelectorAll('input, select, textarea').forEach(el => {
+        if (el.id && !el.id.startsWith('tp-rt-')) {
+          params[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+        }
+      });
+      const snapshot = {
+        studio: slug,
+        title: document.title,
+        category: cat,
+        capturedAt: new Date().toISOString(),
+        telemetry: {
+          status: rtState.chaos ? 'DEGRADED' : (rtState.running ? 'LIVE' : 'PAUSED'),
+          loadMultiplier: rtState.load,
+          metrics: rtState.metrics
+        },
+        parameters: params,
+        recentEvents: rtState.events.slice(-20),
+        activeArtifact: getActiveStudioCode()
+      };
+      try {
+        const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}-realtime-snapshot.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        // Safe fallback in headless JSDOM
+      }
+      logEvent('ok', `[SNAPSHOT] Exported live telemetry + ${Object.keys(params).length} parameters to ${slug}-realtime-snapshot.json.`);
+      return snapshot;
+    }
+
+    const exportBtn = document.getElementById('tp-rt-export-btn');
+    if (exportBtn) exportBtn.onclick = exportSnapshot;
+
+    const explainBtn = document.getElementById('tp-rt-explain-btn');
+    if (explainBtn) {
+      explainBtn.onclick = () => {
+        if (typeof window.explainActiveTabCode === 'function') {
+          window.explainActiveTabCode();
+        } else {
+          universalExplainActiveTab();
+        }
+      };
+    }
+
+    // Watch all studio parameters for real-time reactive telemetry & config diff streaming
+    const watchedFields = Array.from(document.querySelectorAll('input, select, textarea'))
+      .filter(f => f.id && !f.id.startsWith('tp-rt-') && f.type !== 'button' && f.type !== 'submit');
+    const paramStatusEl = document.getElementById('tp-rt-param-status');
+    if (paramStatusEl) {
+      paramStatusEl.textContent = `Watching ${watchedFields.length} live studio parameters`;
+    }
+
+    const onParamMutated = (e) => {
+      const f = e.target;
+      if (!f || !f.id || f.id.startsWith('tp-rt-')) return;
+      const val = f.type === 'checkbox' ? String(f.checked) : String(f.value).slice(0, 48);
+      rtState.paramDeltaCount += 1;
+      if (paramStatusEl) {
+        paramStatusEl.textContent = `Last hot-reload: ${f.id} = ${val}`;
+      }
+      logEvent('config', `[CONFIG-SYNC] parameter "${f.id}" updated -> "${val}" | hot-reloaded in ${slug}`);
+      tick();
+    };
+    watchedFields.forEach(f => {
+      f.addEventListener('change', onParamMutated);
+      if (f.type === 'range') f.addEventListener('input', onParamMutated);
+    });
+
+    // Initial boot event + first tick + 1Hz loop
+    logEvent('ok', `[BOOT] Real-Time Engine attached to studio "${slug}" (profile=${cat}, watching=${watchedFields.length} controls).`);
+    updateStatusPill();
+    tick();
+    startLoop();
+
+    if (typeof window !== 'undefined') {
+      window.TpRealtimeEngine = {
+        getState: () => ({ ...rtState, metrics: { ...rtState.metrics } }),
+        tick,
+        logEvent,
+        exportSnapshot,
+        setLoad: (mult) => {
+          rtState.load = Number(mult) || 1;
+          if (loadSelect) loadSelect.value = String(rtState.load);
+          updateStatusPill();
+          tick();
+        },
+        toggleChaos: () => { if (chaosBtn) chaosBtn.click(); },
+        togglePause: () => { if (toggleBtn) toggleBtn.click(); }
+      };
+    }
+  }
+
   // Initialize features on load
   function init() {
     injectAiLinkToNavbar();
@@ -2723,6 +3502,7 @@ ${nodeKeys.map(k => {
     injectLinterTab();
     injectNetworkStatusBadge();
     injectVisualFlowAction();
+    injectRealTimeStudioEngine();
 
     // Universal Explainer System
     ensureExplanationDrawer();
@@ -2742,7 +3522,7 @@ ${nodeKeys.map(k => {
     // Listen to changes for caching
     const fields = document.querySelectorAll('input, select, textarea');
     fields.forEach(field => {
-      if (field.id && field.type !== 'button' && field.type !== 'submit') {
+      if (field.id && !field.id.startsWith('tp-rt-') && field.type !== 'button' && field.type !== 'submit') {
         field.addEventListener('input', saveState);
         field.addEventListener('change', saveState);
       }

@@ -63,7 +63,7 @@ describe('Workspaces and Navigation Architecture', () => {
     const html = fs.readFileSync(statusPath, 'utf8');
 
     expect(html).toContain('360 Interactive Developer Studios');
-    expect(html).toContain('645/645');
+    expect(html).toContain('655/655');
     expect(html).toContain('100% Tests Passing');
   });
 });

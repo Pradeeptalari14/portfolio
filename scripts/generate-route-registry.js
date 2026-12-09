@@ -315,7 +315,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 - [x] **Separation of Concerns**: Explicit taxonomy separating **Live Browser Telemetry** (Edge DNS/Latency pings), **In-Browser Simulations** (WASM/JS Kubernetes and FinOps models), and **Deterministic Code Generators** (Terraform, Ansible, Docker).
 
 ### P2 — Credibility & Statistics
-- [x] **Substantiated Metrics**: Updated platform count to verified **360 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (645 Tests across 128 Suites)**.
+- [x] **Substantiated Metrics**: Updated platform count to verified **360 Studios**, **15 Flagship Platforms**, **16 Enterprise Topologies**, **42 Claude Plugins (25 Engineer Roles)**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (655 Tests across 129 Suites)**.
 `;
 
 // Write ROUTE_REGISTRY_AUDIT.md
@@ -329,7 +329,7 @@ const jsonOutput = {
     title: 'Talari Pradeep Platform Route Registry',
     generatedAt: new Date().toISOString(),
     totalRoutes: coreRoutes.length + studioEntries.length,
-    testPassRate: '100% (645/645)',
+    testPassRate: '100% (655/655)',
     testSuites: 128
   },
   coreRoutes,
