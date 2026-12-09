@@ -52,6 +52,8 @@ copyFile('src/js/studio-sdk.js', 'src/js/studio-sdk.js');
 copyFile('academy/academy.js', 'academy/academy.js');
 copyFile('academy/academy.css', 'academy/academy.css');
 copyFile('js/nav.js', 'js/nav.js');
+copyFile('css/style.css', 'css/style.css');
+copyFile('css/tool-page.css', 'css/tool-page.css');
 copyFile('tools/shared-tools.js', 'tools/shared-tools.js');
 copyFile('tools/visual-flow-canvas.js', 'tools/visual-flow-canvas.js');
 copyFile('tools/visual-flow-canvas.css', 'tools/visual-flow-canvas.css');

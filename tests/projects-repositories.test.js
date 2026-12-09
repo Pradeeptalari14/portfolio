@@ -111,6 +111,7 @@ describe('Projects Showcase & 354 Open Source Repositories Explorer', () => {
       'gpu-finops-k8s-scheduler.html',
       'devsecops-slsa-supply-chain.html',
       'agentic-temporal-memory-graph.html',
+      'forward-deployed-engineer-systems.html',
       'ai-autonomous-ads-voice-revenue.html',
       'pigouvian-automation-tax.html'
     ];

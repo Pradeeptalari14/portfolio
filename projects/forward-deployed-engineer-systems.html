@@ -77,12 +77,12 @@
 
     /* Content Layout */
     .content-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; }
-    .section-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
+    .section-card, .detail-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
     .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.65rem; }
     .section-p { font-size: 0.98rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
 
     /* Code Block */
-    .code-box { background: #0b0f19; border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 1.5rem; }
+    .code-box { background: #0b0f19; border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 1.5rem; overflow-x: auto; white-space: pre; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 1.5rem; }
 
     /* CTA Bar */
     .cta-box { background: linear-gradient(135deg, rgba(79, 70, 229, 0.06), rgba(14, 165, 233, 0.06)); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 1.5rem; }
@@ -152,11 +152,20 @@
     <!-- Content Sections -->
     <div class="content-grid">
       <!-- Section 1 -->
-      <section class="section-card">
+      <section class="detail-card">
         <h2 class="section-title"><span>🎯</span> 1. The Forward Deployed Engineering Imperative</h2>
         <p class="section-p">
           In Fortune 500 enterprises, 85% of GenAI prototypes stall before reaching production. The bottleneck is rarely the model weights—it is enterprise compliance, air-gapped VPC networking, lack of PII redaction, ungrounded hallucinations, and lack of stakeholder alignment. A Forward Deployed Engineer (FDE) embeds directly within client organizations to eliminate this friction through a rigorous 5-phase delivery model.
         </p>
+        <div class="code-box" style="background:#0b0f19; padding:1.25rem; margin-bottom:1.5rem;">
+          <div class="mermaid">
+flowchart LR
+    A[Week 1: Client Discovery\nGolden 100 Dataset] --> B[Week 2: Agentic Architecture\nLangGraph + MCP Swarm]
+    B --> C[Week 3: Air-Gapped VPC\nPrivate EKS + Offline Harbor]
+    C --> D[Week 4: Safety &amp; Eval Gate\nOWASP LLM + Ragas >= 95%]
+    D --> E[Week 5: Day-2 Handover\nSRE Runbooks + 99.5% SLA]
+          </div>
+        </div>
         <div class="code-box">
 ┌────────────────────────────────────────────────────────────────────────┐
 │             FORWARD DEPLOYED ENGINEER (FDE) 5-PHASE LIFECYCLE          │
@@ -215,7 +224,7 @@ spec:
 # Automated acceptance gate report
 {
   "evaluation_engine": "ragas",
-  "customer_sla_target": "Faithfulness >= 95%, Hallucination <= 1%, P99 < 2000ms",
+  "customer_sla_target": "Faithfulness &gt;= 95%, Hallucination &lt;= 1%, P99 &lt; 2000ms",
   "benchmark_results": {
     "faithfulness_score": 0.964,
     "answer_relevancy": 0.948,
@@ -235,11 +244,16 @@ spec:
         </div>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
           <a href="/tools/forward-deployed-engineer/" class="btn-action btn-primary">Launch Live Studio →</a>
+          <a href="../architecture/" class="btn-action btn-outline">🏛️ View in Architecture Center</a>
           <a href="https://github.com/Pradeeptalari14/tp-fde-enterprise-deployer" target="_blank" rel="noopener noreferrer" class="btn-action btn-outline">GitHub Repository</a>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+  </script>
 </body>
 </html>

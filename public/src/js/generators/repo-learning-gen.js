@@ -14500,7 +14500,7 @@ tx.Commit() // Atomically guaranteed!`,
             'To replace the DNS root servers.'
           ],
           correct: 0,
-          explanation: `${repo.title} delivers specialized engineering functionality as part of the 341 repository catalog.`
+          explanation: `${repo.title} delivers specialized engineering functionality as part of the 354 repository catalog.`
         },
         solutionDiff: `--- a/${primaryFile}
 +++ b/${primaryFile}

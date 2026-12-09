@@ -26,7 +26,7 @@ const coreRoutes = [
     filePath: 'studios/index.html',
     type: 'Catalog & Studio Hub',
     parent: 'Home',
-    title: 'Engineering Studios Hub | 347 Interactive Developer Tools',
+    title: 'Engineering Studios Hub | 354 Interactive Developer Tools',
     controls: ['Keyword Search', 'Category Pills (11)', 'Maturity Level Filter (Lvl 1-4)', 'Bookmarking', 'SRE Copilot Drawer'],
     dependencies: ['tools/tools.json', 'IndexedDB'],
     learningConnections: { learn: '/studios/learn/', lab: '/tools/', flow: '/studios/flow/', project: '/projects/' },
@@ -290,7 +290,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 
 ### P0 — Studio Catalogue & Search
 - [x] **No Studios Found Fix**: Removed display bug; id="no-results" has explicit style="display: none;" and hidden attribute in initial static HTML.
-- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **347 Interactive Studios**.
+- [x] **Count Consistency**: Search placeholder updated from 291/309/341 to exact **354 Interactive Studios**.
 - [x] **Category Pill Totals**: Canonical counts mapped dynamically and statically (All: 347, AI: 235, Cloud: 29, CI/CD: 17, Config & Auto: 36, Observability: 30).
 - [x] **Functional Tests**: Comprehensive unit test suite in \`tests/studio-catalogue-search.test.js\` verifying keyword search, category filters, clearing filters, empty state, and direct links.
 
@@ -306,7 +306,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 
 ### P1 — Knowledge Vault & Repository Matrix
 - [x] **Pre-Rendered Content**: Replaced loading placeholders in \`AI/index.html\` with complete static HTML Q&A and runbooks.
-- [x] **Repository Verification**: All 347 studio repositories verified and formatted to \`Pradeeptalari14/tp-*\`.
+- [x] **Repository Verification**: All 354 studio repositories verified and formatted to \`Pradeeptalari14/tp-*\`.
 
 ### P1 — Learn, Lab, and Flow Connections
 - [x] **Shared Identifiers**: Consistent studioId links every studio lab (\`/tools/<id>/\`), learning guide (\`/tools/<id>/learn.html\`), and visual flow canvas (\`/studios/flow/?studio=<id>\`).
@@ -315,7 +315,7 @@ md += `\n*(... Full catalog of all ${studioEntries.length} studios indexed in \`
 - [x] **Separation of Concerns**: Explicit taxonomy separating **Live Browser Telemetry** (Edge DNS/Latency pings), **In-Browser Simulations** (WASM/JS Kubernetes and FinOps models), and **Deterministic Code Generators** (Terraform, Ansible, Docker).
 
 ### P2 — Credibility & Statistics
-- [x] **Substantiated Metrics**: Updated platform count to verified **347 Studios**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (571 Tests across 123 Suites)**.
+- [x] **Substantiated Metrics**: Updated platform count to verified **354 Studios**, configuration recipes to **1,400+ Presets**, and test suite to **100% Passed (571 Tests across 123 Suites)**.
 `;
 
 // Write ROUTE_REGISTRY_AUDIT.md

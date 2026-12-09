@@ -81,6 +81,13 @@ describe('Production Architecture Center (architecture/index.html)', () => {
     expect(ids).toContain('hybrid-vmware');
     expect(ids).toContain('ads-voice-revenue');
     expect(ids).toContain('pigouvian-automation-tax');
+    expect(ids).toContain('forward-deployed-engineer');
+    expect(ids).toContain('ai-agent-guardrails');
+    expect(ids).toContain('gpu-finops-scheduler');
+    expect(ids).toContain('temporal-memory-graph');
+    expect(ids).toContain('whatsapp-voice-ai');
+    expect(ids).toContain('ai-infra-copilot');
+    expect(archButtons.length).toBeGreaterThanOrEqual(16);
   });
 
   it('should switch architecture to Distributed LLM Inference Cluster on button click', () => {

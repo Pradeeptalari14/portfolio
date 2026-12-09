@@ -295,7 +295,7 @@ graph TD
     KEDA -->|Request Worker Pods| K8sScheduler[K8s API Server]
     K8sScheduler -->|Pending Pods Detected| Karpenter[Karpenter Node Autoscaler]
     Karpenter -->|Evaluate Spot Availability| AWS[(AWS EC2 Spot Fleet)]
-    AWS -->|Provision Node <45s| GPUNode[GPU Worker Node]
+    AWS -->|Provision Node &lt;45s| GPUNode[GPU Worker Node]
     GPUNode -->|NVIDIA Operator| MIGManager[NVIDIA MIG Slicing Engine]
     MIGManager -->|Slice 1: 3g.40gb| VLLMPod[vLLM Inference Pod]
     MIGManager -->|Slice 2: 1g.10gb| EmbedPod[Embedding Microservice]

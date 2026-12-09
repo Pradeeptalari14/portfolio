@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Talari Pradeep Platform Route Registry",
-    "generatedAt": "2026-12-09T07:38:43.828Z",
+    "generatedAt": "2026-12-09T08:25:21.243Z",
     "totalRoutes": 372,
     "testPassRate": "100% (549/549)",
     "testSuites": 119
@@ -38,7 +38,7 @@
       "filePath": "studios/index.html",
       "type": "Catalog & Studio Hub",
       "parent": "Home",
-      "title": "Engineering Studios Hub | 347 Interactive Developer Tools",
+      "title": "Engineering Studios Hub | 354 Interactive Developer Tools",
       "controls": [
         "Keyword Search",
         "Category Pills (11)",

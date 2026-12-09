@@ -345,7 +345,7 @@ async def handle_lead_webhook(request: Request, x_hub_signature_256: str = Heade
                   <div class="code-header"><span class="code-lang">python &bull; src/finops_circuit_breaker.py</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div>
                   <pre class="code-pre"><code>def evaluate_circuit_breaker(spend: float, bookings_value: float, max_cac: float = 120.0):
     roas = (bookings_value / spend) if spend > 0 else 0.0
-    if spend >= 200.0 and roas < 1.8:
+    if spend &gt;= 200.0 and roas &lt; 1.8:
         # Trip circuit breaker and freeze ad spend automatically
         return {"action": "STOP_LOSS_TRIPPED", "status": "CAMPAIGN_PAUSED"}
     return {"action": "SCALE_BUDGET", "multiplier": 1.25}</code></pre>
@@ -468,7 +468,7 @@ $ python tools/sre_diagnostics.py --check-meta-rate-limit
 
 # Incident Runbook 2: WebRTC Audio Degradation
 $ python tools/sre_diagnostics.py --verify-voice-sla
-[METRIC] Voice turn latency = 310ms (SLA target < 400ms).
+[METRIC] Voice turn latency = 310ms (SLA target &lt; 400ms).
 [HEALTH] Deepgram STT Nova-2 and Cartesia Sonic TTS healthy.
 
 # Incident Runbook 3: FinOps Circuit Breaker Trip

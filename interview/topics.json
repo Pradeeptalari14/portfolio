@@ -6931,7 +6931,7 @@
         "advanced": "Zero-Telemetry Browser Isolation, Local PWA Execution, Dual-Engine Compilation",
         "yield": "9.9 / 10",
         "purpose": {
-          "solve": "Enables instant, serverless execution, validation, and visual rendering of 347 engineering tools directly in the client browser with 0ms spin-up latency and zero cloud compute spend.",
+          "solve": "Enables instant, serverless execution, validation, and visual rendering of 354 engineering tools directly in the client browser with 0ms spin-up latency and zero cloud compute spend.",
           "why": "Traditional server-based sandboxes (e.g., CodeSandbox, Gitpod) cost tens of thousands in cloud compute, introduce security risks with multi-tenant code execution, and suffer from cold-start spinup delays.",
           "before": "Spinning up heavy EC2/Fargate instances for each developer preview session, paying idle server costs, waiting 60+ seconds for containers to initialize.",
           "limits": "In-browser execution is constrained by client device CPU/RAM, browser security sandbox restrictions (no raw socket access), and WebAssembly memory limits (4GB in 32-bit WASM).",
@@ -6947,8 +6947,8 @@
         "labs": {
           "command": "node scripts/build-studios-learn-data.js && npm run test -- tests/studio-catalogue-search.test.js",
           "syntax": "node [script] && npx vitest [test_file]",
-          "args": "build-studios-learn-data: Validates 347 studios data schema, verifies 0 missing fields, and runs vitest assertions.",
-          "output": "Built 347 studios in studios-learning.json. 100% test suites passed.",
+          "args": "build-studios-learn-data: Validates 354 studios data schema, verifies 0 missing fields, and runs vitest assertions.",
+          "output": "Built 354 studios in studios-learning.json. 100% test suites passed.",
           "fail": "Schema validation failure (missing connectedPlugin, prerequisite, or coreConcept).",
           "prod": "Enforce automated static schema validation in pre-commit git hooks to guarantee that every single studio has valid architecture links and reproducible terminal drills."
         },
@@ -7002,7 +7002,7 @@
             "hidden": "Looks for zero-backend architectures utilizing static site generators, Web Workers, and in-browser WASM compilers.",
             "red": "Proposing a centralized cluster of Docker/Kubernetes containers spinning up for every visitor session, resulting in massive cloud bills.",
             "strong": "Proposes pre-rendering static assets, generating code purely on the client side using JavaScript/WASM, and deploying via static CDN.",
-            "expert": "Designs a 100% serverless, edge-cached static application using Vite, Vanilla JS, and Web Workers. The 347 studios run deterministic AST compilers in client workers, caching data in service workers, resulting in zero backend compute cost, 0ms spinup time, and infinite horizontal scalability.",
+            "expert": "Designs a 100% serverless, edge-cached static application using Vite, Vanilla JS, and Web Workers. The 354 studios run deterministic AST compilers in client workers, caching data in service workers, resulting in zero backend compute cost, 0ms spinup time, and infinite horizontal scalability.",
             "leadership": "Presents the business unit economics: traditional cloud container sandboxes cost $15,000+/month for 50,000 monthly active users; in-browser client execution reduces hosting costs to $0 on Cloudflare/GitHub Pages while delivering sub-second response times.",
             "coachTips": "Always quantify cost and latency. Contrast server container spinup (45s cold start + $0.05/hr) with browser execution (0s + $0)."
           },
@@ -7033,7 +7033,7 @@
             "red": "Running heavy synchronous loops in the main JavaScript thread, locking user input and animations.",
             "strong": "Recommends offloading computation to a Web Worker using postMessage.",
             "expert": "Implements Web Worker delegation with Comlink/Transferable Objects (ArrayBuffer). For main-thread coordination, uses requestIdleCallback for low-priority UI updates and PerformanceObserver to monitor long tasks (>50ms), ensuring 60 FPS UI responsiveness.",
-            "leadership": "Sets SRE Core Web Vitals thresholds: Interaction to Next Paint (INP) < 200ms and Total Blocking Time (TBT) < 150ms enforced across all 347 developer studios.",
+            "leadership": "Sets SRE Core Web Vitals thresholds: Interaction to Next Paint (INP) < 200ms and Total Blocking Time (TBT) < 150ms enforced across all 354 developer studios.",
             "coachTips": "Reference modern web metrics like INP (Interaction to Next Paint) which Google uses to measure main-thread responsiveness."
           },
           {
@@ -7105,7 +7105,7 @@
           "before": "Massive copy-pasted system prompts, hardcoded API endpoints, uncontrolled tool execution without parameter validation.",
           "limits": "LLM context window saturation from loading too many tool schemas simultaneously; hallucinations in parameter extraction.",
           "alternatives": "LangChain custom tools, OpenAI GPT Actions, raw REST API wrappers.",
-          "examples": "Anthropic official knowledge-work plugins, Talari Pradeep's 41 Claude Plugins for SRE/DevOps/RAG engineering roles."
+          "examples": "Anthropic official knowledge-work plugins, Talari Pradeep's 42 Claude Plugins for SRE/DevOps/RAG engineering roles."
         },
         "tips": "<strong>Platform Engineering Tip:</strong> Use lazy tool schema resolution. Only inject core tool definitions into the prompt, and dynamic-dispatch specialized tools based on intent classification. Always enforce strict JSON Schema validation (ajv or Pydantic) on model outputs before executing real commands.",
         "flow": {
@@ -7116,8 +7116,8 @@
         "labs": {
           "command": "npx vitest run tests/claude-plugins.test.js",
           "syntax": "npx vitest run [test_suite]",
-          "args": "claude-plugins.test.js: Validates all 41 plugins, checking name, description, category, skills, and slash commands.",
-          "output": "✓ tests/claude-plugins.test.js (8 tests passed). 41 plugins verified.",
+          "args": "claude-plugins.test.js: Validates all 42 plugins, checking name, description, category, skills, and slash commands.",
+          "output": "✓ tests/claude-plugins.test.js (8 tests passed). 42 plugins verified.",
           "fail": "Plugin manifest malformed, missing required skills array, or invalid slash command identifier.",
           "prod": "Always publish plugins with declarative plugin.json containing semantic versioning, author attribution, license declarations, and strict permission scopes."
         },
@@ -7125,7 +7125,7 @@
           "mermaid": "graph TD\n  UserPrompt[User Prompt / Slash Command] -->|Route Intent| PluginEngine[Claude Plugin Runtime Engine]\n  PluginEngine -->|Read Manifest| Marketplace[marketplace.json & plugin.json]\n  Marketplace -->|Load Role Skill| SkillDoc[SKILL.md & Prompt Directives]\n  SkillDoc -->|Tool Declaration| ToolRegistry[MCP JSON-RPC Tool Registry]\n  ToolRegistry -->|Strict Schema Validation| ParamValidator[Pydantic / AJV Schema Gate]\n  ParamValidator -->|Approved Execution| Executable[CLI / Cloud API / Database Engine]\n  Executable -->|Sanitized Telemetry| OutputFormat[Structured Markdown & Artifact Response]",
           "spof": "Single marketplace registry file corruption blocking tool discovery.",
           "security": "Unsanitized tool arguments leading to command injection or unauthorized cloud resource mutations.",
-          "scaling": "Context window token bloat when loading all 41 plugin schemas simultaneously.",
+          "scaling": "Context window token bloat when loading all 42 plugin schemas simultaneously.",
           "monitoring": "Missing audit trails on model tool invocation frequency, latency, and error rates.",
           "backup": "Git-versioned plugin registry with automated rollback on syntax errors.",
           "dr": "Client-side fallback: static cached copy of plugin registry bundled into PWA service worker.",
@@ -7139,7 +7139,7 @@
           "verify": "npx vitest run tests/claude-plugins.test.js returns 100% PASS.",
           "commands": "npm test -- tests/claude-plugins.test.js && git checkout -- plugins/cloud-architect/plugin.json",
           "fix": "Correct the plugin.json schema, supply default fallback values for optional parameters, and enforce strict Pydantic validation.",
-          "validation": "Vitest test suite passes across all 41 plugins with 0 validation errors; agent terminates tool calls in 1 turn.",
+          "validation": "Vitest test suite passes across all 42 plugins with 0 validation errors; agent terminates tool calls in 1 turn.",
           "prevention": "Mandate schema validation in CI pipeline blocking any plugin merge with incomplete parameter definitions.",
           "flowNodes": [
             "Recursion Alert",
@@ -7159,7 +7159,7 @@
             "> [HALT] Evicting flawed plugin version from agent memory cache...",
             "> [PATCH] Updating plugin.json schema: adding default 'us-east-1' and setting field optional...",
             "> [TEST] Running automated schema linter: npx vitest run tests/claude-plugins.test.js...",
-            "> [PASS] 41 plugins verified. 0 schema syntax errors. 100% test pass...",
+            "> [PASS] 42 plugins verified. 0 schema syntax errors. 100% test pass...",
             "> [RELOAD] Hot-reloading plugin registry into active agent sessions...",
             "> [CLOSED] Tool call recursion halted. Agent execution verified. Incident closed."
           ]
@@ -7179,7 +7179,7 @@
             "q": "What architectural patterns do you employ to manage context window budgets when hosting dozens of enterprise engineering plugins?",
             "intent": "Tests context engineering, token economics, latency optimization, and attention dilution mitigation.",
             "hidden": "Expects lazy tool loading, semantic tool routing, or hierarchical intent classification.",
-            "red": "Stuffing all 41 plugin schemas (hundreds of tools) into every single prompt, blowing the context budget.",
+            "red": "Stuffing all 42 plugin schemas (hundreds of tools) into every single prompt, blowing the context budget.",
             "strong": "Suggests only loading tools relevant to the user's specific request using a router.",
             "expert": "Implements two-stage semantic tool dispatch: 1) A lightweight classifier model or vector search maps the user query against plugin manifests to select the top 2-3 relevant plugins, 2) Only the selected plugins' tool schemas are dynamically injected into the context window, reducing prompt tokens by 85% and eliminating tool-calling hallucination.",
             "leadership": "Establishes FinOps token governance: monitoring context consumption per tool call reduces LLM operational costs by $45,000/year while cutting Time-to-First-Token (TTFT) from 1,200ms to 240ms.",
@@ -7212,7 +7212,7 @@
             "red": "Calling live LLM APIs in CI tests with non-deterministic assertions that flake randomly.",
             "strong": "Suggests writing automated unit tests with Vitest that validate the plugin schemas and test mock execution.",
             "expert": "Constructs a deterministic 3-stage test pyramid: 1) Static schema validation (Vitest verifying plugin.json syntax, required fields, and slash commands), 2) Mock execution tests verifying tools handle valid and malformed arguments correctly, 3) Golden evaluation runs using recorded LLM responses to test parameter extraction accuracy.",
-            "leadership": "Enforces 100% CI pass rates on all 41 plugins before release, preventing broken schemas or syntax errors from reaching developer workstations.",
+            "leadership": "Enforces 100% CI pass rates on all 42 plugins before release, preventing broken schemas or syntax errors from reaching developer workstations.",
             "coachTips": "Point out that schema validation does not require calling expensive model APIs. Static JSON Schema tests run in milliseconds in Vitest."
           },
           {

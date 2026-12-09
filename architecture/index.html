@@ -968,7 +968,7 @@
       <!-- Key Architectural Metrics HUD -->
       <div class="metrics-hud">
         <div class="hud-card">
-          <div class="hud-val">10</div>
+          <div class="hud-val">16</div>
           <div class="hud-label">Enterprise Topologies</div>
         </div>
         <div class="hud-card">
@@ -994,16 +994,16 @@
     <div class="filter-bar">
       <div class="search-row">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="archSearch" class="search-input" placeholder="Search architectures by technology (e.g. vLLM, eBPF, Karpenter, Transit Gateway, ArgoCD, Direct Connect)..." autocomplete="off" />
+        <input type="text" id="archSearch" class="search-input" placeholder="Search 16 topologies (vLLM, eBPF, Karpenter, Guardrails, FDE, MCP, ArgoCD)..." autocomplete="off" />
         <span class="search-badge">Ctrl + K</span>
       </div>
 
       <div class="category-pills" id="categoryPills">
-        <button class="cat-pill active" data-cat="all">All Topologies (10)</button>
-        <button class="cat-pill" data-cat="cloud">Cloud &amp; K8s (2)</button>
-        <button class="cat-pill" data-cat="ai">AI &amp; LLMOps (5)</button>
-        <button class="cat-pill" data-cat="observability">Kernel &amp; SRE (1)</button>
-        <button class="cat-pill" data-cat="security">DevSecOps &amp; Security (1)</button>
+        <button class="cat-pill active" data-cat="all">All Topologies (16)</button>
+        <button class="cat-pill" data-cat="cloud">Cloud &amp; K8s (3)</button>
+        <button class="cat-pill" data-cat="ai">AI &amp; LLMOps (8)</button>
+        <button class="cat-pill" data-cat="observability">Kernel &amp; SRE (2)</button>
+        <button class="cat-pill" data-cat="security">DevSecOps &amp; Security (2)</button>
         <button class="cat-pill" data-cat="hybrid">Hybrid Cloud (1)</button>
       </div>
     </div>
@@ -1939,6 +1939,244 @@
               chaosScenario: 'Concurrent multi-sector policy sweep under 10,000 Monte Carlo iterations.',
               selfHealing: 'Vectorized batch evaluator checkpoints every 500 runs with deterministic resume.',
               studioLink: '../tools/pigouvian-automation-tax/'
+            }
+          ]
+        },
+        'forward-deployed-engineer': {
+          id: 'forward-deployed-engineer',
+          category: 'ai',
+          icon: '🚀',
+          title: 'Forward Deployed AI Engineering & Enterprise VPC Systems',
+          badgeText: 'AIR-GAPPED KUBERNETES & MCP SWARMS',
+          desc: 'Field-ready Forward Deployed Engineering (FDE) blueprint bridging customer problem framing, agentic MCP tool swarms, zero-egress air-gapped Kubernetes deployments in client VPCs, and automated Ragas evaluation gates.',
+          metric: '<14-Day Field Delivery • Zero-Egress VPC • Ragas CI/CD',
+          flowSteps: [
+            { label: 'Discovery & Framing', desc: 'Translates domain SLAs and legacy ERP/CRM schemas into typed MCP tool contracts.' },
+            { label: 'Air-Gapped Bundle', desc: 'Packages signed OCI images, Helm charts, and quantized weights into offline Harbor registry.' },
+            { label: 'Private VPC Rollout', desc: 'Deploys zero-egress EKS/AKS cluster with Envoy mTLS ingress and Vault KMS.' },
+            { label: 'Ragas Continuous Eval', desc: 'Blocks prompt or model promotion whenever faithfulness drops below 95%.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Zero-Egress Air-Gapped Cluster & Model Plane',
+              role: 'PRIVATE VPC DEPLOYER',
+              name: 'Air-Gapped Kubernetes & Offline Harbor Registry',
+              sub: 'Signed OCI Artifacts & Zero Public Egress',
+              desc: 'Deploys complete agentic stacks into regulated enterprise VPCs with private AWS PrivateLink endpoints, air-gapped OCI mirror registries, and strict Cilium egress policies.',
+              motivation: 'Unlocks AI adoption in banking, defense, and healthcare enterprises where data cannot leave customer-owned VPCs.',
+              metric: '100% Zero Public Egress • <14 Days Production Go-Live',
+              iac: `helm upgrade --install fde-agent-stack oci://harbor.internal/fde/stack \\\n  --namespace fde-prod --create-namespace \\\n  --set networkPolicy.egressMode=deny-all \\\n  --set ragasGate.minFaithfulness=0.95`,
+              iacLang: 'bash • airgap-deploy.sh',
+              ha: 'Multi-AZ private EKS worker pools with offline local model cache',
+              sec: 'Cilium L7 deny-all egress, Cosign image verification, customer-managed KMS keys',
+              burnPolicy: 'Any unauthorized egress attempt triggers Falco alert and pod isolation.',
+              chaosScenario: 'Loss of upstream internet/WAN mirror during emergency hotfix rollout.',
+              selfHealing: 'Harbor pull-through cache serves cryptographically pinned offline bundles.',
+              studioLink: '../tools/forward-deployed-engineer/'
+            },
+            {
+              tier: 'Tier 2: Ragas Evaluation & Production Feedback Loop',
+              role: 'CONTINUOUS QUALITY GATE',
+              name: 'Ragas Automated Evaluation & Telemetry Pipeline',
+              sub: 'Faithfulness, Groundedness & Latency SLAs',
+              desc: 'Runs golden customer datasets against every prompt, retriever, and model revision in CI/CD, blocking regressions before field deployment.',
+              motivation: 'Replaces subjective prompt vibes with quantitative enterprise SLA contracts.',
+              metric: '96.4% Faithfulness • <1% Hallucination Rate',
+              iac: `ragas_gate:\n  faithfulness_min: 0.95\n  answer_relevancy_min: 0.92\n  p99_latency_ms_max: 2000\n  on_failure: block_argocd_sync`,
+              iacLang: 'yaml • ragas-gate.yaml',
+              ha: 'Parallelized eval workers triggered on every PR via GitHub Actions',
+              sec: 'PII-scrubbed golden evaluation datasets encrypted at rest',
+              burnPolicy: 'Faithfulness dip >2% over rolling 24h triggers automated model rollback.',
+              chaosScenario: 'Silent upstream document schema shift degrades retrieval precision.',
+              selfHealing: 'Canary eval detects precision drop and pins previous index snapshot.',
+              studioLink: '../tools/ai-eval/'
+            }
+          ]
+        },
+        'ai-agent-guardrails': {
+          id: 'ai-agent-guardrails',
+          category: 'security',
+          icon: '🛡️',
+          title: 'AI Agent Shield & OWASP LLM Guardrails Gateway',
+          badgeText: 'OWASP LLM01-LLM10 & GVISOR SANDBOX',
+          desc: 'In-line zero-trust AI reverse proxy intercepting agent prompts and tool calls, neutralizing OWASP LLM01-LLM10 attacks, redacting PII via Microsoft Presidio, and isolating untrusted agent code in gVisor runsc sandboxes.',
+          metric: '99.7% Injection Block • <18ms Proxy Overhead • gVisor Isolated',
+          flowSteps: [
+            { label: 'Ingress Prompt Shield', desc: 'Classifies indirect prompt injections and jailbreaks in <12ms via NeMo/Llama Guard.' },
+            { label: 'Presidio PII Vault', desc: 'Tokenizes SSNs, PANs, API keys, and PHI before LLM context reaches providers.' },
+            { label: 'Tool Policy OPA Gate', desc: 'Evaluates Rego least-privilege policies on every MCP/function call dispatch.' },
+            { label: 'gVisor Code Sandbox', desc: 'Executes agent-generated scripts in ephemeral kernel-isolated runsc containers.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: In-Line Prompt Firewall & Presidio Redaction',
+              role: 'OWASP LLM FIREWALL',
+              name: 'Envoy ExtProc + NeMo Guardrails & Presidio',
+              sub: 'Real-Time Prompt Injection & DLP Shield',
+              desc: 'Inspects bidirectional LLM streams via Envoy External Processing (ExtProc) to block indirect prompt injection, toxic outputs, and sensitive credential exfiltration.',
+              motivation: 'Prevents enterprise data leakage and unauthorized tool hijacking across autonomous agent fleets.',
+              metric: 'P99 Inspection Latency < 18ms • Zero PII Leakage',
+              iac: `package ai.guardrails\ndefault allow_tool_call = false\nallow_tool_call {\n  input.injection_score < 0.15\n  not input.contains_unredacted_pii\n  input.tool_name in data.approved_tools[input.agent_role]\n}`,
+              iacLang: 'rego • opa-agent-policy.rego',
+              ha: 'Stateless horizontally scaled Envoy + Guardrails pods across 3 AZs',
+              sec: 'mTLS SPIFFE workload identity, immutable audit logs to SIEM',
+              burnPolicy: 'False-negative red-team probe failure pages AI SecOps immediately.',
+              chaosScenario: 'Adversarial RAG document embeds hidden prompt injection targeting SQL tool.',
+              selfHealing: 'OPA denies unapproved SQL mutation and quarantines source document chunk.',
+              studioLink: '../tools/owasp-llm-agent-shield/'
+            },
+            {
+              tier: 'Tier 2: Ephemeral gVisor Execution Sandbox',
+              role: 'RUNTIME CONTAINMENT',
+              name: 'gVisor (runsc) Micro-Sandbox Pool',
+              sub: 'Kernel-Isolated Tool & Code Execution',
+              desc: 'Executes untrusted Python/Bash agent tool calls inside ephemeral gVisor sandboxes with read-only rootfs, zero network egress, and strict cgroup CPU/RAM caps.',
+              motivation: 'Contains RCE or container escape attempts if an agent is tricked into executing hostile payloads.',
+              metric: '<150ms Cold Start • Zero Host Kernel Syscalls Exposed',
+              iac: `apiVersion: v1\nkind: Pod\nspec:\n  runtimeClassName: gvisor\n  automountServiceAccountToken: false\n  containers:\n    - name: agent-sandbox\n      securityContext: { runAsNonRoot: true, readOnlyRootFilesystem: true }`,
+              iacLang: 'yaml • gvisor-sandbox.yaml',
+              ha: 'Warm pool of pre-booted gVisor sandboxes auto-recycled after each task',
+              sec: 'No host mounts, dropped ALL Linux capabilities, 30s hard execution timeout',
+              burnPolicy: 'Sandbox escape syscall violation triggers immediate pod kill and forensic capture.',
+              chaosScenario: 'Agent generates fork-bomb script attempting node resource exhaustion.',
+              selfHealing: 'cgroup pids.max=64 terminates rogue processes without impacting neighbor pods.',
+              studioLink: '../tools/llm-guardrails/'
+            }
+          ]
+        },
+        'gpu-finops-scheduler': {
+          id: 'gpu-finops-scheduler',
+          category: 'cloud',
+          icon: '⚡',
+          title: 'Autonomous Kubernetes GPU Scheduler & AI FinOps Platform',
+          badgeText: 'KARPENTER & NVIDIA MIG & SPOT FINOPS',
+          desc: 'Cloud-native GPU bin-packing and autoscaling architecture orchestrating heterogeneous NVIDIA H100/A100 and Spot GPU fleets via Karpenter, KEDA queue scaling, and NVIDIA MIG hardware slicing to slash inference cost by 62%.',
+          metric: '62% GPU Cost Reduction • <45s Spot Provisioning • 88% Util',
+          flowSteps: [
+            { label: 'Queue Depth Telemetry', desc: 'KEDA watches vLLM pending request queue depth and TTFT SLO burn rate.' },
+            { label: 'MIG Slicing Scheduler', desc: 'Assigns fractional 1g.10gb / 3g.40gb MIG slices to right-sized models.' },
+            { label: 'Karpenter Spot Engine', desc: 'Provisions optimal Spot GPU instances across AZs in <45s with on-demand fallback.' },
+            { label: 'Graceful Spot Drain', desc: 'Intercepts AWS 2-min interruption notice and drains in-flight tokens cleanly.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Karpenter GPU NodePool & Spot Consolidation',
+              role: 'AUTONOMOUS GPU PROVISIONER',
+              name: 'Karpenter + NVIDIA GPU Operator (MIG)',
+              sub: 'Fractional GPU Bin-Packing & Spot Arbitrage',
+              desc: 'Dynamically provisions right-sized GPU nodes on demand, configures Multi-Instance GPU (MIG) hardware partitions, and consolidates idle nodes within 90 seconds.',
+              motivation: 'Eliminates 50-70% wasted idle GPU spend typical of static EKS managed node groups.',
+              metric: '88% Avg GPU Utilization • 62% Monthly Savings',
+              iac: `apiVersion: karpenter.sh/v1\nkind: NodePool\nmetadata: { name: gpu-spot-pool }\nspec:\n  template:\n    spec:\n      requirements:\n        - { key: karpenter.sh/capacity-type, operator: In, values: ["spot", "on-demand"] }\n        - { key: node.kubernetes.io/instance-type, operator: In, values: ["g5.12xlarge", "p4d.24xlarge"] }`,
+              iacLang: 'yaml • karpenter-gpu-nodepool.yaml',
+              ha: 'Multi-AZ diversified GPU instance families with automatic on-demand fallback',
+              sec: 'Encrypted NVMe scratch volumes, IMDSv2 enforced, minimal Bottlerocket AMI',
+              burnPolicy: 'Idle GPU cost >$50/hr with <10% SM utilization triggers auto-consolidation.',
+              chaosScenario: 'AWS EC2 issues simultaneous Spot interruption notices across 4 GPU nodes.',
+              selfHealing: 'Node Termination Handler cordons pods and Karpenter shifts traffic to on-demand reserve in 38s.',
+              studioLink: '../tools/gpu-scheduler/'
+            }
+          ]
+        },
+        'temporal-memory-graph': {
+          id: 'temporal-memory-graph',
+          category: 'ai',
+          icon: '🧬',
+          title: 'Agentic Temporal Memory & Episodic Graph Platform',
+          badgeText: 'EBBINGHAUS DECAY & NEO4J & QDRANT',
+          desc: 'Dual-tier cognitive memory fabric combining episodic interaction graphs in Neo4j with semantic embeddings in Qdrant and mathematical Ebbinghaus forgetting curves so long-lived enterprise agents retain fresh facts and prune stale contradictions.',
+          metric: '+41% Multi-Session Recall • Zero Stale Contradictions • <35ms',
+          flowSteps: [
+            { label: 'Episodic Ingestion', desc: 'Extracts timestamped entity triples and conversation episodes from agent turns.' },
+            { label: 'Temporal Graph Merge', desc: 'Upserts bi-temporal valid_from/valid_to edges in Neo4j resolving fact conflicts.' },
+            { label: 'Ebbinghaus Decay', desc: 'Scores memory salience R = exp(-t/S) boosted by retrieval reinforcement.' },
+            { label: 'Hybrid Recall Fusion', desc: 'Fuses Neo4j graph neighborhood with Qdrant vector search into prompt context.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Bi-Temporal Knowledge Graph & Vector Store',
+              role: 'COGNITIVE MEMORY ENGINE',
+              name: 'Neo4j Bi-Temporal Graph + Qdrant Hybrid Index',
+              sub: 'Episodic Consolidation & Decay Scoring',
+              desc: 'Separates short-term working state in Redis from consolidated episodic triples in Neo4j and dense semantic vectors in Qdrant with time-aware validity windows.',
+              motivation: 'Solves context window bloat and stale-fact hallucinations in multi-week enterprise agent workflows.',
+              metric: 'P95 Memory Recall < 35ms • 10M+ Episodic Nodes',
+              iac: `MATCH (e:Entity {tenant: $tid})-[r:STATE_OF]->(v)\nWHERE r.valid_to IS NULL\nWITH e, r, v, exp(-duration.inDays(r.last_accessed, datetime()).days / r.stability) AS recall\nWHERE recall > 0.25\nRETURN e.name, type(r), v.value, recall ORDER BY recall DESC LIMIT 12`,
+              iacLang: 'cypher • temporal-recall.cypher',
+              ha: 'Neo4j Causal Cluster (3 core) + Qdrant distributed sharded collection',
+              sec: 'Strict tenant_id namespace isolation on both graph predicates and vector filters',
+              burnPolicy: 'Memory recall latency >80ms triggers async archival of cold episodes to S3 Parquet.',
+              chaosScenario: 'User updates policy rule contradicting 6-month-old episodic memory.',
+              selfHealing: 'Bi-temporal resolver closes prior edge valid_to timestamp and activates new truth atomically.',
+              studioLink: '../tools/agentic-temporal-memory/'
+            }
+          ]
+        },
+        'whatsapp-voice-ai': {
+          id: 'whatsapp-voice-ai',
+          category: 'ai',
+          icon: '💬',
+          title: 'WhatsApp Multilingual Voice AI Assistant Platform',
+          badgeText: 'WHATSAPP CLOUD API & WHISPER & ELEVENLABS',
+          desc: 'Real-time conversational Voice AI platform integrated with WhatsApp Business Cloud API, streaming Whisper STT multilingual transcription, GPT-4o-mini tool reasoning, and ElevenLabs low-latency neural TTS for sub-400ms voice synthesis.',
+          metric: '<400ms Voice Synthesis • 12+ Languages • 99.95% Webhook SLA',
+          flowSteps: [
+            { label: 'WhatsApp Webhook', desc: 'Verifies Meta X-Hub-Signature-256 and downloads OGG/Opus voice notes.' },
+            { label: 'Whisper STT Pipeline', desc: 'Transcribes multilingual vernacular audio with automatic dialect detection.' },
+            { label: 'Agentic Tool Router', desc: 'Executes RAG lookup and CRM actions with session memory in Redis.' },
+            { label: 'ElevenLabs Voice Reply', desc: 'Streams neural TTS back to Opus format and replies via WhatsApp Media API.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Async Voice Ingestion & Multilingual Pipeline',
+              role: 'CONVERSATIONAL VOICE ENGINE',
+              name: 'FastAPI Webhook + Whisper STT + ElevenLabs TTS',
+              sub: 'Sub-400ms Multilingual Voice Orchestration',
+              desc: 'Handles concurrent WhatsApp voice messages asynchronously via Celery/Redis workers, transcoding Opus audio, running multilingual LLM reasoning, and delivering natural voice responses.',
+              motivation: 'Enables accessible voice-first enterprise support across vernacular languages with zero app install.',
+              metric: 'P95 Turnaround < 2.2s • 12+ Regional Languages',
+              iac: `@app.post("/webhook/whatsapp")\nasync def handle_voice(req: Request, bg: BackgroundTasks):\n    verify_meta_hmac(req.headers["X-Hub-Signature-256"], await req.body())\n    bg.add_task(process_voice_pipeline, payload=await req.json())\n    return {"status": "accepted"}`,
+              iacLang: 'python • whatsapp_webhook.py',
+              ha: 'Auto-scaled FastAPI ingress + Redis Queue workers across dual availability zones',
+              sec: 'HMAC-SHA256 webhook verification, ephemeral audio buffers deleted post-turn',
+              burnPolicy: 'ElevenLabs API latency >800ms switches dynamically to fallback Cartesia neural TTS.',
+              chaosScenario: 'Sudden spike of 5,000 voice notes during promotional broadcast.',
+              selfHealing: 'Redis stream backpressure queues bursts while HPA scales audio transcode workers 4x.',
+              studioLink: '../tools/openai-realtime-voice/'
+            }
+          ]
+        },
+        'ai-infra-copilot': {
+          id: 'ai-infra-copilot',
+          category: 'observability',
+          icon: '🤖',
+          title: 'AI Infrastructure Monitoring Copilot & Causal AIOps',
+          badgeText: 'LOGICMONITOR & PROMETHEUS & SERVICENOW',
+          desc: 'Autonomous SRE incident copilot correlating LogicMonitor and Prometheus metrics with Kubernetes events via Claude/GPT-4 function calling, performing causal root-cause analysis, and auto-creating enriched ServiceNow tickets.',
+          metric: '68% MTTR Reduction • Automated RCA • ServiceNow Sync',
+          flowSteps: [
+            { label: 'Alert Storm Ingestion', desc: 'Deduplicates noisy Prometheus/LogicMonitor alerts into unified incident clusters.' },
+            { label: 'Causal Telemetry Query', desc: 'Agent invokes read-only K8s, PromQL, and LogicMonitor diagnostic tools.' },
+            { label: 'LLM Root-Cause Synthesis', desc: 'Correlates recent ArgoCD deployments with metric anomalies and pod OOM logs.' },
+            { label: 'ServiceNow & Slack RCA', desc: 'Auto-files structured ServiceNow P1/P2 ticket with verified remediation runbook.' }
+          ],
+          nodes: [
+            {
+              tier: 'Tier 1: Multi-Source Telemetry Correlator & AIOps Agent',
+              role: 'AUTONOMOUS INCIDENT COPILOT',
+              name: 'Causal AIOps Engine + ServiceNow Integration',
+              sub: 'Read-Only Diagnostic Tool Calling & Auto-Ticketing',
+              desc: 'Combines deterministic alert deduplication with LLM function-calling diagnostics against Prometheus, LogicMonitor, and Kubernetes APIs to produce actionable RCA summaries within 30 seconds.',
+              motivation: 'Eliminates manual dashboard hopping during 3 AM P1 outages and cuts MTTR by 68%.',
+              metric: 'RCA Generated in <30s • 85% Alert Noise Reduction',
+              iac: `tools:\n  - name: query_prometheus_range\n    access: read_only\n  - name: fetch_k8s_pod_events\n    access: read_only\n  - name: create_servicenow_incident\n    approval_policy: auto_for_p2_and_above`,
+              iacLang: 'yaml • aiops-copilot-tools.yaml',
+              ha: 'Multi-region stateless FastAPI agent cluster with dead-letter webhook replay',
+              sec: 'Strictly read-only cluster RBAC for diagnostics; human-in-the-loop gate for mutations',
+              burnPolicy: 'Copilot API timeout >15s falls back to deterministic PagerDuty runbook link.',
+              chaosScenario: 'Cascading database pool exhaustion triggers 140 downstream microservice alerts.',
+              selfHealing: 'Causal graph collapses 140 alerts into 1 root DB incident and attaches exact slow-query trace.',
+              studioLink: '../tools/aiops/'
             }
           ]
         }
