@@ -12,7 +12,7 @@
     "audit:links": "node scripts/deep-audit.js"
   },
   "devDependencies": {
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "vite": "^8.0.14",
     "vite-plugin-html-inject": "^1.1.2",
     "vitest": "^4.1.11"
