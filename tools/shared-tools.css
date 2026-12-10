@@ -825,5 +825,17 @@ body {
   border-radius: 9999px;
 }
 
+/* Fix dark-on-dark page title contrast across classic studios (144 pages) without affecting white cards */
+main h1.studio-title.text-gray-900,
+main > div > h1.text-gray-900,
+main > header h1.text-gray-900 {
+  color: #f8fafc !important;
+}
+
+.navbar > div {
+  gap: 1rem;
+}
+
+
 
 
