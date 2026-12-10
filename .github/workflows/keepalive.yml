@@ -2,19 +2,34 @@ name: Keepalive Workflow
 
 on:
   schedule:
-    - cron: '0 0 1,15 * *' # Run twice a month to prevent 60-day inactivity timeout
+    - cron: '17 4 1,15 * *' # Staggered twice-monthly check to prevent 60-day inactivity timeout
   workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 jobs:
   keepalive:
-    name: Prevent Scheduled Workflow Disabling
+    name: Keep Scheduled Workflows Active (Zero Third-Party Actions)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       actions: write
-      contents: write
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: GitHub Actions Keepalive
-        uses: liskin/gh-workflow-keepalive@v1
+      - name: Re-enable Any Inactivity-Disabled Workflows via Built-In gh CLI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ids=$(gh api "/repos/${GITHUB_REPOSITORY}/actions/workflows" --jq '.workflows[] | select(.state == "disabled_inactivity") | .id')
+          if [ -z "${ids}" ]; then
+            echo "All scheduled workflows are active."
+            exit 0
+          fi
+          for wf_id in ${ids}; do
+            echo "Re-enabling workflow ID ${wf_id}..."
+            gh api -X PUT "/repos/${GITHUB_REPOSITORY}/actions/workflows/${wf_id}/enable"
+          done

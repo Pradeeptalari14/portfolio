@@ -2,15 +2,18 @@ name: Generate Contribution Snake Animation
 
 on:
   schedule:
-    # Run every 12 hours automatically
-    - cron: "0 */12 * * *"
+    # Run every 12 hours automatically (staggered minute)
+    - cron: '37 */12 * * *'
   workflow_dispatch:
   push:
     branches:
       - main
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -21,7 +24,7 @@ jobs:
 
     steps:
       - name: Generate Contribution Grid Snake SVGs
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -30,7 +33,7 @@ jobs:
             dist/github-contribution-grid-snake-light.svg?palette=github-light&color_snake=#059669&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
 
       - name: Push Snake Animation SVGs to Output Branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
         with:
           target_branch: output
           build_dir: dist
